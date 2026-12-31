@@ -296,6 +296,10 @@
       "spoiled"
      ]
     }
+   },
+   "title": {
+    "ar": "الملك اللي حبوه",
+    "en": "The King They Loved"
    }
   },
   {
@@ -306,6 +310,10 @@
      "betrayal_open"
     ],
     "loyalty_any_below": 3
+   },
+   "title": {
+    "ar": "اللي خانوه",
+    "en": "The Ones Who Betrayed"
    }
   },
   {
@@ -318,6 +326,10 @@
       "spoiled"
      ]
     }
+   },
+   "title": {
+    "ar": "ابن أبوه",
+    "en": "His Father's Son"
    }
   },
   {
@@ -336,6 +348,10 @@
      "wife_in_danger",
      "people_in_danger"
     ]
+   },
+   "title": {
+    "ar": "اللي دفع التمن",
+    "en": "He Paid the Price"
    }
   },
   {
@@ -352,10 +368,18 @@
     "flags_forbidden": [
      "heir_declared"
     ]
+   },
+   "title": {
+    "ar": "اللي أبحر غرب",
+    "en": "He Sailed West"
    }
   }
  ],
  "ending_selection": "ch09_s03 is a gate: only unlocked endings are offered. If none unlock, betrayal is the fallback. heir_epilogue in ch10 is an epilogue card, not one of the five.",
+ "epilogue_title": {
+  "ar": "اللي بعده",
+  "en": "What Comes After"
+ },
  "events_rules": {
   "max": 1,
   "gap": 4,
