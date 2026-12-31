@@ -1,0 +1,408 @@
+{
+  "schema_version": 1,
+  "file": "random_events",
+  "placement": "between_scenes",
+  "rules": {
+    "never_inside_fight": true,
+    "never_between_choice_and_consequence": true,
+    "max_per_chapter": 3,
+    "min_per_chapter": 2,
+    "no_repeat_in_run": true,
+    "draw": "weighted, filtered by band and chapter"
+  },
+  "condition_schema": {
+    "flags_required": "all of these flags must be true",
+    "flags_forbidden": "none of these flags may be true",
+    "counters_min": "each counter at least this value",
+    "counters_max": "each counter at most this value",
+    "faces": "face id must equal this state"
+  },
+  "events": [
+    {
+      "id": "ev_trader_fog",
+      "band": "early",
+      "chapters": [1, 2, 3],
+      "condition": {},
+      "text": {
+        "ar": "مركب تجار تايه في الضباب، وربّانهم بيطلب منك تدلّه على الطريق.",
+        "en": "A trader's boat is lost in the fog, and her captain asks you for the way."
+      },
+      "image": "ev_trader_fog",
+      "choices": [
+        {"id": "a", "text": {"ar": "تدلّه", "en": "Show him"}, "effects": {"counters": {"people": 1, "gods": 1}, "flags": {"helped_trader": true}}, "risk": 0},
+        {"id": "b", "text": {"ar": "تاخد مركبه", "en": "Take his boat"}, "effects": {"counters": {"silver": 2, "gods": -1}, "reputation": {"fear": 1}}, "risk": 1},
+        {"id": "c", "text": {"ar": "تسيبه في الضباب", "en": "Leave him in the fog"}, "effects": {"counters": {"gods": -1}}, "risk": 0}
+      ]
+    },
+    {
+      "id": "ev_stranger_seer",
+      "band": "early",
+      "chapters": [1, 2, 3],
+      "condition": {"flags_required": ["asked_who"]},
+      "text": {
+        "ar": "راجل غريب واقف على الشط وبيسأل عن اسمك، وبيقول إن فولفا بعتته.",
+        "en": "A stranger stands on the shore asking your name, and says Volva sent him."
+      },
+      "image": "ev_stranger_seer",
+      "choices": [
+        {"id": "a", "text": {"ar": "تقول اسمك", "en": "Tell him your name"}, "effects": {"counters": {"gods": 1}, "flags": {"name_given_early": true}}, "risk": 0},
+        {"id": "b", "text": {"ar": "تسأله هو مين", "en": "Ask who he is"}, "effects": {"flags": {"seer_riddle": true}, "memory": ["riddle"]}, "risk": 0},
+        {"id": "c", "text": {"ar": "تطرده", "en": "Send him away"}, "effects": {"counters": {"gods": -1}}, "risk": 0}
+      ]
+    },
+    {
+      "id": "ev_wound_fever",
+      "band": "early",
+      "chapters": [2, 3],
+      "condition": {"counters_max": {"warriors": 4}},
+      "text": {
+        "ar": "جرح واحد من رجالتك سخّن، والعرّافين عايزين يقطعوا الإيد.",
+        "en": "One of your men's wounds has gone bad, and the healers want to take the arm."
+      },
+      "image": "ev_wound_fever",
+      "choices": [
+        {"id": "a", "text": {"ar": "تسيبهم يقطعوا", "en": "Let them cut"}, "effects": {"counters": {"warriors": -1}, "loyalty": {"sigvald": 1}}, "risk": 0},
+        {"id": "b", "text": {"ar": "تمنعهم", "en": "Stop them"}, "effects": {"counters": {"gods": -1}, "flags": {"man_may_die": true}}, "risk": 2},
+        {"id": "c", "text": {"ar": "تدفع فضة لدوا", "en": "Pay silver for a cure"}, "effects": {"counters": {"silver": -2, "warriors": 1}}, "risk": 0}
+      ]
+    },
+    {
+      "id": "ev_bear",
+      "band": "early",
+      "chapters": [1, 2],
+      "condition": {},
+      "text": {
+        "ar": "دب بيقطع الطريق بين القرية والغابة، ومحدش قادر يطلع خشب.",
+        "en": "A bear has cut the path between the village and the woods, and nobody can fetch timber."
+      },
+      "image": "ev_bear",
+      "choices": [
+        {"id": "a", "text": {"ar": "تقتله بنفسك", "en": "Kill it yourself"}, "effects": {"reputation": {"fear": 1}, "counters": {"warriors": 1}}, "risk": 2},
+        {"id": "b", "text": {"ar": "تبعث رجالتك", "en": "Send your men"}, "effects": {"counters": {"warriors": -1, "silver": 1}}, "risk": 1},
+        {"id": "c", "text": {"ar": "تسيبه وتاخد خشب من مكان تاني", "en": "Leave it and take timber elsewhere"}, "effects": {"counters": {"people": -1}}, "risk": 0}
+      ]
+    },
+    {
+      "id": "ev_thief",
+      "band": "early",
+      "chapters": [2, 3],
+      "condition": {"counters_min": {"warriors": 2}},
+      "text": {
+        "ar": "واحد من رجالتك سرق من المخزن، وبيحلف إنه كان بياخد حقّه اللي اتظلم فيه.",
+        "en": "One of your men stole from the stores, and swears he was only taking what he was owed."
+      },
+      "image": "ev_thief",
+      "choices": [
+        {"id": "a", "text": {"ar": "تعاقبه قدام الكل", "en": "Punish him in front of everyone"}, "effects": {"counters": {"warriors": 1, "people": -1}, "loyalty": {"harald": -1}}, "risk": 0},
+        {"id": "b", "text": {"ar": "تسامحه", "en": "Forgive him"}, "effects": {"counters": {"people": 1}, "loyalty": {"harald": 1}}, "risk": 0},
+        {"id": "c", "text": {"ar": "تسأله مين ظلمه", "en": "Ask who wronged him"}, "effects": {"flags": {"knows_grudge": true}, "loyalty": {"ketil": -1}}, "risk": 0}
+      ]
+    },
+    {
+      "id": "ev_storm_split",
+      "band": "early",
+      "chapters": [2, 3],
+      "condition": {"flags_required": ["has_boat"]},
+      "text": {
+        "ar": "عاصفة قطعت السفينة عن الشط، والبحر بقى أسود.",
+        "en": "A storm has cut the ship off the shore, and the sea has gone black."
+      },
+      "image": "ev_storm_split",
+      "choices": [
+        {"id": "a", "text": {"ar": "تكمّل في البحر", "en": "Keep going out"}, "effects": {"counters": {"silver": 2}, "flags": {"storm_survived": true}}, "risk": 2},
+        {"id": "b", "text": {"ar": "ترجع للشط", "en": "Turn back to shore"}, "effects": {"counters": {"gods": 1}, "flags": {"turned_back": true}}, "risk": 0},
+        {"id": "c", "text": {"ar": "تنزل القارب في الماية الضحلة", "en": "Put the boat down in the shallows"}, "effects": {"counters": {"warriors": -1, "gods": 1}}, "risk": 1}
+      ]
+    },
+    {
+      "id": "ev_prisoner_language",
+      "band": "early",
+      "chapters": [2, 3],
+      "condition": {"flags_required": ["has_boat"]},
+      "text": {
+        "ar": "أسير بيتكلم لغة غريبة، ومحدش في رجالتك فاهمه، وبيعدّ على صوابعه ويبص على البحر.",
+        "en": "A captive speaks a language nobody in your crew knows, counting on his fingers and looking at the sea."
+      },
+      "image": "ev_prisoner_language",
+      "choices": [
+        {"id": "a", "text": {"ar": "تخليه معاك", "en": "Keep him"}, "effects": {"counters": {"silver": -1}, "flags": {"strange_prisoner": true}, "memory": ["strange_prisoner"]}, "risk": 0},
+        {"id": "b", "text": {"ar": "تبيعه", "en": "Sell him"}, "effects": {"counters": {"silver": 2, "gods": -1}}, "risk": 0},
+        {"id": "c", "text": {"ar": "تطلقه", "en": "Free him"}, "effects": {"counters": {"gods": 1, "people": 1}}, "risk": 0}
+      ]
+    },
+    {
+      "id": "ev_old_woman_fire",
+      "band": "early",
+      "chapters": [1, 2, 3],
+      "condition": {},
+      "text": {
+        "ar": "ست عجوز بتطلب تدفي عند النار، وبتقول إنها هتدعي لك أو تلعنك، على حسب اللي تعمله.",
+        "en": "An old woman asks to warm herself at your fire, and says she will bless you or curse you, depending on what you do."
+      },
+      "image": "ev_old_woman_fire",
+      "choices": [
+        {"id": "a", "text": {"ar": "تدفيها وتأكلها", "en": "Warm her and feed her"}, "effects": {"counters": {"gods": 1, "people": 1, "silver": -1}}, "risk": 0},
+        {"id": "b", "text": {"ar": "تطردها", "en": "Drive her off"}, "effects": {"counters": {"gods": -2}}, "risk": 0},
+        {"id": "c", "text": {"ar": "تسألها تدعي لك بس", "en": "Ask her only to bless you"}, "effects": {"counters": {"gods": -1}, "reputation": {"fear": 1}}, "risk": 0}
+      ]
+    }
+    ,
+    {
+      "id": "ev_dead_ship",
+      "band": "mid",
+      "chapters": [4, 5, 6],
+      "condition": {},
+      "text": {
+        "ar": "مركب مليان ميتين واقف على الشط، وفيه صناديق فضة لسه مقفولة.",
+        "en": "A boat full of dead men is beached on the shore, its silver chests still sealed."
+      },
+      "image": "ev_dead_ship",
+      "choices": [
+        {"id": "a", "text": {"ar": "تاخد الفضة", "en": "Take the silver"}, "effects": {"counters": {"silver": 3, "gods": -2}, "flags": {"robbed_the_dead": true}}, "risk": 1},
+        {"id": "b", "text": {"ar": "تحرق المركب بموتاه", "en": "Burn the boat with its dead"}, "effects": {"counters": {"gods": 2}}, "risk": 0},
+        {"id": "c", "text": {"ar": "تدوّر على سبب الموت", "en": "Find out what killed them"}, "effects": {"flags": {"knows_the_sickness": true}, "memory": ["sickness"]}, "risk": 1}
+      ]
+    },
+    {
+      "id": "ev_lost_child",
+      "band": "mid",
+      "chapters": [4, 5, 6, 7],
+      "condition": {},
+      "text": {
+        "ar": "طفل تايه في قرية محروقة، ومحدش عارف هو منين ولا مين ولاده.",
+        "en": "A child is lost in a burned village, and nobody knows where he is from or who his parents were."
+      },
+      "image": "ev_lost_child",
+      "choices": [
+        {"id": "a", "text": {"ar": "تاخده معاك", "en": "Take him in"}, "effects": {"counters": {"people": 2, "silver": -1}, "flags": {"took_child": true}, "memory": ["the_child"]}, "risk": 0},
+        {"id": "b", "text": {"ar": "تسيبه لمكانه", "en": "Leave him where he is"}, "effects": {"counters": {"people": -2, "gods": -1}}, "risk": 0},
+        {"id": "c", "text": {"ar": "تسأله هو شاف مين حرّق", "en": "Ask him who burned it"}, "effects": {"flags": {"child_saw": true}, "counters": {"people": -1}}, "risk": 0}
+      ]
+    },
+    {
+      "id": "ev_fake_weapons",
+      "band": "mid",
+      "chapters": [4, 5, 6],
+      "condition": {"counters_min": {"silver": 2}},
+      "text": {
+        "ar": "تاجر بيعرض عليك سيوف رخيصة، وأول ما تلمسها بتحس إن الحديد مش حديد.",
+        "en": "A trader offers you cheap swords, and the moment you touch one you know the iron is not iron."
+      },
+      "image": "ev_fake_weapons",
+      "choices": [
+        {"id": "a", "text": {"ar": "تشتري", "en": "Buy them"}, "effects": {"counters": {"silver": -2, "warriors": -1}, "flags": {"bad_weapons": true}}, "risk": 0},
+        {"id": "b", "text": {"ar": "ترفض", "en": "Refuse"}, "effects": {"counters": {"silver": 1}}, "risk": 0},
+        {"id": "c", "text": {"ar": "تاخده للقاضي", "en": "Take him to the law"}, "effects": {"counters": {"people": 1}, "loyalty": {"ketil": 1}}, "risk": 0}
+      ]
+    },
+    {
+      "id": "ev_priest_burial",
+      "band": "mid",
+      "chapters": [4, 5, 6, 7],
+      "condition": {},
+      "text": {
+        "ar": "كاهن بيطلب منك تدفن واحد من رجالتك في أرض مقدسة، وبيقول إن الأرض دي محتاجة قربان.",
+        "en": "A priest asks you to bury one of your men in sacred ground, and says the ground needs an offering."
+      },
+      "image": "ev_priest_burial",
+      "choices": [
+        {"id": "a", "text": {"ar": "توافق وتدفع", "en": "Agree and pay"}, "effects": {"counters": {"gods": 2, "silver": -2}}, "risk": 0},
+        {"id": "b", "text": {"ar": "ترفض", "en": "Refuse"}, "effects": {"counters": {"gods": -1, "warriors": 1}}, "risk": 0},
+        {"id": "c", "text": {"ar": "تسأله الأرض دي بتتاجر", "en": "Ask if the ground is for sale"}, "effects": {"counters": {"silver": -3}, "flags": {"owns_sacred_ground": true}, "loyalty": {"sigvald": 1}}, "risk": 0}
+      ]
+    },
+    {
+      "id": "ev_deserter",
+      "band": "mid",
+      "chapters": [5, 6],
+      "condition": {},
+      "text": {
+        "ar": "جندي من جيش أولاف هرب وطلب الأمان، وبيقول إنه عارف حاجة تنفعك.",
+        "en": "A soldier from Olaf's army has deserted and asks for safety, saying he knows something worth your while."
+      },
+      "image": "ev_deserter",
+      "choices": [
+        {"id": "a", "text": {"ar": "تسمعه", "en": "Hear him out"}, "effects": {"flags": {"olaf_weakness_known": true}, "counters": {"warriors": 1}, "memory": ["olaf_secret"]}, "risk": 0},
+        {"id": "b", "text": {"ar": "تقتله", "en": "Kill him"}, "effects": {"counters": {"warriors": 1, "people": -1}, "reputation": {"fear": 1}}, "risk": 0},
+        {"id": "c", "text": {"ar": "ترجّعه لأولاف", "en": "Send him back to Olaf"}, "effects": {"counters": {"gods": 1}, "loyalty": {"sigvald": 1}}, "risk": 0}
+      ]
+    },
+    {
+      "id": "ev_whale",
+      "band": "mid",
+      "chapters": [4, 5, 6],
+      "condition": {},
+      "text": {
+        "ar": "حوت رمى نفسه على الشط، والناس بتقول قربان للآلهة، والرجالة بتقول أكل للشتا.",
+        "en": "A whale has thrown itself onto the shore. The people say it is an offering to the gods; your men say it is meat for winter."
+      },
+      "image": "ev_whale",
+      "choices": [
+        {"id": "a", "text": {"ar": "توزّعه أكل", "en": "Give it out as food"}, "effects": {"counters": {"people": 2, "gods": -1}}, "risk": 0},
+        {"id": "b", "text": {"ar": "تسيبه قربان", "en": "Leave it as an offering"}, "effects": {"counters": {"gods": 2, "people": -1}}, "risk": 0},
+        {"id": "c", "text": {"ar": "تبيعه", "en": "Sell it"}, "effects": {"counters": {"silver": 2, "gods": -1, "people": -1}}, "risk": 0}
+      ]
+    },
+    {
+      "id": "ev_fire_store",
+      "band": "mid",
+      "chapters": [4, 5, 6, 7],
+      "condition": {},
+      "text": {
+        "ar": "حريقة في المخزن في نص الليل، والناس بتجري بالماية والفضة بتسيح.",
+        "en": "A fire in the store in the middle of the night, people running with water, silver running in the heat."
+      },
+      "image": "ev_fire_store",
+      "choices": [
+        {"id": "a", "text": {"ar": "تنقذ الفضة", "en": "Save the silver"}, "effects": {"counters": {"silver": -1, "people": -1}}, "risk": 1},
+        {"id": "b", "text": {"ar": "تنقذ الناس", "en": "Save the people"}, "effects": {"counters": {"people": 2, "silver": -2}}, "risk": 1},
+        {"id": "c", "text": {"ar": "تدوّر على اللي ولّع", "en": "Hunt whoever lit it"}, "effects": {"flags": {"arsonist_found": true}, "counters": {"warriors": 1, "silver": -2}}, "risk": 1}
+      ]
+    },
+    {
+      "id": "ev_plague",
+      "band": "mid",
+      "chapters": [5, 6, 7],
+      "condition": {"counters_min": {"people": 2}},
+      "text": {
+        "ar": "وباء في المستوطنة، والعرّافين بيقولوا إنه غضب الآلهة، والكاهن بيقول إنه من الماية.",
+        "en": "A sickness in the settlement. The healers say it is the gods' anger; the priest says it is the water."
+      },
+      "image": "ev_plague",
+      "choices": [
+        {"id": "a", "text": {"ar": "تقفل المستوطنة", "en": "Seal the settlement"}, "effects": {"counters": {"people": -1, "gods": 1}, "flags": {"quarantine": true}}, "risk": 0},
+        {"id": "b", "text": {"ar": "تفتح كل حاجة وتداوي", "en": "Open everything and treat the sick"}, "effects": {"counters": {"silver": -2, "people": 2}}, "risk": 1},
+        {"id": "c", "text": {"ar": "تقدم قربان للآلهة", "en": "Make an offering to the gods"}, "effects": {"counters": {"gods": 2, "silver": -1, "people": -1}}, "risk": 0}
+      ]
+    },
+    {
+      "id": "ev_anonymous_letter",
+      "band": "mid",
+      "chapters": [5, 6],
+      "condition": {},
+      "text": {
+        "ar": "رسالة من غير اسم، مكتوبة على جلد، بتقول إن في حد في بيتك بيبيع كلامك.",
+        "en": "A letter with no name, written on hide, saying someone in your own house is selling your words."
+      },
+      "image": "ev_anonymous_letter",
+      "choices": [
+        {"id": "a", "text": {"ar": "تصدّقها وتفتّش", "en": "Believe it and search"}, "effects": {"counters": {"people": -1}, "loyalty": {"harald": -1}, "flags": {"letter_acted": true}}, "risk": 0},
+        {"id": "b", "text": {"ar": "تسيبه", "en": "Ignore it"}, "effects": {"flags": {"letter_ignored": true}}, "risk": 0},
+        {"id": "c", "text": {"ar": "توريها لمراتك", "en": "Show it to your wife"}, "effects": {"loyalty": {"wife": 1}, "flags": {"wife_saw_letter": true}}, "risk": 0}
+      ]
+    },
+    {
+      "id": "ev_girl_warrior",
+      "band": "mid",
+      "chapters": [5, 6, 7],
+      "condition": {},
+      "text": {
+        "ar": "بنت من قرية مهدومة واقفة قدامك، وبتقول إنها عايزة تبقى محاربة، ومحدش هيمنعها.",
+        "en": "A girl from a ruined village stands in front of you and says she will be a fighter, and nobody will stop her."
+      },
+      "image": "ev_girl_warrior",
+      "choices": [
+        {"id": "a", "text": {"ar": "تاخدها", "en": "Take her"}, "effects": {"counters": {"warriors": 1, "people": -1}, "flags": {"girl_warrior": true}, "memory": ["the_girl"]}, "risk": 0},
+        {"id": "b", "text": {"ar": "ترفضها", "en": "Refuse her"}, "effects": {"counters": {"people": 1}}, "risk": 0},
+        {"id": "c", "text": {"ar": "تبعتها لابنتك", "en": "Send her to your daughter"}, "effects": {"loyalty": {"daughter": 1}, "flags": {"girl_with_daughter": true}}, "risk": 0}
+      ]
+    }
+    ,
+    {
+      "id": "ev_silver_quarrel",
+      "band": "late",
+      "chapters": [7, 8, 9],
+      "condition": {"counters_min": {"warriors": 2}},
+      "text": {
+        "ar": "اتنين من رجالتك بيتخانقوا على فضة قدام الكل، وكل واحد بيقول إنه الأحق.",
+        "en": "Two of your men are quarrelling over silver in front of everyone, each saying he has the better claim."
+      },
+      "image": "ev_silver_quarrel",
+      "choices": [
+        {"id": "a", "text": {"ar": "تقسّمها بينهم", "en": "Split it between them"}, "effects": {"counters": {"silver": -1}, "loyalty": {"harald": 1, "uffe": 1}}, "risk": 0},
+        {"id": "b", "text": {"ar": "تاخدها للخزنة", "en": "Take it for the treasury"}, "effects": {"counters": {"silver": 1}, "loyalty": {"harald": -1, "uffe": -1}}, "risk": 0},
+        {"id": "c", "text": {"ar": "تخلي اللي يكسب النزال ياخدها", "en": "Let the winner of a fight take it"}, "effects": {"counters": {"warriors": 1}, "loyalty": {"uffe": 1, "harald": -1}}, "risk": 1}
+      ]
+    },
+    {
+      "id": "ev_olaf_sails_past",
+      "band": "late",
+      "chapters": [6, 7, 8],
+      "condition": {},
+      "text": {
+        "ar": "سفينة أولاف بتعدي قريبة من شطك، وواقف على مقدمتها بيبص ناحيتك ومش بيسلّم.",
+        "en": "Olaf's ship passes close to your shore, and he stands at the prow looking your way without a greeting."
+      },
+      "image": "ev_olaf_sails_past",
+      "choices": [
+        {"id": "a", "text": {"ar": "تبعته مركب يستفزه", "en": "Send a boat to provoke him"}, "effects": {"reputation": {"fear": 1}, "flags": {"provoked_olaf": true}}, "risk": 1},
+        {"id": "b", "text": {"ar": "تسيبه يعدي", "en": "Let him pass"}, "effects": {"counters": {"people": 1}}, "risk": 0},
+        {"id": "c", "text": {"ar": "تبعتله هدية", "en": "Send him a gift"}, "effects": {"counters": {"silver": -2, "gods": 1}, "flags": {"gift_to_olaf": true}}, "risk": 0}
+      ]
+    },
+    {
+      "id": "ev_claims_brother",
+      "band": "late",
+      "chapters": [7, 8],
+      "condition": {},
+      "text": {
+        "ar": "راجل بيقول إنه أخوك اللي الناس قالت إنه مات في البحر، ووشه فيه حاجة من وشك.",
+        "en": "A man says he is your brother, the one everyone said drowned, and there is something of your face in his."
+      },
+      "image": "ev_claims_brother",
+      "choices": [
+        {"id": "a", "text": {"ar": "تصدّقه وتدخله", "en": "Believe him and take him in"}, "effects": {"counters": {"people": 1}, "flags": {"brother_in": true}, "memory": ["the_brother"]}, "risk": 1},
+        {"id": "b", "text": {"ar": "تختبره", "en": "Test him"}, "effects": {"flags": {"brother_tested": true}}, "risk": 0},
+        {"id": "c", "text": {"ar": "تطرده", "en": "Send him away"}, "effects": {"counters": {"people": -1, "gods": -1}}, "risk": 0}
+      ]
+    },
+    {
+      "id": "ev_mast_breaks",
+      "band": "late",
+      "chapters": [6, 7, 8, 9],
+      "condition": {"flags_required": ["has_boat"]},
+      "text": {
+        "ar": "عاصفة بتكسر الصاري، والمركب بياخد الماية من كل ناحية.",
+        "en": "A storm snaps the mast, and the boat is taking water from every side."
+      },
+      "image": "ev_mast_breaks",
+      "choices": [
+        {"id": "a", "text": {"ar": "تقطع الصاري بنفسك", "en": "Cut the mast yourself"}, "effects": {"counters": {"warriors": -1, "gods": 1}, "flags": {"mast_lost": true}}, "risk": 2},
+        {"id": "b", "text": {"ar": "ترمي الحمولة", "en": "Throw the cargo overboard"}, "effects": {"counters": {"silver": -3}}, "risk": 0},
+        {"id": "c", "text": {"ar": "تدعي وتكمّل", "en": "Pray and hold on"}, "effects": {"counters": {"gods": 1, "warriors": -1}}, "risk": 2}
+      ]
+    },
+    {
+      "id": "ev_dream",
+      "band": "late",
+      "chapters": [7, 8, 9],
+      "condition": {"flags_required": ["heard_prophecy"]},
+      "text": {
+        "ar": "بتشوف في المنام العرش وهو معمول من عضم، وفولفا واقفة جنبه وبتقول حاجة مش سامعها.",
+        "en": "You dream of the throne built out of bone, Volva standing beside it saying something you cannot hear."
+      },
+      "image": "ev_dream",
+      "choices": [
+        {"id": "a", "text": {"ar": "تقوم وتسأل العرّافين", "en": "Wake and ask the seers"}, "effects": {"counters": {"gods": 1}, "memory": ["bone_throne"]}, "risk": 0},
+        {"id": "b", "text": {"ar": "تسكت على الحلم", "en": "Keep the dream to yourself"}, "effects": {"flags": {"dream_hidden": true}}, "risk": 0},
+        {"id": "c", "text": {"ar": "تحكي لمراتك", "en": "Tell your wife"}, "effects": {"loyalty": {"wife": 1}, "flags": {"wife_knows_dream": true}}, "risk": 0}
+      ]
+    },
+    {
+      "id": "ev_strange_guest",
+      "band": "late",
+      "chapters": [8, 9],
+      "condition": {},
+      "text": {
+        "ar": "ضيف غريب بيوصل في الليلة اللي قبل المعركة، وبيسأل أسئلة عن بيتك مش عن جيشك.",
+        "en": "A strange guest arrives the night before the battle, asking questions about your house rather than your army."
+      },
+      "image": "ev_strange_guest",
+      "choices": [
+        {"id": "a", "text": {"ar": "تستقبله", "en": "Host him"}, "effects": {"flags": {"guest_hosted": true}, "counters": {"gods": 1}}, "risk": 1},
+        {"id": "b", "text": {"ar": "تسجنه لحد الصبح", "en": "Lock him up until morning"}, "effects": {"counters": {"people": -1}, "flags": {"guest_jailed": true}}, "risk": 0},
+        {"id": "c", "text": {"ar": "تطرده برّه السور", "en": "Put him outside the wall"}, "effects": {"counters": {"gods": -1}}, "risk": 0}
+      ]
+    }
+  ]
+}

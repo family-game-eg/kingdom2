@@ -1,0 +1,397 @@
+{
+ "schema_version": 1,
+ "game_id": "mamlakat-al-khiyana",
+ "title": {
+  "ar": "مملكة الخيانة",
+  "en": "Kingdom of Betrayal"
+ },
+ "studio": "A&E Studio",
+ "locale": {
+  "default": "ar",
+  "available": [
+   "ar",
+   "en"
+  ],
+  "direction": "rtl"
+ },
+ "files": {
+  "events": "events.json",
+  "chapters": [
+   "ch01.json",
+   "ch02.json",
+   "ch03.json",
+   "ch04.json",
+   "ch05.json",
+   "ch06.json",
+   "ch07.json",
+   "ch08.json",
+   "ch09.json",
+   "ch10.json"
+  ]
+ },
+ "start": {
+  "chapter": "ch01",
+  "scene": "ch01_s01",
+  "inputs": [
+   {
+    "var": "hero_name",
+    "label": {
+     "ar": "اسم البطل",
+     "en": "Name the hero"
+    },
+    "max_length": 16,
+    "required": true
+   }
+  ],
+  "counters": {
+   "warriors": 1,
+   "silver": 0,
+   "people": 2,
+   "gods": 5
+  },
+  "reputation": {
+   "fear": 0,
+   "respect": 0
+  },
+  "loyalty": {
+   "sigvald": 5,
+   "harald": 5,
+   "ketil": 5,
+   "uffe": 5,
+   "wife": 5,
+   "son": 5,
+   "daughter": 5
+  },
+  "faces": {
+   "widow": "waiting",
+   "boy": "waiting",
+   "traitor_brother": "waiting",
+   "market_girl": "waiting",
+   "father": "waiting"
+  },
+  "raid_level": null,
+  "flags": {},
+  "memory": []
+ },
+ "counter_bounds": {
+  "min": 0,
+  "max": 10
+ },
+ "loyalty_bounds": {
+  "min": 0,
+  "max": 10
+ },
+ "chapters": [
+  {
+   "id": "ch01",
+   "file": "ch01.json",
+   "title": {
+    "ar": "القرية بلا سفينة",
+    "en": "The Village Without a Ship"
+   },
+   "scenes": 8,
+   "built": true
+  },
+  {
+   "id": "ch02",
+   "file": "ch02.json",
+   "title": {
+    "ar": "السفينة",
+    "en": "The Ship"
+   },
+   "scenes": 10,
+   "built": false
+  },
+  {
+   "id": "ch03",
+   "file": "ch03.json",
+   "title": {
+    "ar": "الإيرل",
+    "en": "The Earl"
+   },
+   "scenes": 11,
+   "built": false
+  },
+  {
+   "id": "ch04",
+   "file": "ch04.json",
+   "title": {
+    "ar": "البيت",
+    "en": "The House"
+   },
+   "scenes": 8,
+   "built": false
+  },
+  {
+   "id": "ch05",
+   "file": "ch05.json",
+   "title": {
+    "ar": "الخيانة",
+    "en": "The Betrayal"
+   },
+   "scenes": 9,
+   "built": false
+  },
+  {
+   "id": "ch06",
+   "file": "ch06.json",
+   "title": {
+    "ar": "الطريق للعرش",
+    "en": "The Road to the Throne"
+   },
+   "scenes": 9,
+   "built": false
+  },
+  {
+   "id": "ch07",
+   "file": "ch07.json",
+   "title": {
+    "ar": "الملك",
+    "en": "The King"
+   },
+   "scenes": 9,
+   "built": false
+  },
+  {
+   "id": "ch08",
+   "file": "ch08.json",
+   "title": {
+    "ar": "الوريث",
+    "en": "The Heir"
+   },
+   "scenes": 9,
+   "built": false
+  },
+  {
+   "id": "ch09",
+   "file": "ch09.json",
+   "title": {
+    "ar": "الشتا الأخير",
+    "en": "The Last Winter"
+   },
+   "scenes": 6,
+   "built": false
+  },
+  {
+   "id": "ch10",
+   "file": "ch10.json",
+   "title": {
+    "ar": "اللي بعده",
+    "en": "What Comes After"
+   },
+   "scenes": 4,
+   "built": false
+  }
+ ],
+ "scene_types": {
+  "narration": {
+   "fields": [
+    "id",
+    "type",
+    "image",
+    "text",
+    "next"
+   ],
+   "notes": "linear beat, single next"
+  },
+  "decision": {
+   "fields": [
+    "id",
+    "type",
+    "image",
+    "text",
+    "input?",
+    "choices[]"
+   ],
+   "notes": "choice.next is a scene id, or null when the choice ends the chapter and end_of_chapter is present"
+  },
+  "petitioner": {
+   "fields": [
+    "id",
+    "type",
+    "face",
+    "image",
+    "text",
+    "choices[]"
+   ],
+   "notes": "same engine as decision; face sets state on the faces ledger"
+  },
+  "rumour": {
+   "fields": [
+    "id",
+    "type",
+    "image",
+    "text",
+    "rumour",
+    "choices[]"
+   ],
+   "notes": "rumour.is_true_if is evaluated on scene entry; each choice carries kind act|ignore|verify and separate true/false resolutions in effects_if_true and effects_if_false; the resolution text replaces text.after"
+  },
+  "fight": {
+   "fields": [
+    "id",
+    "type",
+    "image",
+    "text",
+    "fight"
+   ],
+   "notes": "fight.pre sets conditions, fight.moments is a count drawn from the shared combat pool, fight.win/lose/death are outcomes; death.mode restart_keep keeps the listed memory keys"
+  },
+  "ending": {
+   "fields": [
+    "id",
+    "type",
+    "image",
+    "text",
+    "ending"
+   ],
+   "notes": "no choices, ending.id matches an entry in endings"
+  }
+ },
+ "combat_pool": [
+  {
+   "key": "shore_wave",
+   "band": "all"
+  },
+  {
+   "key": "separated_dark",
+   "band": "all"
+  },
+  {
+   "key": "old_shield",
+   "band": "all"
+  },
+  {
+   "key": "archer_behind",
+   "band": "all"
+  },
+  {
+   "key": "mud",
+   "band": "all"
+  },
+  {
+   "key": "fallen_man",
+   "band": "all"
+  },
+  {
+   "key": "fire_smoke",
+   "band": "all"
+  },
+  {
+   "key": "big_axe",
+   "band": "all"
+  },
+  {
+   "key": "left_arm_wounded",
+   "band": "mid_late"
+  },
+  {
+   "key": "fleeing_enemy",
+   "band": "all"
+  },
+  {
+   "key": "few_men_left",
+   "band": "mid_late"
+  },
+  {
+   "key": "enemy_surrenders",
+   "band": "all"
+  }
+ ],
+ "endings": [
+  {
+   "id": "loved_king",
+   "title": {
+    "ar": "نهاية الملك المحبوب",
+    "en": "The Loved King"
+   },
+   "requires": {
+    "counters": {
+     "people": {
+      "min": 7
+     },
+     "gods": {
+      "min": 6
+     }
+    },
+    "raid_level": [
+     "low",
+     "medium"
+    ],
+    "flags_forbidden": [
+     "killed_traitor_publicly"
+    ],
+    "son_temperament_not": [
+     "spoiled"
+    ]
+   }
+  },
+  {
+   "id": "betrayal",
+   "title": {
+    "ar": "نهاية الخيانة",
+    "en": "The Betrayal"
+   },
+   "requires": {
+    "flags_required": [
+     "betrayal_open"
+    ],
+    "loyalty_any_below": 3
+   }
+  },
+  {
+   "id": "the_son",
+   "title": {
+    "ar": "نهاية الابن",
+    "en": "The Son"
+   },
+   "requires": {
+    "son_temperament_in": [
+     "hard",
+     "spoiled"
+    ]
+   }
+  },
+  {
+   "id": "sacrifice",
+   "title": {
+    "ar": "نهاية التضحية",
+    "en": "The Sacrifice"
+   },
+   "requires": {
+    "flags_required": [
+     "sacrifice_open"
+    ],
+    "counters": {
+     "people": {
+      "min": 4
+     }
+    },
+    "flags_any": [
+     "wife_in_danger",
+     "people_in_danger"
+    ]
+   }
+  },
+  {
+   "id": "legend",
+   "title": {
+    "ar": "نهاية الأسطورة",
+    "en": "The Legend"
+   },
+   "requires": {
+    "flags_required": [
+     "legend_open"
+    ],
+    "flags_any": [
+     "throne_refused",
+     "kingdom_left"
+    ],
+    "flags_forbidden": [
+     "heir_declared"
+    ]
+   }
+  }
+ ],
+ "ending_selection": "all endings whose requires pass are offered in the final scene; the player picks. if none pass, betrayal is the fallback."
+}

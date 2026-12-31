@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "chapter_id": "ch01",
+  "chapter_number": 1,
+  "title": {"ar": "القرية بلا سفينة", "en": "The Village Without a Ship"},
+  "summary": {
+    "ar": "نوردفيك في الشتا، وفولفا بتقول النبوءة، والإيرل غرِيمر بيعدّي وياخد جزية. البطل بيكتشف إن فيه غزوات محدش بيعرف عنها حاجة، وبيكسب قارب.",
+    "en": "Winter in Nordvik. Volva speaks the prophecy, Earl Grimr passes through and takes tribute, and the hero discovers raids nobody knows about. He ends the chapter with a boat."
+  },
+  "entry": "ch01_s01",
+  "scenes": [
+    {
+      "id": "ch01_s01",
+      "type": "narration",
+      "image": {"id": "ch01_s01", "brief": "نوردفيك في الشتا، البحر رمادي، مكان فاضي في المرسى، والبطل صغير في التلت التحتاني"},
+      "text": {
+        "ar": "نوردفيك في الشتا. البحر رمادي، والمرسى فيه مكان فاضي مكان السفينة اللي غرقت من سنتين. إنت ورجالتك بتصلّحوا شبكات لقرية تانية عشان تاكلوا، وبتعدّوا فضة مش موجودة.",
+        "en": "Nordvik in winter. The sea is grey, and the harbour has an empty berth where the boat sank two years ago. You and your men mend nets for the next village to eat, and count silver that isn't there."
+      },
+      "next": "ch01_s02"
+    },
+    {
+      "id": "ch01_s02",
+      "type": "decision",
+      "image": {"id": "ch01_s02", "brief": "فولفا عند النار، عمياء، العصاية في إيدها، والبطل واقف قصادها في ضلمة"},
+      "text": {
+        "ar": "فولفا، العرّافة العمياء، بتنده عليك قبل ما تبحر. بتقول إن العرش اللي هتقعد عليه معمول من خيانة، والخيانة هتيجي من أقرب الناس ليك، واللي هيحدد نهايتك مش سيفك، قلبك.",
+        "en": "Volva, the blind seeress, calls you over before you sail. She says the throne you sit on will be built from betrayal, the betrayal will come from the people closest to you, and what decides your end will not be your sword. It will be your heart."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "تسكت وتسمع للآخر", "en": "Stay quiet and hear her out"},
+          "effects": {"counters": {"gods": 1}, "flags": {"heard_prophecy": true}, "memory": ["prophecy_full"]},
+          "next": "ch01_s03"
+        },
+        {
+          "id": "b",
+          "text": {"ar": "تتريق عليها قدام الرجالة", "en": "Mock her in front of your men"},
+          "effects": {"counters": {"people": 1, "gods": -2}, "flags": {"mocked_seer": true}},
+          "next": "ch01_s03"
+        },
+        {
+          "id": "c",
+          "text": {"ar": "تسألها سؤال واحد: مين هيخوني؟", "en": "Ask her one thing: who will betray me?"},
+          "effects": {"flags": {"asked_who": true}, "memory": ["prophecy_half"]},
+          "next": "ch01_s03"
+        }
+      ]
+    },
+    {
+      "id": "ch01_s03",
+      "type": "decision",
+      "image": {"id": "ch01_s03", "brief": "غرِيمر واقف على مقدمة مركبه، رجالتة بينزّلوا صناديق، وأهل القرية واقفين في صف"},
+      "text": {
+        "ar": "غرِيمر بيوصل بمراكبه وياخد جزية من نوردفيك: الفضة والشبك وأي حاجة تطلع من البحر. بيتبصلّك إنت بالذات قبل ما يمشي، وبيسأل عن اسمك.",
+        "en": "Grimr arrives with his boats and takes tribute from Nordvik: silver, nets, anything the sea gives up. He looks at you in particular before he leaves, and asks your name."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "تقابله وش لوش", "en": "Meet him face to face"},
+          "effects": {"counters": {"warriors": 1}, "flags": {"grimr_knows_you": true}},
+          "next": "ch01_s04"
+        },
+        {
+          "id": "b",
+          "text": {"ar": "تسيبه ياخد ويمشي", "en": "Let him take it and go"},
+          "effects": {"counters": {"people": -1, "warriors": -1}},
+          "next": "ch01_s04"
+        },
+        {
+          "id": "c",
+          "text": {"ar": "تتبع رجالتة في الضلمة", "en": "Follow his men in the dark"},
+          "effects": {"reputation": {"fear": 1}, "flags": {"knows_secret_raids": true}, "memory": ["earl_route_seen"]},
+          "next": "ch01_s04"
+        }
+      ]
+    },
+    {
+      "id": "ch01_s04",
+      "type": "decision",
+      "image": {"id": "ch01_s04", "brief": "قرية محروقة على الشط، الخشب لسه بيدخّن، ومفيش أثر لمراكب"},
+      "text": {
+        "ar": "في الصبح بتلاقي قرية على الشط محروقة على آخرها. محدش عارف مين حرّقها، والخشب لسه بيدخّن، ومفيش أثر لمراكب على الرمل.",
+        "en": "In the morning you find a village on the shore burned to the ground. Nobody knows who did it. The wood is still smoking and there are no boat tracks on the sand."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "تدفن الميتين", "en": "Bury the dead"},
+          "effects": {"counters": {"gods": 1}, "flags": {"buried_strangers": true}},
+          "next": "ch01_s05"
+        },
+        {
+          "id": "b",
+          "text": {"ar": "تدوّر على أثر", "en": "Look for a trace"},
+          "effects": {"counters": {"warriors": 1}, "flags": {"found_earl_mark": true}, "memory": ["earl_mark"]},
+          "next": "ch01_s05"
+        },
+        {
+          "id": "c",
+          "text": {"ar": "تاخد اللي فضل من الفضة", "en": "Take what silver is left"},
+          "effects": {"counters": {"silver": 1, "gods": -1}, "flags": {"looted_the_dead": true}},
+          "next": "ch01_s05"
+        }
+      ]
+    }
+    ,
+    {
+      "id": "ch01_s05",
+      "type": "decision",
+      "image": {"id": "ch01_s05", "brief": "مركب غرِيمر واقف في خليج ضلمة، رجالتة بينزّلوا صناديق، والبطل مبصوب من بعيد بين الصخور"},
+      "text": {
+        "ar": "بالليل بتشوف مركب غرِيمر واقف في خليج محدش من أهل نوردفيك بيروحه، ورجالتة بينزّلوا صناديق في الضلمة. ده مش الجزية. ده حاجة تانية.",
+        "en": "At night you see Grimr's boat anchored in a cove nobody from Nordvik goes to, his men unloading chests in the dark. This is not tribute. This is something else."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "تتبعه في الضباب", "en": "Follow it into the fog"},
+          "effects": {"reputation": {"fear": 1}, "flags": {"knows_route": true}, "memory": ["earl_route"]},
+          "next": "ch01_s06"
+        },
+        {
+          "id": "b",
+          "text": {"ar": "تروح تقول للناس", "en": "Go and tell the village"},
+          "effects": {"counters": {"people": 1}, "flags": {"told_village": true}},
+          "next": "ch01_s06"
+        },
+        {
+          "id": "c",
+          "text": {"ar": "تسكت لحد ما تجهز", "en": "Say nothing until you are ready"},
+          "effects": {"counters": {"people": -1}, "flags": {"waited": true}},
+          "next": "ch01_s06"
+        }
+      ]
+    },
+    {
+      "id": "ch01_s06",
+      "type": "petitioner",
+      "face": "widow",
+      "image": {"id": "ch01_s06", "brief": "ست واقفة على باب بيت خشب، شال على كتفها، والبطل واقف في الباب"},
+      "text": {
+        "ar": "ست واقفة على بابك. جوزها كان من نوردفيك ومات في غزوة من غزوات غرِيمر، وعايزة تعرف مين قتله، وعايزة حقّه من اللي اتاخد.",
+        "en": "A woman is standing at your door. Her husband was from Nordvik and died in one of Grimr's raids. She wants to know who killed him, and she wants his share of what was taken."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "توعدها تعرف", "en": "Promise her you will find out"},
+          "effects": {"counters": {"people": 1}, "faces": {"widow": "grateful"}, "flags": {"promised_widow": true}, "memory": ["widow_promise"]},
+          "next": "ch01_s07"
+        },
+        {
+          "id": "b",
+          "text": {"ar": "تقولها متعرفش", "en": "Tell her you don't know"},
+          "effects": {"counters": {"people": -1}, "faces": {"widow": "angry"}},
+          "next": "ch01_s07"
+        },
+        {
+          "id": "c",
+          "text": {"ar": "تسألها هي شافت إيه", "en": "Ask her what she saw"},
+          "effects": {"faces": {"widow": "waiting"}, "flags": {"widow_witness": true}, "memory": ["earl_men_described"]},
+          "next": "ch01_s07"
+        }
+      ]
+    },
+    {
+      "id": "ch01_s07",
+      "type": "decision",
+      "image": {"id": "ch01_s07", "brief": "رجالة الإيرل بينزّلوا في المرسى، قواربهم على الرمل، والبطل ورجالتة واقفين قصادهم"},
+      "text": {
+        "ar": "رجالة غرِيمر بينزلوا المرسى وبيقولوا إن المكان بقى بتاعه، وإن أي قارب يتحرك من هنا لازم يدفع.",
+        "en": "Grimr's men come down to the harbour and say the place belongs to him now, and any boat that moves from here pays for it."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "تحارب على المرسى", "en": "Fight them on the harbour"},
+          "effects": {"counters": {"warriors": 1}, "flags": {"lost_a_man": true, "has_boat": true}, "memory": ["first_death"]},
+          "next": "ch01_s08"
+        },
+        {
+          "id": "b",
+          "text": {"ar": "تساومهم", "en": "Make a deal with them"},
+          "effects": {"counters": {"silver": -1}, "flags": {"in_debt": true, "has_boat": true}},
+          "next": "ch01_s08"
+        },
+        {
+          "id": "c",
+          "text": {"ar": "تسيبهم", "en": "Let them have it"},
+          "effects": {"counters": {"people": -1}, "reputation": {"fear": 1}, "flags": {"lost_harbour": true, "has_boat": true, "stole_boat": true}},
+          "next": "ch01_s08"
+        }
+      ]
+    },
+    {
+      "id": "ch01_s08",
+      "type": "decision",
+      "image": {"id": "ch01_s08", "brief": "قارب صغير على الماية في الفجر، أربعة رجالة واقفين على الشط، والبطل على مقدمته"},
+      "text": {
+        "ar": "القارب بقى بتاعك، وغرِيمر لسه مش عارف مين إنت. محتاج اسم، ومحتاج تعرف مين هيروح معاك أول مرة. كيتل بيفضل مع الفضة، لأنه هو اللي بيعرف يعدّها.",
+        "en": "The boat is yours, and Grimr still does not know who you are. It needs a name, and you need to decide who sails with you the first time. Ketil stays behind with the silver, because he is the one who can count it."
+      },
+      "input": {"var": "boat_name", "label": {"ar": "اسم القارب", "en": "Name the boat"}, "max_length": 18},
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "سيغفالد العجوز", "en": "Sigvald, the old one"},
+          "effects": {"loyalty": {"sigvald": 1, "uffe": -1}, "flags": {"uffe_slighted": true, "ketil_kept_silver": true}},
+          "next": null
+        },
+        {
+          "id": "b",
+          "text": {"ar": "هارالد الطايش", "en": "Harald, the reckless one"},
+          "effects": {"loyalty": {"harald": 1, "sigvald": -1}, "flags": {"harald_trusted": true, "ketil_kept_silver": true}},
+          "next": null
+        },
+        {
+          "id": "c",
+          "text": {"ar": "أوفه اللي بيحارب عشان فلوس", "en": "Uffe, the one who fights for coin"},
+          "effects": {"loyalty": {"uffe": 1, "sigvald": -1}, "flags": {"uffe_trusted": true, "ketil_kept_silver": true}},
+          "next": null
+        }
+      ],
+      "end_of_chapter": {"next_chapter": "ch02", "next_scene": "ch02_s01"}
+    }
+  ]
+}
