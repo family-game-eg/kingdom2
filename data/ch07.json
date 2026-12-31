@@ -1,0 +1,327 @@
+{
+  "schema_version": 1,
+  "chapter_id": "ch07",
+  "chapter_number": 7,
+  "title": {"ar": "الملك", "en": "The King"},
+  "summary": {
+    "ar": "أول شتا كملك: ضرايب، ومعبد، وناس زعلانة، وولاد بيكبروا وبيطلبوا حاجات هتعملهم. وفولفا بتسيب المستوطنة.",
+    "en": "The first winter as king: taxes, the temple, people who are unhappy, and children growing up and asking for the things that will make them. Volva leaves the settlement."
+  },
+  "entry": "ch07_s01",
+  "scenes": [
+    {
+      "id": "ch07_s01",
+      "type": "decision",
+      "image": {"id": "ch07_s01", "brief": "فولفا ماشية في الضباب بعيد، والبطل واقف على باب القاعة بيبصلها، والناس حواليه"},
+      "text": {
+        "ar": "فولفا سابت المستوطنة في الليل من غير كلام، ومحدش عرف رايحة فين. في الصبح، القاعة محتاجة فضة، والضريبة أول قرار.",
+        "en": "Volva left the settlement in the night without a word, and nobody knows where she went. In the morning the hall needs silver, and the tax is the first decision."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "ترفع الضريبة", "en": "Raise the tax"},
+          "effects": {"counters": {"silver": 2, "people": -2}},
+          "next": "ch07_s02"
+        },
+        {
+          "id": "b",
+          "text": {"ar": "تسيبها زي ما هي", "en": "Leave it as it is"},
+          "effects": {"counters": {"people": 1, "silver": -1, "warriors": -1}},
+          "next": "ch07_s02"
+        },
+        {
+          "id": "c",
+          "text": {"ar": "تاخد من المعابد", "en": "Take from the temples"},
+          "effects": {"counters": {"silver": 2, "gods": -3}},
+          "next": "ch07_s02"
+        }
+      ]
+    },
+    {
+      "id": "ch07_s02",
+      "type": "decision",
+      "image": {"id": "ch07_s02", "brief": "معبد خشب، مذبح، كهنة واقفين، والبطل واقف قدامهم والنار في النص"},
+      "text": {
+        "ar": "الكهنة بيطلبوا قربان للآلهة عشان الشتا تعدي، والقربان بيكلّف فضة القاعة كلها تقريباً.",
+        "en": "The priests ask for an offering so the winter passes, and the offering costs most of the hall's silver."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "قربان كبير", "en": "A great offering"},
+          "effects": {"counters": {"gods": 2, "silver": -2}},
+          "next": "ch07_s03"
+        },
+        {
+          "id": "b",
+          "text": {"ar": "قربان صغير", "en": "A small offering"},
+          "effects": {"counters": {"gods": 1}},
+          "next": "ch07_s03"
+        },
+        {
+          "id": "c",
+          "text": {"ar": "ترفض", "en": "Refuse"},
+          "effects": {"counters": {"gods": -3, "people": -1}},
+          "next": "ch07_s03"
+        }
+      ]
+    },
+    {
+      "id": "ch07_s03",
+      "type": "decision",
+      "image": {"id": "ch07_s03", "brief": "مركب صغير في عاصفة، موجة أعلى من الصاري، وراجل واقف على مقدمته"},
+      "text": {
+        "ar": "في الليل، حد بيحكي حكاية الملك بيورن اللي أبحر غرب في العاصفة عشان يدوّر على أرض جديدة، ومارجعش. البحارة لسه بيقولوا إنهم بيشوفوا سفينته في الضباب.",
+        "en": "At night someone tells of King Bjorn, who sailed west into the storm looking for new land and never came back. Sailors still say they see his ship in the fog."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "تحلم تسيب العرش", "en": "Let yourself dream of leaving the throne"},
+          "effects": {"flags": {"legend_open": true}, "memory": ["bjorn_dream"]},
+          "next": "ch07_s04"
+        },
+        {
+          "id": "b",
+          "text": {"ar": "تقول لنفسك ده كلام عواجيز", "en": "Tell yourself that is old men's talk"},
+          "effects": {"counters": {"warriors": 1}},
+          "next": "ch07_s04"
+        }
+      ]
+    },
+    {
+      "id": "ch07_s04",
+      "type": "rumour",
+      "image": {"id": "ch07_s04", "brief": "كاهن واقف في سوق، بيبيع قمح من شوالات المعبد، والناس بتشتري"},
+      "text": {
+        "ar": "واحد من الناس بيقولك إن الكاهن بيبيع قمح المعبد في السوق، وإن الشوالات بتخرج من باب خلفي بالليل.",
+        "en": "Someone from the town tells you the priest is selling the temple's grain in the market, and that the sacks leave by a back door at night."
+      },
+      "rumour": {
+        "is_true_if": {"counters_max": {"gods": 4}},
+        "tell": {"ar": "الشوالات في المعبد بتقلّ، والناس برّه بتشتري قمح بسعر غالي.", "en": "The sacks in the temple are getting lighter, and people outside are buying grain at a high price."}
+      },
+      "choices": [
+        {
+          "id": "a",
+          "kind": "act",
+          "text": {"ar": "تحرق مخزنه", "en": "Burn his store"},
+          "effects_if_true": {"counters": {"gods": 1, "people": 1}, "flags": {"priest_exposed": true}},
+          "after_true": {"ar": "المخزن بيولع، والقحنة بتطلع، والناس بتعرف مين كان بيبيعهم.", "en": "The store burns, the grain comes out, and people learn who was selling them."},
+          "effects_if_false": {"counters": {"gods": -2, "people": -1}, "flags": {"priest_burned_innocent": true}},
+          "after_false": {"ar": "المخزن كان قمح الشتا، والشتا بيبقى أطول سنة.", "en": "The store was the winter grain, and that winter runs long."},
+          "next": "ch07_s05"
+        },
+        {
+          "id": "b",
+          "kind": "ignore",
+          "text": {"ar": "تسيبه", "en": "Leave it"},
+          "effects_if_true": {"counters": {"people": -2}, "flags": {"famine": true}},
+          "after_true": {"ar": "في آخر الشتا، القمح بيخلص، والناس بتموت على باب المعبد.", "en": "By the end of winter the grain is gone, and people die at the temple door."},
+          "effects_if_false": {},
+          "after_false": {"ar": "مفيش حاجة، والقمح في مكانه.", "en": "Nothing happens, and the grain is where it should be."},
+          "next": "ch07_s05"
+        },
+        {
+          "id": "c",
+          "kind": "verify",
+          "text": {"ar": "تتحقق", "en": "Check it"},
+          "effects_if_true": {"flags": {"priest_traced": true}, "memory": ["priest_to_olaf"]},
+          "after_true": {"ar": "بتتبع الشوالات، وبتلاقي إنها رايحة لجيش أولاف.", "en": "You follow the sacks and find they are going to Olaf's army."},
+          "effects_if_false": {"counters": {"people": -1}, "flags": {"priest_clean": true}},
+          "after_false": {"ar": "بتضيّع أسبوع، والكاهن كان بيدّي القمح للناس في السر.", "en": "You lose a week, and the priest was giving the grain to people in secret."},
+          "next": "ch07_s05"
+        }
+      ]
+    },
+    {
+      "id": "ch07_s05",
+      "type": "decision",
+      "image": {"id": "ch07_s05", "brief": "ناس واقفين قدام القاعة، راجل كبير بيتكلم، والبطل واقف على المرقى"},
+      "text": {
+        "ar": "الناس واقفين قدام القاعة وعايزين يتكلموا. فيهم اللي عايز أرض، وفيهم اللي عايز حكم، وفيهم اللي ابنه اتاخد في الحرب.",
+        "en": "People stand outside the hall wanting to speak. Some want land, some want justice, some want a son back from the war."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "تسمع بنفسك", "en": "Hear them yourself"},
+          "effects": {"counters": {"people": 2}, "flags": {"heard_people": true}},
+          "next": "ch07_s06"
+        },
+        {
+          "id": "b",
+          "text": {"ar": "تبعث واليك", "en": "Send your steward"},
+          "effects": {"counters": {"people": -1, "silver": -1}, "flags": {"steward_rule": true}},
+          "next": "ch07_s06"
+        },
+        {
+          "id": "c",
+          "text": {"ar": "تحط حامية على السوق", "en": "Put a guard on the market"},
+          "effects": {"counters": {"people": -1}, "reputation": {"fear": 1}, "flags": {"market_guard": true}},
+          "next": "ch07_s06"
+        }
+      ]
+    }
+    ,
+    {
+      "id": "ch07_s06",
+      "type": "decision",
+      "image": {"id": "ch07_s06", "brief": "ابن البطل شاب واقف قدامه في القاعة، درع صغير على كتفه، وعينه على الباب"},
+      "text": {
+        "ar": "ابنك بقى كبير، وبيطلب ينزل يحارب معاك. طلبه مش طلب ولد، ده أول مرة يقولك إنه راجل.",
+        "en": "Your son is grown, and asks to ride out and fight beside you. This is not a boy's request, it is the first time he tells you he is a man."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "تبعته", "en": "Let him go"},
+          "effects": {"counters": {"warriors": 1}, "loyalty": {"son": 1}, "flags": {"son_sent_to_war": true}},
+          "next": "ch07_s07"
+        },
+        {
+          "id": "b",
+          "text": {"ar": "تمنعه", "en": "Forbid it"},
+          "effects": {"loyalty": {"son": -2}, "flags": {"son_forbidden": true}},
+          "set": {"son_temperament": "hard"},
+          "next": "ch07_s07"
+        },
+        {
+          "id": "c",
+          "text": {"ar": "تبعته مع أوفه يراقبه", "en": "Send him with Uffe to watch him"},
+          "effects": {"counters": {"warriors": 1}, "loyalty": {"son": -1, "uffe": 1}, "flags": {"son_with_uffe": true}},
+          "set": {"son_temperament": "hard"},
+          "next": "ch07_s07"
+        }
+      ]
+    },
+    {
+      "id": "ch07_s07",
+      "type": "decision",
+      "image": {"id": "ch07_s07", "brief": "بنت البطل في ساحة تدريب، سيف خشب في إيدها، ورجالة بيبصولها"},
+      "text": {
+        "ar": "بنتك عايزة تتدرب على السيف، ومش بتطلب، بتقول. والرجالة واقفين بيبصولك عشان يعرفوا رأيك.",
+        "en": "Your daughter wants to train with a sword, and she is not asking, she is telling you. The men stand watching to learn what you think."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "توافق", "en": "Agree"},
+          "effects": {"counters": {"warriors": 1}, "reputation": {"fear": 1}, "loyalty": {"daughter": 1}},
+          "set": {"daughter_temperament": "strong"},
+          "next": "ch07_s08"
+        },
+        {
+          "id": "b",
+          "text": {"ar": "ترفض", "en": "Refuse"},
+          "effects": {"loyalty": {"daughter": -2}, "flags": {"daughter_refused": true}},
+          "set": {"daughter_temperament": "protected"},
+          "next": "ch07_s08"
+        },
+        {
+          "id": "c",
+          "text": {"ar": "تعلّمها السياسة بدل السيف", "en": "Teach her statecraft instead"},
+          "effects": {"loyalty": {"daughter": 1}, "flags": {"daughter_politics": true}},
+          "set": {"daughter_temperament": "cunning"},
+          "next": "ch07_s08"
+        }
+      ]
+    },
+    {
+      "id": "ch07_s08",
+      "type": "petitioner",
+      "face": "market_girl",
+      "image": {"id": "ch07_s08", "brief": "بنت صغيرة واقفة على باب القاعة، شايلة صندوق صغير، والناس بيبصولها"},
+      "text": {
+        "ar": "بنت من السوق واقفة على بابك، وبتطلب تفتح دكان من غير ضريبة أول سنة، وبتقول إنها بتشتري من مين وتبيع لمين.",
+        "en": "A girl from the market stands at your door asking to open a shop without tax for the first year, and says she knows who buys from whom."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "تعفيها", "en": "Exempt her"},
+          "effects": {"counters": {"silver": -1, "people": 1}, "faces": {"market_girl": "grateful"}, "flags": {"market_girl_exempt": true}},
+          "next": "ch07_s09"
+        },
+        {
+          "id": "b",
+          "text": {"ar": "ترفض", "en": "Refuse"},
+          "effects": {"counters": {"silver": 1, "people": -1}, "faces": {"market_girl": "angry"}},
+          "next": "ch07_s09"
+        },
+        {
+          "id": "c",
+          "text": {"ar": "تعفيها بشرط تشتغل عينك في السوق", "en": "Exempt her if she becomes your eye in the market"},
+          "effects": {"faces": {"market_girl": "grateful"}, "flags": {"market_eye": true}, "memory": ["market_eye"]},
+          "next": "ch07_s09"
+        }
+      ]
+    },
+    {
+      "id": "ch07_s09",
+      "type": "decision",
+      "image": {"id": "ch07_s09", "brief": "سيغريد واقفة في الضلمة مع راجلين، خريطة صغيرة في إيدها، والبطل بيسمع"},
+      "text": {
+        "ar": "سيغريد بتبعتلك واحد يقولك إن إريك بيجمع رجالة، وإنه بيتكلم عن العرش بصوت عالي.",
+        "en": "Sigrid sends word that Erik is gathering men, and talking about the throne out loud."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "تصدّقها وتضرب إريك", "en": "Believe her and strike Erik"},
+          "effects": {"counters": {"warriors": 1, "people": -1}, "flags": {"erik_struck": true}},
+          "next": "ch07_s10"
+        },
+        {
+          "id": "b",
+          "text": {"ar": "تكدّبها", "en": "Dismiss it"},
+          "effects": {"flags": {"sigrid_dismissed": true}, "memory": ["erik_grows"]},
+          "next": "ch07_s10"
+        },
+        {
+          "id": "c",
+          "text": {"ar": "تسأل ابنك رأيه", "en": "Ask your son what he thinks"},
+          "effects": {"loyalty": {"son": 1}, "flags": {"son_asked": true}},
+          "next": "ch07_s10"
+        }
+      ]
+    },
+    {
+      "id": "ch07_s10",
+      "type": "decision",
+      "image": {"id": "ch07_s10", "brief": "القاعة مليانة، الابن والبنت واقفين في النص، والبطل على الكرسي"},
+      "text": {
+        "ar": "القاعة عايزة تعرف مين هيقعد بعدك. السؤال ده مش سؤال دلوقتي، هو سؤال بيفضل مفتوح ويوجع كل سنة.",
+        "en": "The hall wants to know who sits after you. This is not a question for today, it is one that stays open and hurts every year."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "الابن", "en": "The son"},
+          "effects": {"loyalty": {"son": 1, "daughter": -2}, "flags": {"heir_declared": true, "heir_son": true}},
+          "next": null
+        },
+        {
+          "id": "b",
+          "text": {"ar": "البنت", "en": "The daughter"},
+          "effects": {"counters": {"people": -1}, "loyalty": {"daughter": 2, "son": -2}, "flags": {"heir_declared": true, "heir_daughter": true}},
+          "next": null
+        },
+        {
+          "id": "c",
+          "text": {"ar": "تعلنهم الاتنين", "en": "Declare them both"},
+          "effects": {"flags": {"heir_declared": true, "heir_both": true}, "memory": ["two_heirs"]},
+          "next": null
+        },
+        {
+          "id": "d",
+          "text": {"ar": "تسكت ومتقولش حاجة", "en": "Say nothing"},
+          "effects": {"counters": {"people": -1}, "flags": {"heir_undeclared": true}},
+          "next": null
+        }
+      ],
+      "end_of_chapter": {"next_chapter": "ch08", "next_scene": "ch08_s01"}
+    }
+  ]
+}

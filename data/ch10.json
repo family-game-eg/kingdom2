@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "chapter_id": "ch10",
+  "chapter_number": 10,
+  "title": {"ar": "اللي بعده", "en": "What Comes After"},
+  "summary": {
+    "ar": "الوريث بيقعد، وبيبدأ بندوب أبوه. أربع مشاهد بس، وكل واحدة بتقول إذا كان الابن اتعلّم من أبوه ولا لأ.",
+    "en": "The heir takes the seat and starts with his father's scars. Four scenes, and each one says whether the son learned from his father or not."
+  },
+  "entry": "ch10_s01",
+  "scenes": [
+    {
+      "id": "ch10_s01",
+      "type": "narration",
+      "image": {"id": "ch10_s01", "brief": "شاب قاعد على كرسي كبير، القاعة نصها رماد، والناس واقفين بعيد"},
+      "text": {
+        "ar": "الوريث قعد، والقاعة نصها رماد. بيبدأ بندوب أبوه: فضة ناقصة، ورجالة مش راضية، وأعداء أبوة لسه عايشين.",
+        "en": "The heir takes the seat with half the hall in ash. He starts with his father's scars: silver short, men unhappy, and his father's enemies still alive."
+      },
+      "variants": {
+        "son_temperament": {
+          "hard": {"ar": "بيبدأ بالحديد، وبيقول للناس إن اللي كان بيمشي على أطراف رجله خلص.", "en": "He starts with iron, and tells the hall that the years of treading carefully are over."},
+          "spoiled": {"ar": "بيبدأ ومراته وأخته واقفين حواليه، لأن مفيش حد فيهم واثق إنه يقدر يقف لوحده.", "en": "He starts with his wife and sister standing around him, because none of them trusts him to stand alone."},
+          "balanced": {"ar": "بيبدأ بإنه يسمع، وده اللي كان أبوه بيعمله في أحسن أيامه.", "en": "He starts by listening, which is what his father did on his best days."}
+        }
+      },
+      "next": "ch10_s02"
+    },
+    {
+      "id": "ch10_s02",
+      "type": "decision",
+      "image": {"id": "ch10_s02", "brief": "الوريث واقف قدام الناس، ورجالة أبوه في صف جانب، والناس العاديين في صف تاني"},
+      "text": {
+        "ar": "الناس عايزة تعرف هو هيبقى مين: ابن أبوه، ولا حاجة تانية. ورجالة أبوه واقفين مستنيين كلمة.",
+        "en": "People want to know who he is: his father's son, or something else. His father's men stand waiting for a word."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "يكمّل سياسة أبوه", "en": "Carry on his father's policy"},
+          "effects": {"counters": {"warriors": 2, "people": -2}},
+          "set": {"heir_path": "father"},
+          "next": "ch10_s03"
+        },
+        {
+          "id": "b",
+          "text": {"ar": "يصلّح", "en": "Make it right"},
+          "effects": {"counters": {"people": 2, "warriors": -1}},
+          "set": {"heir_path": "repair"},
+          "next": "ch10_s03"
+        },
+        {
+          "id": "c",
+          "text": {"ar": "يتبرّى من أبوه قدام الناس", "en": "Denounce his father in front of them"},
+          "effects": {"counters": {"people": 2, "warriors": -2, "gods": -1}},
+          "set": {"heir_path": "denounce"},
+          "next": "ch10_s03"
+        }
+      ]
+    },
+    {
+      "id": "ch10_s03",
+      "type": "petitioner",
+      "face": "heir_petitioner",
+      "image": {"id": "ch10_s03", "brief": "راجل كبير واقف على باب القاعة، شايل حاجة في إيده، والوريث قاعد على الكرسي"},
+      "text": {
+        "ar": "راجل كبير واقف على الباب، وبيطلب حاجة صغيرة. هو نفسه اللي وقف على باب أبوك من سنين، أو ابنه.",
+        "en": "An old man stands at the door asking for something small. He is the same man who stood at your father's door years ago, or his son."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "يقضيها له", "en": "Grant it"},
+          "effects": {"counters": {"people": 2, "silver": -1}, "faces": {"heir_petitioner": "grateful"}},
+          "next": "ch10_s04"
+        },
+        {
+          "id": "b",
+          "text": {"ar": "يرفض", "en": "Refuse"},
+          "effects": {"counters": {"people": -1}, "faces": {"heir_petitioner": "angry"}},
+          "next": "ch10_s04"
+        },
+        {
+          "id": "c",
+          "text": {"ar": "يسأله هو عمل إيه زمان", "en": "Ask him what happened back then"},
+          "effects": {"faces": {"heir_petitioner": "broken"}, "flags": {"heir_learned_past": true}, "memory": ["the_past_heard"]},
+          "next": "ch10_s04"
+        }
+      ]
+    },
+    {
+      "id": "ch10_s04",
+      "type": "decision",
+      "image": {"id": "ch10_s04", "brief": "الوريث واقف على الشط، مراكب في البحر، ورجالة مستنيين أمر"},
+      "text": {
+        "ar": "قرار واحد كبير قدامه، وهو نفس القرار اللي أبوه وقف عنده: الحرب، ولا الصلح، ولا الآلهة.",
+        "en": "One big decision, and it is the same one his father stood at: war, peace, or the gods."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "الحرب على اللي فضل من العدو", "en": "War on what is left of the enemy"},
+          "effects": {"counters": {"warriors": 1, "silver": -2}, "reputation": {"fear": 1}},
+          "set": {"heir_path_final": "war"},
+          "next": "ch10_s05"
+        },
+        {
+          "id": "b",
+          "text": {"ar": "الصلح", "en": "Peace"},
+          "effects": {"counters": {"people": 2, "warriors": -1}},
+          "set": {"heir_path_final": "peace"},
+          "next": "ch10_s05"
+        },
+        {
+          "id": "c",
+          "text": {"ar": "يفتح الباب للآلهة", "en": "Open the door to the gods"},
+          "effects": {"counters": {"gods": 2, "silver": -2}},
+          "set": {"heir_path_final": "gods"},
+          "next": "ch10_s05"
+        }
+      ]
+    },
+    {
+      "id": "ch10_s05",
+      "type": "ending",
+      "ending": {"id": "heir_epilogue", "note": "epilogue card, not one of the five king endings"},
+      "image": {"id": "ch10_s05", "brief": "الوريث واقف على الشط في الفجر، الشمس طالعة، والقاعة وراه"},
+      "text": {
+        "ar": "الحكاية ما خلصتش، بس الجيل ده خلص. اللي جاي هيتحكي عن الوريث، واللي حكاه أبوه هو اللي هيبدأ منه.",
+        "en": "The story is not over, but this generation is. What comes next is told about the heir, and it starts from what his father told."
+      },
+      "variants": {
+        "heir_path": {
+          "father": {"ar": "مشى على سكة أبوه، والناس قالت إن الشتا بيعيد نفسه.", "en": "He walked his father's road, and people said the winter repeats itself."},
+          "repair": {"ar": "صلّح اللي أبوه كسره، والناس سامحته على حاجات مسامحوهاش على أبوه.", "en": "He repaired what his father broke, and people forgave him for things they never forgave his father."},
+          "denounce": {"ar": "تبرّى من أبوه، وكسب الناس، وخسر رجالة أبوه، وخسر اسمه.", "en": "He disowned his father, won the people, lost his father's men, and lost his name."}
+        }
+      },
+      "after": {
+        "ar": "وفي آخر الشتا، لما بيتحكوا الحكاية، بيبدأوا من الجد، وبيسيبوا للولد آخر سطر.",
+        "en": "And at the end of winter, when they tell it, they start with the grandfather and leave the last line to the boy."
+      },
+      "then": {"game_over": true, "heir_chapter_available": false}
+    }
+  ]
+}

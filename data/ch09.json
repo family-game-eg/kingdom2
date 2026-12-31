@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "chapter_id": "ch09",
+  "chapter_number": 9,
+  "title": {"ar": "الشتا الأخير", "en": "The Last Winter"},
+  "summary": {
+    "ar": "آخر مؤامرة، وآخر معركة، وبعدها البطل بيختار من النهايات اللي فتحها هو بنفسه.",
+    "en": "The last conspiracy, the last fight, and then the hero chooses from the endings he opened himself."
+  },
+  "entry": "ch09_s01",
+  "scenes": [
+    {
+      "id": "ch09_s01",
+      "type": "rumour",
+      "image": {"id": "ch09_s01", "brief": "راجلين بيتكلموا في الضلمة برّه السور، واحد منهم لابس حاجة بتلمع، والبطل واقف بعيد"},
+      "text": {
+        "ar": "واحد من الناس بيوصلك بالليل ويقولك إن حد من عيالك بيتكلم مع العدو، وإن الكلام مش كلام سلام.",
+        "en": "Someone reaches you at night and says one of your children is talking to the enemy, and the talk is not of peace."
+      },
+      "rumour": {
+        "is_true_if": {"flags_any": ["children_unguarded", "heir_both"]},
+        "tell": {"ar": "اللي بيقولك الكلام مش عايز حاجة في المقابل، وده مش طبيعي.", "en": "The man telling you wants nothing in return, and that is not natural."}
+      },
+      "choices": [
+        {
+          "id": "a",
+          "kind": "act",
+          "text": {"ar": "تسجن ابنك", "en": "Lock your son up"},
+          "effects_if_true": {"counters": {"warriors": 1}, "loyalty": {"son": -3, "daughter": -1}, "flags": {"son_jailed": true}},
+          "after_true": {"ar": "الابن بيتقفل، والبنت بتبقى هي الوحيدة اللي بتقف معاك.", "en": "Your son is locked away, and your daughter is the only one left standing with you."},
+          "effects_if_false": {"counters": {"warriors": -1, "people": -1}, "loyalty": {"son": -3}, "flags": {"son_jailed_innocent": true}},
+          "after_false": {"ar": "الابن مظلوم، واللي كان بيتكلم مع العدو كان حد تاني خالص.", "en": "Your son is innocent, and whoever was talking to the enemy was someone else entirely."},
+          "next": "ch09_s02"
+        },
+        {
+          "id": "b",
+          "kind": "ignore",
+          "text": {"ar": "تسيبه", "en": "Leave it"},
+          "effects_if_true": {"flags": {"knife_coming": true}},
+          "after_true": {"ar": "الخنجر بيوصل في الليلة اللي بعدها.", "en": "The knife arrives the following night."},
+          "effects_if_false": {},
+          "after_false": {"ar": "مفيش حاجة، والكلام كان كلام.", "en": "Nothing comes of it, and the talk was just talk."},
+          "next": "ch09_s02"
+        },
+        {
+          "id": "c",
+          "kind": "verify",
+          "text": {"ar": "تتحقق بنفسك", "en": "Check it yourself"},
+          "effects_if_true": {"flags": {"truth_known": true}, "counters": {"people": -1}},
+          "after_true": {"ar": "بتعرف الحقيقة، وبتخسر الليلة اللي كان ممكن تحمي فيها البيت.", "en": "You learn the truth, and lose the night you could have spent guarding the house."},
+          "effects_if_false": {"loyalty": {"son": 2}, "flags": {"truth_known_clean": true}},
+          "after_false": {"ar": "بتقعد الليلة كلها، وبتلاقي إن ابنك كان بيحمي أخته من حد تاني.", "en": "You spend the whole night and find your son was protecting his sister from someone else."},
+          "next": "ch09_s02"
+        }
+      ]
+    },
+    {
+      "id": "ch09_s02",
+      "type": "fight",
+      "image": {"id": "ch09_s02", "brief": "معركة في الشتا، دم على التلج، والقاعة ولعانة من ورا، والبطل في نص الصورة"},
+      "text": {
+        "ar": "اللي إنت زرعته بيرجع في ليلة واحدة. الخاين اللي عفوته، أو المنفي، أو إريك اللي سيبته، أو ابن غرِيمر. كلهم في مكان واحد، وده آخر قتال.",
+        "en": "What you planted comes back in one night. The traitor you pardoned, or exiled, or Erik you left alone, or Grimr's son. All of them in one place, and this is the last fight."
+      },
+      "fight": {
+        "band": "final",
+        "moments": {"count": 3, "pool": "combat_pool", "shuffle": true},
+        "win": {
+          "effects": {"reputation": {"fear": 1}},
+          "text": {"ar": "الشتا بيفضل ساكت، والباقي من اللي جاي بيمشي.", "en": "The winter goes quiet, and what is left of them walks away."},
+          "next": "ch09_s03"
+        },
+        "lose": {
+          "effects": {"counters": {"warriors": -2, "people": -2}, "flags": {"wounded_last_fight": true}},
+          "text": {"ar": "بتخرج من المعركة بجرح، والقاعة بتبقى نصها رماد.", "en": "You come out of it wounded, and half the hall is ash."},
+          "next": "ch09_s03"
+        },
+        "death": {
+          "mode": "heir_continues",
+          "text": {"ar": "الملك مات في الشتا الأخير، والحكم بيمشي لولاده.", "en": "The king died in the last winter, and the rule passes to his children."}
+        }
+      }
+    },
+    {
+      "id": "ch09_s03",
+      "type": "decision",
+      "image": {"id": "ch09_s03", "brief": "البطل واقف على باب القاعة في الفجر، الشتا خلص، والبحر قدامه"},
+      "text": {
+        "ar": "الشتا خلص، وإنت لسه واقف. اللي جاي مش معركة، ده قرار أخير: إنت عايز تبقى إيه في الحكاية اللي هتتحكي عنك؟",
+        "en": "The winter is over and you are still standing. What comes now is not a fight, it is the last decision: what do you want to be in the story they tell about you?"
+      },
+      "gate": "endings",
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "الملك اللي حبوه", "en": "The king they loved"},
+          "requires_ending": "loved_king",
+          "next": "ch09_s04"
+        },
+        {
+          "id": "b",
+          "text": {"ar": "اللي خانوه", "en": "The one they betrayed"},
+          "requires_ending": "betrayal",
+          "next": "ch09_s05"
+        },
+        {
+          "id": "c",
+          "text": {"ar": "نهاية الابن", "en": "The son's ending"},
+          "requires_ending": "the_son",
+          "next": "ch09_s06"
+        },
+        {
+          "id": "d",
+          "text": {"ar": "التضحية", "en": "The sacrifice"},
+          "requires_ending": "sacrifice",
+          "next": "ch09_s07"
+        },
+        {
+          "id": "e",
+          "text": {"ar": "الأسطورة", "en": "The legend"},
+          "requires_ending": "legend",
+          "next": "ch09_s08"
+        }
+      ]
+    }
+    ,
+    {
+      "id": "ch09_s04",
+      "type": "ending",
+      "ending": {"id": "loved_king"},
+      "image": {"id": "ch09_s04", "brief": "البطل عجوز على فراش دافي، عيل صغير جانب السرير، وضوء الصبح على الحيطة"},
+      "text": {
+        "ar": "مات في فراشه، والشتا كان خلص. ابنه قعد مكانه من غير دم، والناس حكوا عنه زي ما بيحكوا عن الأساطير: ملك خافوا منه شوية، بس محدش فيهم بات جعان.",
+        "en": "He died in his bed, with the winter over. His son took his place without blood, and people told of him the way they tell of legends: a king they feared a little, and nobody went to sleep hungry."
+      },
+      "after": {
+        "ar": "الأرملة اللي وقفت على بابه أول مرة، والشاب اللي ركب معاه أول مرة، وبنت السوق، كلهم وقفوا في جنازته. واللي ظلمه في الطريق مكنش فيهم.",
+        "en": "The widow who stood at his door the first time, the boy who sailed with him the first time, and the girl from the market all stood at his funeral. The ones he wronged on the way were not among them."
+      },
+      "then": {"game_over": true, "heir_chapter_available": true}
+    },
+    {
+      "id": "ch09_s05",
+      "type": "ending",
+      "ending": {"id": "betrayal"},
+      "image": {"id": "ch09_s05", "brief": "قاعة فاضية، كرسي مقلوب، والبطل واقع على الأرض لوحده، والنار خمدت"},
+      "text": {
+        "ar": "أقرب واحد ليه باعه، زي ما سيغورد اتباع وهو بياكل. مات لوحده، والعرش ضاع، واللي ربّاهم على الخوف كانوا أول اللي سابوه.",
+        "en": "The closest man to him sold him, the way Sigurd was sold at his own table. He died alone, the throne was lost, and the men he raised on fear were the first to leave."
+      },
+      "after": {
+        "ar": "محدش حكى عنه حكاية كاملة. الناس افتكروا اسمه بس، وافتكروا إنه كان بيفتح بابه لكل واحد، وإنه في الآخر مكنش فيه حد جوه.",
+        "en": "Nobody told his story whole. People remembered only his name, that he opened his door to everyone, and that in the end there was nobody inside."
+      },
+      "then": {"game_over": true, "heir_chapter_available": false}
+    },
+    {
+      "id": "ch09_s06",
+      "type": "ending",
+      "ending": {"id": "the_son"},
+      "image": {"id": "ch09_s06", "brief": "الابن واقف على الكرسي، الناس واقفين تحت، ووشوشهم مش مبسوطة"},
+      "text": {
+        "ar": "الابن خد العرش، والناس وقفت تحت ووشوشها مش مبسوطة. اللي زرعه أبوه فيه هو اللي بيحكم دلوقتي.",
+        "en": "The son took the throne, and the people stood below with unhappy faces. What his father planted in him is what rules now."
+      },
+      "variants": {
+        "son_temperament": {
+          "hard": {"ar": "بيحكم بالحديد، وبيخافوه، ومحدش بيقرب منه. لما أبوه عيّط في الآخر، بصله ومشالوش.", "en": "He rules with iron, they fear him, and nobody comes near. When his father faltered at the end, he looked at him and did not pick him up."},
+          "spoiled": {"ar": "مش قادر يمسك الحكم، والمملكة اتقسمت بينه وبين أخته، وكل واحد بيحكم حتة.", "en": "He cannot hold the rule. The kingdom splits between him and his sister, and each of them rules a piece."}
+        }
+      },
+      "after": {
+        "ar": "الناس قالوا إن الملك القديم كان قاسي، بس مكنش فاضي. والابن طلع نسخة منه، أو أسوأ حاجة: نسخة مقلوبة.",
+        "en": "People said the old king was hard, but he was never empty. The son came out a copy of him, or worse: a copy turned inside out."
+      },
+      "then": {"game_over": true, "heir_chapter_available": true}
+    },
+    {
+      "id": "ch09_s07",
+      "type": "ending",
+      "ending": {"id": "sacrifice"},
+      "image": {"id": "ch09_s07", "brief": "البطل واقف في الماية، والناس على الشط بيبصوله، والموج بيغطي رجليه"},
+      "text": {
+        "ar": "وقف في الماية، والناس على الشط. مدّ إيده للآلهة بدل ما يمدها للعرش، والشتا عدّي على الناس، ومعدّاش عليه.",
+        "en": "He stood in the water with the people on the shore. He gave his hand to the gods instead of the throne, and the winter passed over his people and not over him."
+      },
+      "after": {
+        "ar": "الناس حكوا عنه زي ما حكوا عن هيلغا: ملك مات عشان غيره يعيش، والتاريخ هيفتكره. ومراته عاشت، وكل شتا بتحكي الحكاية لحد جديد.",
+        "en": "People told of him the way they told of Helga: a king who died so others could live, and history would remember him. His wife lived, and every winter she told the story to someone new."
+      },
+      "then": {"game_over": true, "heir_chapter_available": false}
+    },
+    {
+      "id": "ch09_s08",
+      "type": "ending",
+      "ending": {"id": "legend"},
+      "image": {"id": "ch09_s08", "brief": "سفينة صغيرة في الضباب، البحر أسود، ومحدش على الشط"},
+      "text": {
+        "ar": "ساب العرش وطلع في المركب غرب، في نفس العاصفة اللي خدت بيورن. محدش عرف مصيره، والأساطير قالت إنه لسه حي في أرض ورا البحر.",
+        "en": "He left the throne and sailed west into the same storm that took Bjorn. Nobody learned what became of him, and the legends said he is still alive in a land beyond the sea."
+      },
+      "after": {
+        "ar": "في القرى، لحد دلوقتي، لما مركب يغيب في الضباب، حد بيقول: يمكن ده هو. ومحدش بيتريق عليه.",
+        "en": "In the villages, even now, when a boat disappears into the fog someone says: maybe that is him. And nobody laughs at them."
+      },
+      "then": {"game_over": true, "heir_chapter_available": false}
+    }
+  ]
+}

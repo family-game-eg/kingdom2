@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "chapter_id": "ch08",
+  "chapter_number": 8,
+  "title": {"ar": "الوريث", "en": "The Heir"},
+  "summary": {
+    "ar": "العيال كبروا، وتربيتك بانت فيهم. الابن عايز سفينة، والبنت عايزة معركة، ومراتك في ليلة واحدة بتعيش أو بتموت على حسب اللي عملته من سنين.",
+    "en": "The children are grown and the raising shows in them. The son wants a ship, the daughter wants a battle, and in one night your wife lives or dies depending on what you did years ago."
+  },
+  "entry": "ch08_s01",
+  "scenes": [
+    {
+      "id": "ch08_s01",
+      "type": "narration",
+      "image": {"id": "ch08_s01", "brief": "شاب وشابة واقفين في القاعة، الشاب عريض ووشه صعب، والشابة واقفة لوحدها، والبطل قاعد"},
+      "text": {
+        "ar": "العيال كبروا، وكل حاجة عملتها فيهم بانت في وقفتهم. الابن والبنت واقفين قدامك، ومحدش فيهم بيبصلك زي زمان.",
+        "en": "The children are grown, and everything you did to them shows in how they stand. Your son and daughter are in front of you, and neither looks at you the way they used to."
+      },
+      "variants": {
+        "son_temperament": {
+          "hard": {"ar": "الابن واقف لوحده، ساكت، ووشه صعب. بيسمعك، بس مش بيسألك.", "en": "Your son stands alone, silent, his face hard. He hears you, but he does not ask you anything."},
+          "spoiled": {"ar": "الابن واقف ورا الكرسي، بيسند على الحيطة، ومش قادر يوقف عدل من غير سند.", "en": "Your son stands behind the chair, leaning on the wall, unable to hold himself up without something to hold."},
+          "balanced": {"ar": "الابن واقف في النص، بيسأل قبل ما يتكلم، وبيسمع للباقي.", "en": "Your son stands in the middle, asks before he speaks, and listens to the others."}
+        },
+        "daughter_temperament": {
+          "strong": {"ar": "البنت واقفة وعليها درع، وبتتكلم كأنها هي اللي بتحكم.", "en": "Your daughter stands in armour, and speaks as if she were the one ruling."},
+          "cunning": {"ar": "البنت واقفة في الضلمة، وبتعرف كل حاجة عن كل واحد في القاعة.", "en": "Your daughter stands in the shadow, knowing everything about everyone in the hall."},
+          "protected": {"ar": "البنت واقفة جانب، بتسمع ومش بتتكلم، وعينها عليك إنت.", "en": "Your daughter stands aside, listening and not speaking, her eyes on you."}
+        }
+      },
+      "next": "ch08_s02"
+    },
+    {
+      "id": "ch08_s02",
+      "type": "decision",
+      "image": {"id": "ch08_s02", "brief": "سفينة جديدة في الماية، والابن واقف على مقدمتها، والبطل على الشط"},
+      "text": {
+        "ar": "ابنك عايز سفينة باسمه. مش هدية، ده مطلب: عايز يبقى ليه حاجة تبقى بتاعته.",
+        "en": "Your son wants a ship in his own name. Not a gift, a demand: he wants something that is his."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "تديله سفينة", "en": "Give him a ship"},
+          "effects": {"counters": {"silver": -2, "warriors": 1}, "loyalty": {"son": 2}, "flags": {"son_has_ship": true}},
+          "next": "ch08_s03"
+        },
+        {
+          "id": "b",
+          "text": {"ar": "تديله فضة بس", "en": "Give him silver only"},
+          "effects": {"counters": {"silver": -1}, "loyalty": {"son": -1}, "flags": {"son_given_silver": true}},
+          "set": {"son_temperament": "spoiled"},
+          "next": "ch08_s03"
+        },
+        {
+          "id": "c",
+          "text": {"ar": "ترفض", "en": "Refuse"},
+          "effects": {"loyalty": {"son": -2}, "flags": {"son_refused_ship": true}},
+          "set": {"son_temperament": "hard"},
+          "next": "ch08_s03"
+        }
+      ]
+    },
+    {
+      "id": "ch08_s03",
+      "type": "petitioner",
+      "face": "father",
+      "image": {"id": "ch08_s03", "brief": "راجل كبير واقف على باب القاعة، ابنه شاب جانب، والراجل ماسك في إيده"},
+      "text": {
+        "ar": "راجل كبير واقف على بابك، وابن الوحيد جانبه. عايز ابنه ما يروحش الحرب، وبيقول إنه خد أخوه خلاص.",
+        "en": "An old man stands at your door with his only son beside him. He wants the boy kept out of the war, and says the war already took his brother."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "تعفيه", "en": "Exempt him"},
+          "effects": {"counters": {"people": 1, "warriors": -1}, "faces": {"father": "grateful"}, "flags": {"boy_exempt": true}},
+          "next": "ch08_s04"
+        },
+        {
+          "id": "b",
+          "text": {"ar": "تاخده", "en": "Take him"},
+          "effects": {"counters": {"warriors": 1}, "faces": {"father": "hates_you"}, "flags": {"boy_taken": true}, "memory": ["the_father"]},
+          "next": "ch08_s04"
+        },
+        {
+          "id": "c",
+          "text": {"ar": "تخلي الابن يختار", "en": "Let the boy choose"},
+          "effects": {"faces": {"father": "waiting"}, "flags": {"boy_chose": true}, "memory": ["the_boy_choice"]},
+          "next": "ch08_s04"
+        }
+      ]
+    },
+    {
+      "id": "ch08_s04",
+      "type": "decision",
+      "image": {"id": "ch08_s04", "brief": "بنت البطل في المعركة، دم على وشها، وسيف في إيدها، والرجالة حوالينها"},
+      "text": {
+        "ar": "بنتك عايزة تنزل المعركة في الصف الأول. اللي بيعمل كده بيكسب اسم، وبيرجع منه ناس وبيتبقى ناس على الأرض.",
+        "en": "Your daughter wants the front rank. Those who fight there win a name, and some of them come back and some of them stay on the ground."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "تخليها تنزل", "en": "Let her go"},
+          "effects": {"counters": {"warriors": 1}, "reputation": {"fear": 1}, "loyalty": {"daughter": 1}, "flags": {"daughter_fought": true}},
+          "next": "ch08_s05"
+        },
+        {
+          "id": "b",
+          "text": {"ar": "تخلّيها ورا", "en": "Keep her back"},
+          "effects": {"loyalty": {"daughter": -2}, "flags": {"daughter_kept_back": true}},
+          "next": "ch08_s05"
+        },
+        {
+          "id": "c",
+          "text": {"ar": "تبعتها سفارة", "en": "Send her as an envoy"},
+          "effects": {"counters": {"people": 1}, "flags": {"daughter_envoy": true}, "memory": ["daughter_envoy"]},
+          "next": "ch08_s05"
+        }
+      ]
+    },
+    {
+      "id": "ch08_s05",
+      "type": "decision",
+      "image": {"id": "ch08_s05", "brief": "قاعة جواز، الناس واقفين، العروسين في النص، والبطل بيتفرج من بعيد"},
+      "text": {
+        "ar": "ابنك عايز يتجوز. بنت أولاف، ولا بنت سيغريد، ولا حد من برّه خالص. كل واحدة منهم بتجيب معاها حاجة، وبتجيب معاها مشكلة.",
+        "en": "Your son wants to marry. Olaf's daughter, Sigrid's daughter, or someone from outside it all. Each brings something with her, and each brings a problem."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "بنت أولاف", "en": "Olaf's daughter"},
+          "effects": {"counters": {"warriors": 2}, "flags": {"son_married_olaf": true}, "memory": ["enemy_blood_in_house"]},
+          "next": "ch08_s06"
+        },
+        {
+          "id": "b",
+          "text": {"ar": "بنت سيغريد", "en": "Sigrid's daughter"},
+          "effects": {"counters": {"warriors": 1, "silver": 1}, "flags": {"son_married_sigrid": true}, "memory": ["sigrid_price"]},
+          "next": "ch08_s06"
+        },
+        {
+          "id": "c",
+          "text": {"ar": "يرفض", "en": "He refuses"},
+          "effects": {"loyalty": {"son": -1}, "counters": {"warriors": 1}, "flags": {"son_refused_marriage": true}},
+          "next": "ch08_s06"
+        }
+      ]
+    }
+    ,
+    {
+      "id": "ch08_s06",
+      "type": "decision",
+      "image": {"id": "ch08_s06", "brief": "الابن والبنت واقفين قصاد بعض في نص القاعة، والبطل قاعد بينهم"},
+      "text": {
+        "ar": "الابن والبنت بيتخانقوا قدامك. هو شايف إن العرش ليه لأنه الأكبر، وهي شايفة إنها هي اللي بتحمي المملكة.",
+        "en": "Your son and daughter are quarrelling in front of you. He thinks the throne is his because he is older; she thinks she is the one holding the kingdom together."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "تقف مع الابن", "en": "Side with your son"},
+          "effects": {"loyalty": {"son": 1, "daughter": -2}, "flags": {"sided_with_son": true}},
+          "next": "ch08_s07"
+        },
+        {
+          "id": "b",
+          "text": {"ar": "تقف مع البنت", "en": "Side with your daughter"},
+          "effects": {"loyalty": {"daughter": 1, "son": -2}, "flags": {"sided_with_daughter": true}},
+          "next": "ch08_s07"
+        },
+        {
+          "id": "c",
+          "text": {"ar": "تقف في النص", "en": "Stand between them"},
+          "effects": {"loyalty": {"son": -1, "daughter": -1}, "flags": {"sided_with_neither": true}},
+          "next": "ch08_s07"
+        }
+      ]
+    },
+    {
+      "id": "ch08_s07",
+      "type": "decision",
+      "image": {"id": "ch08_s07", "brief": "راجل غريب بيكلم الابن في ضلمة برّه القاعة، والبطل بيشوفهم من بعيد"},
+      "text": {
+        "ar": "العدو بيلعب بالعيال. في كلام بيوصل لعيالك من غيرك، وكل كلمة بتقرب واحد منهم من حد مش إنت.",
+        "en": "The enemy plays with your children. Words reach them without you, and every one of them pulls a child closer to someone who is not you."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "تحذّرهم", "en": "Warn them"},
+          "effects": {"loyalty": {"son": 1, "daughter": 1}, "flags": {"children_warned": true}},
+          "next": "ch08_s08"
+        },
+        {
+          "id": "b",
+          "text": {"ar": "تسكت", "en": "Say nothing"},
+          "effects": {"flags": {"children_unguarded": true}, "memory": ["the_whisper"]},
+          "next": "ch08_s08"
+        },
+        {
+          "id": "c",
+          "text": {"ar": "تختبرهم من غير ما يعرفوا", "en": "Test them without telling them"},
+          "effects": {"loyalty": {"son": -1, "daughter": -1}, "flags": {"children_tested": true}},
+          "next": "ch08_s08"
+        }
+      ]
+    },
+    {
+      "id": "ch08_s08",
+      "type": "decision",
+      "image": {"id": "ch08_s08", "brief": "هي على فراش، شمعة جانبها، والبطل واقف في الباب، والبيت ساكت"},
+      "text": {
+        "ar": "في الليل، بيت نده عليك. مراتك تعبانة، والعرّافين واقفين بيبصولك ومش قادرين يعملوا حاجة.",
+        "en": "In the night, someone calls you. Your wife is sick, and the healers stand looking at you with nothing left to do."
+      },
+      "resolve": {
+        "lives_if": {"flags_any": ["wife_heard", "wife_confessed", "wife_cleared"]},
+        "on_lives": {
+          "effects": {"loyalty": {"wife": 1}, "flags": {"wife_alive": true}, "memory": ["she_lived"]},
+          "text": {"ar": "بتعدي الليلة، وبتفتح عينيها وبتقولك إنك سمعتها مرة، وده اللي نفع.", "en": "She lives through the night, opens her eyes, and says you listened to her once, and that is what saved her."}
+        },
+        "on_dies": {
+          "effects": {"loyalty": {"wife": -5}, "flags": {"wife_dead": true, "wife_in_danger": true}, "memory": ["she_died"]},
+          "text": {"ar": "بتموت قبل الفجر، ومحدش في البيت كان عارف إنها كانت تعبانة، لأن محدش كان بيسمعها.", "en": "She dies before dawn, and nobody in the house knew she was sick, because nobody had been listening to her."}
+        }
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "تسيب كل حاجة عشانها", "en": "Drop everything for her"},
+          "effects": {"counters": {"people": -1, "silver": -1}, "flags": {"sacrifice_open": true}, "memory": ["stayed_with_her"]},
+          "next": "ch08_s09"
+        },
+        {
+          "id": "b",
+          "text": {"ar": "تكمّل شغلك", "en": "Go back to your work"},
+          "effects": {"counters": {"warriors": 1}, "flags": {"chose_work": true}},
+          "next": "ch08_s09"
+        }
+      ]
+    },
+    {
+      "id": "ch08_s09",
+      "type": "decision",
+      "image": {"id": "ch08_s09", "brief": "القاعة في الليل، الابن والبنت واقفين، والبطل على الكرسي، والظل طويل"},
+      "text": {
+        "ar": "السؤال الأخير قبل الشتا الأخير: مين هيقعد بعدك؟ المرة دي الإجابة بتتقفل، واللي هتقوله هيتكتب.",
+        "en": "The last question before the last winter: who sits after you? This time the answer closes, and whatever you say is written."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "الابن", "en": "The son"},
+          "effects": {"loyalty": {"son": 1, "daughter": -2}, "flags": {"heir_declared": true, "heir_son": true}},
+          "next": null
+        },
+        {
+          "id": "b",
+          "text": {"ar": "البنت", "en": "The daughter"},
+          "effects": {"counters": {"people": -1}, "loyalty": {"daughter": 2, "son": -2}, "flags": {"heir_declared": true, "heir_daughter": true}},
+          "next": null
+        },
+        {
+          "id": "c",
+          "text": {"ar": "الاتنين", "en": "Both"},
+          "effects": {"flags": {"heir_declared": true, "heir_both": true}, "memory": ["two_heirs"]},
+          "next": null
+        },
+        {
+          "id": "d",
+          "text": {"ar": "مفيش وريث", "en": "No heir"},
+          "effects": {"counters": {"people": -1}, "flags": {"heir_undeclared": true}, "memory": ["no_heir"]},
+          "next": null
+        }
+      ],
+      "end_of_chapter": {"next_chapter": "ch09", "next_scene": "ch09_s01"}
+    }
+  ]
+}
