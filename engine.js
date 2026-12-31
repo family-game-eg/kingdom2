@@ -266,18 +266,35 @@ function showMemory() {
 }
 
 /* ------------------------------------------------------------- events */
+/* Sparse by design: the story choices carry the chapter, an event is a rare
+   interruption that leaves something behind (a flag, a memory, a face). */
+const EV = { max: 1, gap: 4, chance: 0.16, minIdx: 2 };
+
+function lastingFx(fx) {
+  if (!fx) return false;
+  return !!(fx.flags || fx.memory || fx.faces);
+}
+
 function maybeEvent(nextId) {
   const rec = ORDER[nextId];
   if (!rec) return;
-  if (EVENT_COUNT >= (MAN.events_max || 3)) return;
+  const cfg = Object.assign({}, EV, (MAN.events_rules || {}));
+  STATE.evCh = STATE.evCh || {};
+  STATE.usedEvents = STATE.usedEvents || {};
+  const st = STATE.evCh[rec.ch] || { n: 0, last: -99 };
+  if (st.n >= cfg.max) return;
+  if (rec.i < cfg.minIdx) return;
+  if (rec.i - st.last < cfg.gap) return;
   const chNum = parseInt(String(rec.ch).replace(/\D/g, ''), 10) || 1;
-  const cands = EVENTS.filter((e) => !USED_EVENTS[e.id] && (e.chapters || []).indexOf(chNum) >= 0 && condPass(e.condition));
+  const cands = EVENTS.filter((e) => !STATE.usedEvents[e.id] && (e.chapters || []).indexOf(chNum) >= 0
+    && condPass(e.condition) && (e.choices || []).some((c) => lastingFx(c.effects)));
   if (!cands.length) return;
-  const remaining = rec.list.length - rec.i;
-  const force = EVENT_COUNT < 2 && remaining <= 2;
-  if (!force && Math.random() > 0.45) return;
+  if (Math.random() > cfg.chance) return;
   const ev = pick(cands);
-  USED_EVENTS[ev.id] = 1; EVENT_COUNT++;
+  STATE.usedEvents[ev.id] = 1;
+  st.n++; st.last = rec.i; STATE.evCh[rec.ch] = st;
+  EVENT_COUNT++;
+  save();
   showEvent(ev, nextId);
 }
 
