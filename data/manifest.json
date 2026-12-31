@@ -393,5 +393,12 @@
    }
   }
  ],
- "ending_selection": "all endings whose requires pass are offered in the final scene; the player picks. if none pass, betrayal is the fallback."
+ "ending_selection": "all endings whose requires pass are offered in the final scene; the player picks. if none pass, betrayal is the fallback.",
+ "events_rules": {
+  "max": 1,
+  "gap": 4,
+  "chance": 0.16,
+  "minIdx": 2,
+  "note": "Random events are rare interruptions, not pacing. At most one per chapter, never in the first two scenes, never closer than four scenes, and only events that leave a lasting mark (a flag, a memory or a face) are eligible. Story choices carry the chapter."
+ }
 }
