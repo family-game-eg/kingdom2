@@ -21,6 +21,7 @@ async function boot() {
   try {
     MAN = await getJSON('data/manifest.json');
     EVENTS = (await getJSON('data/' + MAN.files.events)).events;
+    try { setCombat(await getJSON('data/' + (MAN.files.combat || 'combat.json'))); } catch (e) { setCombat(null); }
     for (const ch of MAN.chapters) {
       if (!ch.built) continue;
       const d = await getJSON('data/' + ch.file);
@@ -40,7 +41,7 @@ async function boot() {
 function baseState() {
   const s = JSON.parse(JSON.stringify(MAN.start));
   s.chapter = s.chapter; s.scene = s.scene; s.vars = {}; s.lang = LANG; s.seen = {};
-  s.ledger = []; s.memory = s.memory || []; s.flags = s.flags || {};
+  s.ledger = []; s.memory = s.memory || []; s.flags = s.flags || {}; s.set = s.set || {}; s.revealTraitor = null;
   return s;
 }
 
@@ -96,6 +97,43 @@ function clampAll() {
   for (const k in STATE.loyalty) STATE.loyalty[k] = Math.max(lb.min, Math.min(lb.max, STATE.loyalty[k]));
 }
 
+function deepSet(dst, src) {
+  for (const k in src) {
+    const v = src[k];
+    if (v && typeof v === 'object' && !Array.isArray(v)) { dst[k] = dst[k] || {}; deepSet(dst[k], v); }
+    else dst[k] = v;
+  }
+}
+
+/* choice "set" writes state that is neither a counter nor a flag: fight conditions,
+   raid level, a child's temperament. It always overwrites. */
+function applySet(obj) {
+  if (!obj) return;
+  STATE.set = STATE.set || {};
+  deepSet(STATE.set, obj);
+  save();
+}
+
+/* the traitor is a pure function of state: the man with the lowest loyalty wins,
+   a flag can break a tie, and with nothing to go on it falls to the man closest to him */
+const TRAITOR_DEFAULT = { candidates: ['sigvald', 'harald', 'ketil', 'uffe'], prefer_flags: ['traitor_seed', 'uffe_slighted', 'harald_jailed_innocent'] };
+
+function pickTraitor(rev) {
+  rev = rev || TRAITOR_DEFAULT;
+  const cands = rev.candidates || TRAITOR_DEFAULT.candidates;
+  const prefers = rev.prefer_flags || TRAITOR_DEFAULT.prefer_flags;
+  const flagFor = { uffe_slighted: 'uffe', harald_jailed_innocent: 'harald' };
+  const low = Math.min.apply(null, cands.map((c) => STATE.loyalty[c] === undefined ? 5 : STATE.loyalty[c]));
+  let tied = cands.filter((c) => (STATE.loyalty[c] === undefined ? 5 : STATE.loyalty[c]) === low);
+  for (const f of prefers) {
+    const who = flagFor[f];
+    if (who && STATE.flags[f] && tied.indexOf(who) >= 0) return who;
+  }
+  if (tied.length === 1) return tied[0];
+  const closest = cands.slice().sort((x, y) => (STATE.loyalty[y] || 0) - (STATE.loyalty[x] || 0))[0];
+  return tied.indexOf(closest) >= 0 ? closest : tied[0];
+}
+
 function applyEffects(fx) {
   if (!fx) return [];
   const notes = [];
@@ -121,7 +159,26 @@ function condPass(c) {
   if (c.counters_min) for (const k in c.counters_min) if ((STATE.counters[k] || 0) < c.counters_min[k]) return false;
   if (c.counters_max) for (const k in c.counters_max) if ((STATE.counters[k] || 0) > c.counters_max[k]) return false;
   if (c.faces) for (const k in c.faces) if (STATE.faces[k] !== c.faces[k]) return false;
+  if (c.loyalty_below) for (const k in c.loyalty_below) if ((STATE.loyalty[k] || 0) >= c.loyalty_below[k]) return false;
+  if (c.loyalty_above) for (const k in c.loyalty_above) if ((STATE.loyalty[k] || 0) <= c.loyalty_above[k]) return false;
+  if (c.memory_has) for (const m of c.memory_has) if (STATE.memory.indexOf(m) < 0) return false;
+  if (c.memory_lacks) for (const m of c.memory_lacks) if (STATE.memory.indexOf(m) >= 0) return false;
+  if (c.traitor_would_be) { if (pickTraitor(null) !== c.traitor_would_be) return false; }
+  if (c.flags_any) { let any = false; for (const k of c.flags_any) if (ok(k)) any = true; if (!any) return false; }
   return true;
+}
+
+/* a scene can be branch-only: if its requirement is not met the story steps
+   over it to skip_to instead of showing it at all */
+function resolveId(id) {
+  for (let guard = 0; guard < 20 && id; guard++) {
+    const rec = ORDER[id];
+    if (!rec) return id;
+    const sc = rec.scene;
+    if (!sc.requires || condPass(sc.requires)) return id;
+    id = sc.skip_to || null;
+  }
+  return id;
 }
 
 /* ---------------------------------------------------------------- art */
@@ -142,6 +199,7 @@ function setArt(sc) {
 
 /* ------------------------------------------------------------- render */
 function render(id) {
+  id = resolveId(id);
   const rec = ORDER[id];
   if (!rec) { chapterEnd({}); return; }
   CUR = id; BUSY = false;
@@ -161,6 +219,36 @@ function render(id) {
     if (!tx(sc.title || {})) t.style.display = 'none';
     body.appendChild(t);
     body.appendChild(el('p', 'prose', esc(tx(sc.text))));
+    if (sc.variants) {
+      for (const key in sc.variants) {
+        const val = STATE.set ? STATE.set[key] : null;
+        const line = val && sc.variants[key][val];
+        if (line) body.appendChild(el('p', 'prose variant', esc(tx(line))));
+      }
+    }
+    if (sc.reveal) {
+      if (!STATE.revealTraitor) { STATE.revealTraitor = pickTraitor(sc.reveal); save(); }
+      const nm = sc.reveal.text_by_name && sc.reveal.text_by_name[STATE.revealTraitor];
+      if (nm) body.appendChild(el('p', 'prose reveal', esc(tx(nm))));
+    }
+    if (sc.resolve) {
+      STATE.resolveDone = STATE.resolveDone || {};
+      if (STATE.resolveDone[sc.id] === undefined) {
+        const lives = condPass(sc.resolve.lives_if);
+        STATE.resolveDone[sc.id] = lives;
+        const br = lives ? sc.resolve.on_lives : sc.resolve.on_dies;
+        if (br) { applyEffects(br.effects); }
+        save();
+      }
+      const lives = STATE.resolveDone[sc.id];
+      const br = lives ? sc.resolve.on_lives : sc.resolve.on_dies;
+      if (br && br.text) body.appendChild(el('p', 'prose outcome ' + (lives ? 'good' : 'bad'), esc(tx(br.text))));
+    }
+    if (sc.type === 'ending' && sc.after) body.appendChild(el('p', 'prose outcome', esc(tx(sc.after))));
+    if (sc.type === 'rumour' && sc.rumour) {
+      STATE.rumourTrue = condPass(sc.rumour.is_true_if);
+      if (sc.rumour.tell) body.appendChild(el('p', 'prose tell', esc(tx(sc.rumour.tell))));
+    }
     if (sc.input) {
       const f = el('div', 'field inline');
       const lab = el('label', '', esc(tx(sc.input.label)));
@@ -176,16 +264,69 @@ function render(id) {
   }, 120);
 }
 
+function endingUnlocked(id) {
+  const e = (MAN.endings || []).find((x) => x.id === id);
+  if (!e) return false;
+  const r = e.requires || {};
+  if (r.counters) for (const k in r.counters) {
+    const b2 = r.counters[k];
+    if (b2.min !== undefined && (STATE.counters[k] || 0) < b2.min) return false;
+    if (b2.max !== undefined && (STATE.counters[k] || 0) > b2.max) return false;
+  }
+  if (r.flags_required) for (const f of r.flags_required) if (!STATE.flags[f]) return false;
+  if (r.flags_forbidden) for (const f of r.flags_forbidden) if (STATE.flags[f]) return false;
+  if (r.flags_any) { let any = false; for (const f of r.flags_any) if (STATE.flags[f]) any = true; if (!any) return false; }
+  if (r.raid_level) { const v = STATE.set && STATE.set.raid_level; if (!v || r.raid_level.indexOf(v) < 0) return false; }
+  if (r.loyalty_any_below !== undefined) { let any = false; for (const k in STATE.loyalty) if ((STATE.loyalty[k] || 0) < r.loyalty_any_below) any = true; if (!any) return false; }
+  if (r.son_temperament_in) { const v = STATE.set && STATE.set.son_temperament; if (!v || r.son_temperament_in.indexOf(v) < 0) return false; }
+  if (r.son_temperament_not) { const v = STATE.set && STATE.set.son_temperament; if (v && r.son_temperament_not.indexOf(v) >= 0) return false; }
+  const tempOf = (who) => (STATE.set || {})[who + '_temperament'];
+  if (r.temperament_in) for (const who in r.temperament_in) { const v = tempOf(who); if (!v || r.temperament_in[who].indexOf(v) < 0) return false; }
+  if (r.temperament_not) for (const who in r.temperament_not) { const v = tempOf(who); if (v && r.temperament_not[who].indexOf(v) >= 0) return false; }
+  return true;
+}
+
 function drawChoices(sc) {
   const box = $('#choices');
   box.innerHTML = '';
+  if (sc.type === 'ending') {
+    const e = (MAN.endings || []).find((x) => x.id === (sc.ending && sc.ending.id));
+    STATE.finished = sc.ending && sc.ending.id;
+    save();
+    const tagText = tx(sc.title || {}) || (e && e.title ? tx(e.title) : '') || (LANG === 'ar' ? 'النهاية' : 'The End');
+    box.appendChild(el('div', 'endingTag', esc(tagText)));
+    const heirBuilt = sc.then && sc.then.heir_chapter_available && MAN.chapters.some((c) => c.id === 'ch10' && c.built);
+    if (heirBuilt) {
+      const hb = el('button', 'primary wide', esc(LANG === 'ar' ? 'كمّل بابنه' : 'Carry on as his son'));
+      hb.onclick = () => { if (BUSY) return; BUSY = true; render('ch10_s01'); };
+      box.appendChild(hb);
+    }
+    const rb = el('button', 'ghost wide', esc(LANG === 'ar' ? 'من البداية' : 'Start over'));
+    rb.onclick = () => { localStorage.removeItem(SAVE_KEY); startScreen(); };
+    box.appendChild(rb);
+    return;
+  }
   if (sc.type === 'narration') {
     const b = el('button', 'primary wide', esc(LANG === 'ar' ? 'واصل' : 'Continue'));
-    b.onclick = () => { if (BUSY) return; BUSY = true; go(sc.next); };
+    b.onclick = () => {
+      if (BUSY) return;
+      if (sc.input && (sc.input.required !== false) && !(STATE.vars[sc.input.var] || '').trim()) {
+        const inp = $('#sceneInput');
+        if (inp) { inp.classList.add('shake'); setTimeout(() => inp.classList.remove('shake'), 400); inp.focus(); }
+        return;
+      }
+      BUSY = true; go(sc.next);
+    };
     box.appendChild(b);
     return;
   }
-  const cs = (sc.choices || []).filter((c) => condPass(c.condition));
+  let cs = (sc.choices || []).filter((c) => condPass(c.condition));
+  if (sc.gate === 'endings') {
+    const open = cs.filter((c) => endingUnlocked(c.requires_ending));
+    cs = open.length ? open : cs.filter((c) => c.requires_ending === 'betrayal');
+    STATE.endingsOffered = cs.map((c) => c.requires_ending);
+    save();
+  }
   cs.forEach((c, i) => {
     const b = el('button', 'choice');
     b.appendChild(el('span', 'num', String(i + 1)));
@@ -204,7 +345,9 @@ function takeChoice(sc, c) {
     return;
   }
   BUSY = true;
+  if (sc.type === 'rumour' && c.kind) { resolveRumour(sc, c); return; }
   const notes = applyEffects(c.effects);
+  applySet(c.set);
   STATE.ledger = STATE.ledger || [];
   STATE.ledger.push({ s: sc.id, c: c.id, t: tx(c.text) });
   if (sc.type === 'petitioner' && sc.face && c.effects && c.effects.faces && c.effects.faces[sc.face]) {
@@ -214,6 +357,32 @@ function takeChoice(sc, c) {
   if (notes.length) flash(notes.join(' '));
   if (c.next === null || c.next === undefined) { chapterEnd(sc.end_of_chapter || {}); return; }
   go(c.next);
+}
+
+function resolveRumour(sc, c) {
+  const isTrue = !!STATE.rumourTrue;
+  const fx = isTrue ? c.effects_if_true : c.effects_if_false;
+  const after = isTrue ? c.after_true : c.after_false;
+  const notes = applyEffects(fx);
+  applySet(c.set);
+  STATE.ledger = STATE.ledger || [];
+  STATE.ledger.push({ s: sc.id, c: c.id, t: tx(c.text) });
+  STATE.rumourDone = STATE.rumourDone || {};
+  STATE.rumourDone[sc.id] = isTrue;
+  save(); drawHud();
+  const body = $('#body');
+  body.innerHTML = '';
+  if (tx(sc.title || {})) body.appendChild(el('div', 'sceneTitle', esc(tx(sc.title))));
+  body.appendChild(el('p', 'prose', esc(tx(sc.text))));
+  if (sc.rumour && sc.rumour.tell) body.appendChild(el('p', 'prose tell', esc(tx(sc.rumour.tell))));
+  if (after) body.appendChild(el('p', 'prose outcome', esc(tx(after))));
+  body.classList.add('on');
+  if (notes.length) flash(notes.join(' '));
+  const box = $('#choices'); box.innerHTML = '';
+  const b = el('button', 'primary wide', esc(LANG === 'ar' ? 'واصل' : 'Continue'));
+  b.onclick = () => { if (BUSY) return; BUSY = true; go(c.next); };
+  box.appendChild(b);
+  BUSY = false;
 }
 
 function go(next) {
@@ -333,7 +502,12 @@ function chapterEnd(eoc) {
   inner.appendChild(el('p', 'prose dim', esc(built
     ? (LANG === 'ar' ? 'يتبع.' : 'To be continued.')
     : (LANG === 'ar' ? 'الفصل التالي في الطريق. ما فعلته محفوظ.' : 'The next chapter is coming. What you did is saved.'))));
-  const b = el('button', 'primary wide', esc(LANG === 'ar' ? 'القائمة' : 'Menu'));
+  if (built) {
+    const nb = el('button', 'primary wide', esc(LANG === 'ar' ? 'الفصل التالي' : 'Next chapter'));
+    nb.onclick = () => { box.classList.remove('on'); BUSY = false; render(eoc.next_scene || (nextCh + '_s01')); };
+    inner.appendChild(nb);
+  }
+  const b = el('button', 'ghost wide', esc(LANG === 'ar' ? 'القائمة' : 'Menu'));
   b.onclick = () => { box.classList.remove('on'); startScreen(); };
   inner.appendChild(b);
   box.classList.add('on');
@@ -343,6 +517,7 @@ function chapterEnd(eoc) {
 /* -------------------------------------------------------------- death */
 function deathScreen(fight, why) {
   const box = $('#death'), inner = $('#deathBody');
+  if (fight && fight.death && fight.death.mode === 'heir_continues') { heirScreen(fight, why); return; }
   inner.innerHTML = '';
   inner.appendChild(el('div', 'eyebrow', esc(LANG === 'ar' ? 'الموت' : 'Death')));
   inner.appendChild(el('h2', 'title2', esc(LANG === 'ar' ? 'مات الملك' : 'The king is dead')));
@@ -364,6 +539,32 @@ function deathScreen(fight, why) {
   const b2 = el('button', 'ghost wide', esc(LANG === 'ar' ? 'من البداية' : 'Start over'));
   b2.onclick = () => { localStorage.removeItem(SAVE_KEY); box.classList.remove('on'); startScreen(); };
   inner.appendChild(b2);
+  box.classList.add('on');
+  memSave();
+}
+
+/* dying once there is an heir does not end the run: the story passes to his son */
+function heirScreen(fight, why) {
+  const box = $('#death'), inner = $('#deathBody');
+  inner.innerHTML = '';
+  inner.appendChild(el('div', 'eyebrow', esc(LANG === 'ar' ? 'موت الملك' : 'The king dies')));
+  inner.appendChild(el('h2', 'title2', esc(LANG === 'ar' ? 'الحكم بيمشي لابنه' : 'The rule passes to his son')));
+  inner.appendChild(el('p', 'prose', esc(why || tx((fight.death && fight.death.text) || {}))));
+  STATE.heir = true;
+  STATE.deathMode = 'heir_continues';
+  save();
+  const recap = el('div', 'recap');
+  recap.appendChild(el('h4', '', esc(LANG === 'ar' ? 'كيف وصل إلى هنا' : 'How it came to this')));
+  (STATE.ledger || []).slice(-4).forEach((l) => recap.appendChild(el('div', 'line', esc(l.t))));
+  inner.appendChild(recap);
+  const heirBuilt = MAN.chapters.some((c) => c.id === 'ch10' && c.built);
+  const b = el('button', 'primary wide', esc(LANG === 'ar' ? 'كمّل بابنه' : 'Carry on as his son'));
+  b.onclick = () => {
+    box.classList.remove('on');
+    BUSY = false;
+    if (heirBuilt) render('ch10_s01'); else chapterEnd({});
+  };
+  inner.appendChild(b);
   box.classList.add('on');
   memSave();
 }
@@ -404,5 +605,10 @@ window.__mk = {
   scenes: () => Object.keys(ORDER),
   fight: () => (typeof FIGHT !== 'undefined' ? FIGHT : null),
   events: () => EVENT_COUNT,
+  pickTraitor: () => pickTraitor(null),
+  endingsOpen: () => (MAN.endings || []).map((e) => ({ id: e.id, open: endingUnlocked(e.id) })),
+  set: () => STATE.set,
+  patch: (o) => { Object.assign(STATE, o); save(); return STATE; },
+  jump: (id) => { render(id); return id; },
 };
 window.addEventListener('DOMContentLoaded', () => { setDir(); boot(); });
