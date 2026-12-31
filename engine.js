@@ -1,0 +1,391 @@
+'use strict';
+/* مملكة الخيانة — choice engine. Story lives in data/*.json; this file knows no story. */
+const SAVE_KEY = 'mk_run_v1', MEM_KEY = 'mk_mem_v1';
+let MAN = null, EVENTS = [], SCENES = {}, ORDER = {}, CUR = null, STATE = null;
+let LANG = 'ar', EVENT_COUNT = 0, USED_EVENTS = {}, PENDING_INPUT = null, BUSY = false;
+
+const $ = (s) => document.querySelector(s);
+const el = (t, c, h) => { const n = document.createElement(t); if (c) n.className = c; if (h !== undefined) n.innerHTML = h; return n; };
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>]/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[m]));
+function tx(o) { if (o == null) return ''; if (typeof o === 'string') return o; return o[LANG] || o.ar || o.en || ''; }
+const rnd = (a, b) => a + Math.random() * (b - a);
+const pick = (a) => a[Math.floor(Math.random() * a.length)];
+
+async function getJSON(url) {
+  const r = await fetch(url, { cache: 'no-store' });
+  if (!r.ok) throw new Error(url + ' ' + r.status);
+  return r.json();
+}
+
+async function boot() {
+  try {
+    MAN = await getJSON('data/manifest.json');
+    EVENTS = (await getJSON('data/' + MAN.files.events)).events;
+    for (const ch of MAN.chapters) {
+      if (!ch.built) continue;
+      const d = await getJSON('data/' + ch.file);
+      SCENES[ch.id] = d;
+      d.scenes.forEach((s, i) => { ORDER[s.id] = { ch: ch.id, i, scene: s, list: d.scenes }; });
+    }
+  } catch (e) {
+    $('#boot').innerHTML = '<p class="err">' + esc(e.message) + '</p>';
+    return;
+  }
+  $('#boot').classList.add('gone');
+  const saved = localStorage.getItem(SAVE_KEY);
+  if (saved) { try { STATE = JSON.parse(saved); } catch (e) { STATE = null; } }
+  if (STATE && STATE.hero_name) { render(STATE.scene); } else { startScreen(); }
+}
+
+function baseState() {
+  const s = JSON.parse(JSON.stringify(MAN.start));
+  s.chapter = s.chapter; s.scene = s.scene; s.vars = {}; s.lang = LANG; s.seen = {};
+  s.ledger = []; s.memory = s.memory || []; s.flags = s.flags || {};
+  return s;
+}
+
+function startScreen() {
+  const st = baseState();
+  const box = $('#boot');
+  box.classList.remove('gone');
+  box.innerHTML = '';
+  const wrap = el('div', 'start');
+  wrap.appendChild(el('div', 'eyebrow', esc(tx(MAN.studio))));
+  wrap.appendChild(el('h1', 'title', esc(tx(MAN.title))));
+  const f = el('div', 'field');
+  const lab = el('label', '', esc(tx(MAN.start.inputs[0].label)));
+  const inp = el('input');
+  inp.maxLength = MAN.start.inputs[0].max_length; inp.id = 'heroName';
+  inp.setAttribute('autocomplete', 'off'); inp.placeholder = LANG === 'ar' ? 'اكتب اسمك' : 'Type your name';
+  f.appendChild(lab); f.appendChild(inp);
+  wrap.appendChild(f);
+  const go = el('button', 'primary', esc(LANG === 'ar' ? 'ابدأ' : 'Begin'));
+  go.onclick = () => {
+    const v = (inp.value || '').trim();
+    if (!v) { inp.classList.add('shake'); setTimeout(() => inp.classList.remove('shake'), 400); return; }
+    st.hero_name = v.slice(0, MAN.start.inputs[0].max_length);
+    STATE = st; save(); $('#boot').classList.add('gone'); render(STATE.scene);
+  };
+  wrap.appendChild(go);
+  const row = el('div', 'langrow');
+  const lb = el('button', 'ghost', LANG === 'ar' ? 'English' : 'عربي');
+  lb.onclick = () => { LANG = LANG === 'ar' ? 'en' : 'ar'; setDir(); startScreen(); };
+  row.appendChild(lb); wrap.appendChild(row);
+  box.appendChild(wrap);
+  setTimeout(() => inp.focus(), 250);
+}
+
+function setDir() {
+  document.documentElement.lang = LANG;
+  document.documentElement.dir = LANG === 'ar' ? 'rtl' : 'ltr';
+}
+
+function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(STATE)); } catch (e) {} }
+function memSave() {
+  try {
+    const old = JSON.parse(localStorage.getItem(MEM_KEY) || '{}');
+    old.memory = Array.from(new Set([].concat(old.memory || [], STATE.memory || [])));
+    old.hero_name = STATE.hero_name; old.lang = LANG;
+    localStorage.setItem(MEM_KEY, JSON.stringify(old));
+  } catch (e) {}
+}
+
+function clampAll() {
+  const b = MAN.counter_bounds, lb = MAN.loyalty_bounds;
+  for (const k in STATE.counters) STATE.counters[k] = Math.max(b.min, Math.min(b.max, STATE.counters[k]));
+  for (const k in STATE.loyalty) STATE.loyalty[k] = Math.max(lb.min, Math.min(lb.max, STATE.loyalty[k]));
+}
+
+function applyEffects(fx) {
+  if (!fx) return [];
+  const notes = [];
+  if (fx.counters) for (const k in fx.counters) {
+    const before = STATE.counters[k] || 0;
+    STATE.counters[k] = (STATE.counters[k] || 0) + fx.counters[k];
+    if (k === 'silver' && before + fx.counters[k] < 0) { STATE.flags.in_debt = true; notes.push(LANG === 'ar' ? 'ما معاك فضة، والآن عليك دين.' : 'You had no silver, and now you owe.'); }
+  }
+  if (fx.reputation) for (const k in fx.reputation) STATE.reputation[k] = (STATE.reputation[k] || 0) + fx.reputation[k];
+  if (fx.loyalty) for (const k in fx.loyalty) STATE.loyalty[k] = (STATE.loyalty[k] || 0) + fx.loyalty[k];
+  if (fx.faces) for (const k in fx.faces) STATE.faces[k] = fx.faces[k];
+  if (fx.flags) for (const k in fx.flags) STATE.flags[k] = fx.flags[k];
+  if (fx.memory) for (const m of fx.memory) if (STATE.memory.indexOf(m) < 0) STATE.memory.push(m);
+  clampAll();
+  return notes;
+}
+
+function condPass(c) {
+  if (!c) return true;
+  const ok = (k) => !!STATE.flags[k];
+  if (c.flags_required) for (const k of c.flags_required) if (!ok(k)) return false;
+  if (c.flags_forbidden) for (const k of c.flags_forbidden) if (ok(k)) return false;
+  if (c.counters_min) for (const k in c.counters_min) if ((STATE.counters[k] || 0) < c.counters_min[k]) return false;
+  if (c.counters_max) for (const k in c.counters_max) if ((STATE.counters[k] || 0) > c.counters_max[k]) return false;
+  if (c.faces) for (const k in c.faces) if (STATE.faces[k] !== c.faces[k]) return false;
+  return true;
+}
+
+/* ---------------------------------------------------------------- art */
+function hueOf(id) { let h = 0; for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) % 360; return h; }
+
+function setArt(sc) {
+  const stage = $('#stage'), img = $('#art');
+  const id = (sc.image && sc.image.id) || sc.id;
+  const h = hueOf(id);
+  stage.style.background =
+    'radial-gradient(120% 85% at 50% 18%, hsl(' + h + ' 26% 17%) 0%, hsl(' + h + ' 30% 9%) 52%, hsl(' + (h + 8) + ' 34% 5%) 100%)';
+  stage.style.setProperty('--hue', h);
+  img.classList.remove('on');
+  img.onerror = () => { img.classList.remove('on'); };
+  img.onload = () => { img.classList.add('on'); };
+  img.src = 'img/' + id + '.jpg';
+}
+
+/* ------------------------------------------------------------- render */
+function render(id) {
+  const rec = ORDER[id];
+  if (!rec) { chapterEnd({}); return; }
+  CUR = id; BUSY = false;
+  STATE.scene = id; STATE.chapter = rec.ch;
+  STATE.checkpoint = STATE.checkpoint || id;
+  save();
+  const sc = rec.scene;
+  PENDING_INPUT = sc.input || null;
+  setArt(sc);
+  $('#hud').classList.toggle('on', !!STATE.hero_name);
+  drawHud();
+  const body = $('#body');
+  body.classList.remove('on');
+  setTimeout(() => {
+    body.innerHTML = '';
+    const t = el('div', 'sceneTitle', esc(tx(sc.title || {})) || '');
+    if (!tx(sc.title || {})) t.style.display = 'none';
+    body.appendChild(t);
+    body.appendChild(el('p', 'prose', esc(tx(sc.text))));
+    if (sc.input) {
+      const f = el('div', 'field inline');
+      const lab = el('label', '', esc(tx(sc.input.label)));
+      const inp = el('input'); inp.id = 'sceneInput'; inp.maxLength = sc.input.max_length || 20;
+      inp.value = STATE.vars[sc.input.var] || '';
+      inp.oninput = () => { STATE.vars[sc.input.var] = inp.value; save(); };
+      f.appendChild(lab); f.appendChild(inp); body.appendChild(f);
+      setTimeout(() => inp.focus(), 260);
+    }
+    body.classList.add('on');
+    if (sc.type === 'fight') { LAST_SCENE = sc; startFight(sc); return; }
+    drawChoices(sc);
+  }, 120);
+}
+
+function drawChoices(sc) {
+  const box = $('#choices');
+  box.innerHTML = '';
+  if (sc.type === 'narration') {
+    const b = el('button', 'primary wide', esc(LANG === 'ar' ? 'واصل' : 'Continue'));
+    b.onclick = () => { if (BUSY) return; BUSY = true; go(sc.next); };
+    box.appendChild(b);
+    return;
+  }
+  const cs = (sc.choices || []).filter((c) => condPass(c.condition));
+  cs.forEach((c, i) => {
+    const b = el('button', 'choice');
+    b.appendChild(el('span', 'num', String(i + 1)));
+    b.appendChild(el('span', 'ct', esc(tx(c.text))));
+    if (c.risk) b.classList.add('risky');
+    b.onclick = () => takeChoice(sc, c);
+    box.appendChild(b);
+  });
+}
+
+function takeChoice(sc, c) {
+  if (BUSY) return;
+  if (PENDING_INPUT && sc.input && !(STATE.vars[sc.input.var] || '').trim()) {
+    const inp = $('#sceneInput');
+    if (inp) { inp.classList.add('shake'); setTimeout(() => inp.classList.remove('shake'), 400); inp.focus(); }
+    return;
+  }
+  BUSY = true;
+  const notes = applyEffects(c.effects);
+  STATE.ledger = STATE.ledger || [];
+  STATE.ledger.push({ s: sc.id, c: c.id, t: tx(c.text) });
+  if (sc.type === 'petitioner' && sc.face && c.effects && c.effects.faces && c.effects.faces[sc.face]) {
+    STATE.faces[sc.face] = c.effects.faces[sc.face];
+  }
+  drawHud();
+  if (notes.length) flash(notes.join(' '));
+  if (c.next === null || c.next === undefined) { chapterEnd(sc.end_of_chapter || {}); return; }
+  go(c.next);
+}
+
+function go(next) {
+  if (!next) { chapterEnd({}); return; }
+  const to = $('#fade');
+  to.classList.add('on');
+  setTimeout(() => {
+    render(next);
+    to.classList.remove('on');
+    maybeEvent(next);
+  }, 260);
+}
+
+function flash(msg) {
+  const f = $('#flash');
+  f.textContent = msg; f.classList.add('on');
+  setTimeout(() => f.classList.remove('on'), 2600);
+}
+
+function drawHud() {
+  const h = $('#hud');
+  h.innerHTML = '';
+  const icons = { warriors: 'ᛉ', silver: 'ᛗ', people: 'ᚨ', gods: 'ᛟ' };
+  const labels = { warriors: LANG === 'ar' ? 'رجال' : 'Men', silver: LANG === 'ar' ? 'فضة' : 'Silver', people: LANG === 'ar' ? 'الناس' : 'People', gods: LANG === 'ar' ? 'الآلهة' : 'Gods' };
+  for (const k of ['warriors', 'silver', 'people', 'gods']) {
+    const c = el('div', 'cnt');
+    c.appendChild(el('i', '', icons[k]));
+    c.appendChild(el('b', '', String(STATE.counters[k])));
+    c.appendChild(el('s', '', labels[k]));
+    h.appendChild(c);
+  }
+  const m = el('button', 'mem', LANG === 'ar' ? 'الذاكرة' : 'Memory');
+  m.onclick = showMemory;
+  h.appendChild(m);
+}
+
+function showMemory() {
+  const box = $('#sheet'); const inner = $('#sheetBody');
+  inner.innerHTML = '';
+  inner.appendChild(el('h3', '', esc(LANG === 'ar' ? 'ما تحمله' : 'What you carry')));
+  const list = el('ul', 'memlist');
+  if (!STATE.memory.length) list.appendChild(el('li', 'dim', esc(LANG === 'ar' ? 'لا شيء بعد.' : 'Nothing yet.')));
+  STATE.memory.forEach((m) => list.appendChild(el('li', '', esc(m))));
+  inner.appendChild(list);
+  inner.appendChild(el('h3', '', esc(LANG === 'ar' ? 'الوجوه' : 'Faces')));
+  const f = el('ul', 'memlist');
+  for (const k in STATE.faces) f.appendChild(el('li', '', esc(k + ' — ' + STATE.faces[k])));
+  inner.appendChild(f);
+  box.classList.add('on');
+}
+
+/* ------------------------------------------------------------- events */
+function maybeEvent(nextId) {
+  const rec = ORDER[nextId];
+  if (!rec) return;
+  if (EVENT_COUNT >= (MAN.events_max || 3)) return;
+  const chNum = parseInt(String(rec.ch).replace(/\D/g, ''), 10) || 1;
+  const cands = EVENTS.filter((e) => !USED_EVENTS[e.id] && (e.chapters || []).indexOf(chNum) >= 0 && condPass(e.condition));
+  if (!cands.length) return;
+  const remaining = rec.list.length - rec.i;
+  const force = EVENT_COUNT < 2 && remaining <= 2;
+  if (!force && Math.random() > 0.45) return;
+  const ev = pick(cands);
+  USED_EVENTS[ev.id] = 1; EVENT_COUNT++;
+  showEvent(ev, nextId);
+}
+
+function showEvent(ev, after) {
+  const box = $('#event'), inner = $('#eventBody');
+  inner.innerHTML = '';
+  inner.appendChild(el('div', 'eyebrow', esc(LANG === 'ar' ? 'في الطريق' : 'On the road')));
+  inner.appendChild(el('p', 'prose', esc(tx(ev.text))));
+  const ch = el('div', 'choices');
+  (ev.choices || []).filter((c) => condPass(c.condition)).forEach((c) => {
+    const b = el('button', 'choice');
+    b.appendChild(el('span', 'ct', esc(tx(c.text))));
+    b.onclick = () => {
+      if (BUSY) return; BUSY = true;
+      applyEffects(c.effects);
+      STATE.ledger.push({ s: 'event:' + ev.id, c: c.id, t: tx(c.text) });
+      box.classList.remove('on');
+      render(after);
+    };
+    ch.appendChild(b);
+  });
+  inner.appendChild(ch);
+  box.classList.add('on');
+}
+
+/* -------------------------------------------------------- chapter end */
+function chapterEnd(eoc) {
+  const ch = SCENES[STATE.chapter] || {};
+  const box = $('#end'), inner = $('#endBody');
+  inner.innerHTML = '';
+  inner.appendChild(el('div', 'eyebrow', esc(LANG === 'ar' ? 'نهاية الفصل' : 'End of chapter')));
+  inner.appendChild(el('h2', 'title2', esc(tx(ch.title || {}))));
+  if (ch.summary) inner.appendChild(el('p', 'prose', esc(tx(ch.summary))));
+  const nextCh = (eoc && eoc.next_chapter) || null;
+  const built = nextCh && MAN.chapters.some((c) => c.id === nextCh && c.built);
+  inner.appendChild(el('p', 'prose dim', esc(built
+    ? (LANG === 'ar' ? 'يتبع.' : 'To be continued.')
+    : (LANG === 'ar' ? 'الفصل التالي في الطريق. ما فعلته محفوظ.' : 'The next chapter is coming. What you did is saved.'))));
+  const b = el('button', 'primary wide', esc(LANG === 'ar' ? 'القائمة' : 'Menu'));
+  b.onclick = () => { box.classList.remove('on'); startScreen(); };
+  inner.appendChild(b);
+  box.classList.add('on');
+  memSave();
+}
+
+/* -------------------------------------------------------------- death */
+function deathScreen(fight, why) {
+  const box = $('#death'), inner = $('#deathBody');
+  inner.innerHTML = '';
+  inner.appendChild(el('div', 'eyebrow', esc(LANG === 'ar' ? 'الموت' : 'Death')));
+  inner.appendChild(el('h2', 'title2', esc(LANG === 'ar' ? 'مات الملك' : 'The king is dead')));
+  inner.appendChild(el('p', 'prose', esc(why || tx(fight.death && fight.death.text) || (LANG === 'ar' ? 'انتهى الأمر هنا.' : 'It ended here.'))));
+  const recap = el('div', 'recap');
+  recap.appendChild(el('h4', '', esc(LANG === 'ar' ? 'كيف وصل إلى هنا' : 'How it came to this')));
+  (STATE.ledger || []).slice(-5).forEach((l) => recap.appendChild(el('div', 'line', esc(l.t))));
+  inner.appendChild(recap);
+  const keep = (fight.death && fight.death.keep) || [];
+  if (keep.length) {
+    const k = el('div', 'recap');
+    k.appendChild(el('h4', '', esc(LANG === 'ar' ? 'ما تعلّمته' : 'What you learned')));
+    keep.forEach((m) => k.appendChild(el('div', 'line', esc(String(m).replace(/_/g, ' ')))));
+    inner.appendChild(k);
+  }
+  const b = el('button', 'primary wide', esc(LANG === 'ar' ? 'أعد المحاولة' : 'Try again'));
+  b.onclick = () => retryFight(fight);
+  inner.appendChild(b);
+  const b2 = el('button', 'ghost wide', esc(LANG === 'ar' ? 'من البداية' : 'Start over'));
+  b2.onclick = () => { localStorage.removeItem(SAVE_KEY); box.classList.remove('on'); startScreen(); };
+  inner.appendChild(b2);
+  box.classList.add('on');
+  memSave();
+}
+
+function retryFight(fight) {
+  const keep = (fight.death && fight.death.keep) || [];
+  const snap = STATE.fightCheckpoint ? JSON.parse(STATE.fightCheckpoint) : null;
+  if (snap) {
+    STATE = snap;
+    keep.forEach((m) => { if (STATE.memory.indexOf(m) < 0) STATE.memory.push(m); });
+    STATE.flags = STATE.flags || {};
+    keep.forEach((m) => { STATE.flags['know_' + m] = true; });
+  } else {
+    const mem = STATE.memory.slice();
+    STATE = baseState(); STATE.hero_name = (snap && snap.hero_name) || STATE.hero_name;
+    STATE.memory = mem; keep.forEach((m) => { if (mem.indexOf(m) < 0) STATE.memory.push(m); });
+  }
+  $('#death').classList.remove('on');
+  save();
+  render(STATE.scene);
+}
+
+/* --------------------------------------------------------------- misc */
+function toggleLang() {
+  LANG = LANG === 'ar' ? 'en' : 'ar';
+  setDir();
+  if (STATE) { STATE.lang = LANG; save(); render(STATE.scene); }
+  else startScreen();
+}
+
+window.__mk = {
+  state: () => STATE,
+  go: (id) => render(id),
+  choose: (i) => { const b = $('#choices').querySelectorAll('button.choice')[i]; if (b) b.click(); },
+  continue: () => { const b = $('#choices button.primary'); if (b) b.click(); },
+  lang: () => LANG,
+  toggleLang,
+  scenes: () => Object.keys(ORDER),
+  fight: () => (typeof FIGHT !== 'undefined' ? FIGHT : null),
+  events: () => EVENT_COUNT,
+};
+window.addEventListener('DOMContentLoaded', () => { setDir(); boot(); });
