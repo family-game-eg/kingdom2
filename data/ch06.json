@@ -1,0 +1,325 @@
+{
+  "schema_version": 1,
+  "chapter_id": "ch06",
+  "chapter_number": 6,
+  "title": {"ar": "الطريق للعرش", "en": "The Road to the Throne"},
+  "summary": {
+    "ar": "أولاف بيدخل مكان غرِيمر كعدو أول، والخمس ممالك على الطربيزة، والبطل بيختار تحالف ولا حرب، لحد العرش.",
+    "en": "Olaf takes Grimr's place as the first enemy, the five kingdoms are on the table, and the hero chooses alliance or war until the throne."
+  },
+  "entry": "ch06_s01",
+  "scenes": [
+    {
+      "id": "ch06_s01",
+      "type": "narration",
+      "image": {"id": "ch06_s01", "brief": "أولاف واقف على مرقى قاعة كبيرة، لحية سودا، ورجالتة في صف وراه"},
+      "text": {
+        "ar": "بعد ما غرِيمر مات، أولاف دخل الفراغ. جارل مملكة مجاورة، وكان صاحب أبوك زمان، وبياخد جزية من نفس السواحل. بيسلّم عليك كأنه يعرفك من زمان، وبيقول اسم أبوك.",
+        "en": "After Grimr died, Olaf stepped into the gap. Jarl of a neighbouring kingdom, once a friend of your father, taking tribute from the same coasts. He greets you like an old acquaintance, and says your father's name."
+      },
+      "next": "ch06_s02"
+    },
+    {
+      "id": "ch06_s02",
+      "type": "decision",
+      "image": {"id": "ch06_s02", "brief": "خريطة على طربيزة، إيد البطل على الساحل، وأولاف واقف على الطرف التاني"},
+      "text": {
+        "ar": "قرار الغزو بيرجع تالت مرة، والمرة دي الممالك بتبص. اللي بيغزو كتير بيبقى مخيف وبيبقى وحيد، واللي بيغزو قليل بيبقى محترم وبيفضل فقير.",
+        "en": "The raid decision comes round a third time, and this time the kingdoms are watching. The one who raids hard is feared and alone; the one who raids rarely is respected and poor."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "غزو كتير", "en": "Raid hard"},
+          "effects": {"counters": {"silver": 3, "warriors": 1, "people": -2, "gods": -1}, "reputation": {"fear": 2}},
+          "set": {"raid_level": "high"},
+          "next": "ch06_s03"
+        },
+        {
+          "id": "b",
+          "text": {"ar": "غزو متوسط", "en": "Raid a little"},
+          "effects": {"counters": {"silver": 1}, "reputation": {"fear": 1}},
+          "set": {"raid_level": "medium"},
+          "next": "ch06_s03"
+        },
+        {
+          "id": "c",
+          "text": {"ar": "غزو قليل", "en": "Raid rarely"},
+          "effects": {"counters": {"silver": -1, "people": 2, "gods": 1}, "reputation": {"respect": 2}},
+          "set": {"raid_level": "low"},
+          "next": "ch06_s03"
+        }
+      ]
+    },
+    {
+      "id": "ch06_s03",
+      "type": "decision",
+      "image": {"id": "ch06_s03", "brief": "ملك عجوز على كرسي، فرو على كتفه، ورجالة بيكتبوا على جلد حواليه"},
+      "text": {
+        "ar": "هالفدان العجوز، ملك الشمال. بيحارب بالكلام قبل السيف، وبيعرف إن العجوز اللي بيستنى بيموت وهو مستني.",
+        "en": "Halfdan the Old, king of the North. He fights with words before steel, and knows that an old man who waits dies waiting."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "تحالف بالقسم", "en": "Alliance by oath"},
+          "effects": {"counters": {"people": 1}, "flags": {"halfdan_allied": true}, "memory": ["halfdan_oath"]},
+          "next": "ch06_s04"
+        },
+        {
+          "id": "b",
+          "text": {"ar": "تاخده بالحرب", "en": "Take him by war"},
+          "effects": {"counters": {"warriors": 1, "gods": -1, "silver": -2}, "reputation": {"fear": 1}, "flags": {"halfdan_war": true}},
+          "next": "ch06_s04"
+        },
+        {
+          "id": "c",
+          "text": {"ar": "تستنى وتشوف", "en": "Wait and see"},
+          "effects": {"counters": {"people": -1}, "flags": {"halfdan_waiting": true}},
+          "next": "ch06_s04"
+        }
+      ]
+    },
+    {
+      "id": "ch06_s04",
+      "type": "decision",
+      "image": {"id": "ch06_s04", "brief": "ملكة في قاعة فخمة، رجالة بيكتبوا على طربيزة، وخريطة كبيرة على الحيطة"},
+      "text": {
+        "ar": "سيغريد، ملكة الشرق. أذكى حاكم في الشمال، وسلاحها مش جيشها، سلاحها إنها تعرف حاجة عن كل واحد.",
+        "en": "Sigrid, queen of the East. The sharpest ruler in the North, and her weapon is not her army, it is knowing something about everyone."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "تساومها بسر", "en": "Trade her a secret"},
+          "effects": {"counters": {"warriors": 1}, "flags": {"sigrid_allied": true}, "memory": ["the_secret_given"]},
+          "next": "ch06_s05"
+        },
+        {
+          "id": "b",
+          "text": {"ar": "تحالف على ورق", "en": "Alliance on paper"},
+          "effects": {"flags": {"sigrid_paper": true}},
+          "next": "ch06_s05"
+        },
+        {
+          "id": "c",
+          "text": {"ar": "تحاربها", "en": "Fight her"},
+          "effects": {"counters": {"warriors": 1, "silver": -2}, "reputation": {"fear": 1}, "flags": {"sigrid_war": true}},
+          "next": "ch06_s05"
+        }
+      ]
+    },
+    {
+      "id": "ch06_s05",
+      "type": "decision",
+      "image": {"id": "ch06_s05", "brief": "تاجر بين صناديق فضة، ميزان في إيده، ورجالة بيعدّوا فلوس"},
+      "text": {
+        "ar": "غونار، ملك الجنوب. تاجر فضة قبل ما يكون محارب، وجيشه بيتباع بالفضة، وميزانه بيعرف وزن كل واحد في الشمال.",
+        "en": "Gunnar, king of the South. A silver trader before he was a fighter, his army is for sale, and his scales know the weight of every man in the North."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "تشتري جيشه", "en": "Buy his army"},
+          "effects": {"counters": {"silver": -3, "warriors": 2}, "flags": {"gunnar_bought": true}},
+          "next": "ch06_s06"
+        },
+        {
+          "id": "b",
+          "text": {"ar": "تشاركه الغنائم", "en": "Share the spoils with him"},
+          "effects": {"counters": {"silver": -1, "warriors": 2}, "flags": {"gunnar_shared": true}},
+          "next": "ch06_s06"
+        },
+        {
+          "id": "c",
+          "text": {"ar": "تهدده", "en": "Threaten him"},
+          "effects": {"counters": {"silver": 1}, "reputation": {"fear": 1}, "flags": {"gunnar_threatened": true}},
+          "next": "ch06_s06"
+        }
+      ]
+    }
+    ,
+    {
+      "id": "ch06_s06",
+      "type": "rumour",
+      "image": {"id": "ch06_s06", "brief": "مراكب بتتبني في مرسى ملك الجنوب بالليل، وراجل بيبص من بعيد"},
+      "text": {
+        "ar": "تاجر بيقولك إن غونار بيجهّز مراكب مع أولاف، وإن الاتنين بقالهم شهر بيتكلموا.",
+        "en": "A trader tells you Gunnar is fitting out boats with Olaf, and that the two have been talking for a month."
+      },
+      "rumour": {
+        "is_true_if": {"flags_required": ["gunnar_threatened"]},
+        "tell": {"ar": "الفضة اللي بعتها لغونار مازالت في خزنته، ومحدش شافها بتتصرف.", "en": "The silver you sent Gunnar is still in his chest, and nobody has seen it spent."}
+      },
+      "choices": [
+        {
+          "id": "a",
+          "kind": "act",
+          "text": {"ar": "تضرب غونار قبل ما يتحرك", "en": "Strike Gunnar before he moves"},
+          "effects_if_true": {"counters": {"warriors": 1, "silver": 2}, "flags": {"gunnar_broken": true}},
+          "after_true": {"ar": "مراكبه بتتحرق في المرسى، وفضيته بتيجي معاك.", "en": "His boats burn in the harbour, and his silver comes back with you."},
+          "effects_if_false": {"counters": {"warriors": -2, "people": -1}, "flags": {"gunnar_broken_innocent": true}},
+          "after_false": {"ar": "المراكب كانت تجارية، وغونار بيسدّ الطريق عليك في الشمال كله.", "en": "The boats were merchant boats, and Gunnar closes the North to you."},
+          "next": "ch06_s07"
+        },
+        {
+          "id": "b",
+          "kind": "ignore",
+          "text": {"ar": "تسيبه", "en": "Leave it"},
+          "effects_if_true": {"counters": {"silver": -2, "warriors": -1}, "flags": {"gunnar_took_island": true}},
+          "after_true": {"ar": "غونار بياخد جزيرة من جزرك في الشتا، ومحدش بيقدر يعمل حاجة.", "en": "Gunnar takes one of your islands in the winter, and nothing can be done about it."},
+          "effects_if_false": {},
+          "after_false": {"ar": "مفيش حاجة، والتاجر كان بيبيع كلام.", "en": "Nothing happens. The trader was selling talk."},
+          "next": "ch06_s07"
+        },
+        {
+          "id": "c",
+          "kind": "verify",
+          "text": {"ar": "تتحقق", "en": "Check it"},
+          "effects_if_true": {"flags": {"gunnar_known": true}, "memory": ["gunnar_boats"]},
+          "after_true": {"ar": "بتعرف قبل ما يتحرك بيومين، وده وقت كفاية.", "en": "You know two days before he moves, and that is enough time."},
+          "effects_if_false": {"counters": {"silver": -1}, "flags": {"gunnar_known_clean": true}},
+          "after_false": {"ar": "بتصرف فضة على جواسيس، وبتلاقي إن الحكاية كلام.", "en": "You spend silver on spies and find the story is talk."},
+          "next": "ch06_s07"
+        }
+      ]
+    },
+    {
+      "id": "ch06_s07",
+      "type": "decision",
+      "image": {"id": "ch06_s07", "brief": "شاب على حصان، درع لامع، ورجالة صغيرة وراه، ووشه فيه طمع"},
+      "text": {
+        "ar": "إريك، جارل الغرب. شاب طموح شايف نفسه الملك الجاي، وبيقول الكلام ده قدام الناس.",
+        "en": "Erik, jarl of the West. A young man who sees himself as the next king, and says so in front of people."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "تخليه ولي عهدك", "en": "Make him your heir"},
+          "effects": {"counters": {"warriors": 2, "people": -1}, "flags": {"erik_heir": true}, "memory": ["erik_heir"]},
+          "next": "ch06_s08"
+        },
+        {
+          "id": "b",
+          "text": {"ar": "تسحقه", "en": "Crush him"},
+          "effects": {"counters": {"warriors": 1, "silver": -2}, "reputation": {"fear": 1}, "flags": {"erik_crushed": true}},
+          "next": "ch06_s08"
+        },
+        {
+          "id": "c",
+          "text": {"ar": "تسيبه", "en": "Leave him"},
+          "effects": {"flags": {"erik_free": true}, "memory": ["erik_free"]},
+          "next": "ch06_s08"
+        }
+      ]
+    },
+    {
+      "id": "ch06_s08",
+      "type": "decision",
+      "image": {"id": "ch06_s08", "brief": "بحّار عجوز على مركب، الجزز وراه، حبال في إيده"},
+      "text": {
+        "ar": "هاكون، ملك الجزر. بحّار عجوز ما بيخرجش من جزره إلا للحرب، وسفنه أسرع من كل سفن الشمال.",
+        "en": "Hakon, king of the Isles. An old sailor who leaves his islands only for war, and his ships are faster than anything in the North."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "تاخد سفنه بالفضة", "en": "Buy his ships"},
+          "effects": {"counters": {"silver": -2, "warriors": 2}, "flags": {"hakon_bought": true}},
+          "next": "ch06_s09"
+        },
+        {
+          "id": "b",
+          "text": {"ar": "تاخدها بالقرصة", "en": "Take them by force"},
+          "effects": {"counters": {"warriors": 1, "gods": -1}, "reputation": {"fear": 1}, "flags": {"hakon_forced": true}},
+          "next": "ch06_s09"
+        },
+        {
+          "id": "c",
+          "text": {"ar": "تقنعه إن الآلهة معاك", "en": "Convince him the gods are with you"},
+          "effects": {"counters": {"warriors": 2, "gods": -1}, "flags": {"hakon_lied_to": true}, "memory": ["the_lie"]},
+          "next": "ch06_s09"
+        }
+      ]
+    },
+    {
+      "id": "ch06_s09",
+      "type": "fight",
+      "image": {"id": "ch06_s09", "brief": "معركة في نص البحر، مراكب متلاصقة، أولاف على مركبه، والبطل على مركبه"},
+      "text": {
+        "ar": "أولاف في نص البحر، ومراكبه متلاصقة مع مراكبك. ده مش غزو، ده حساب قديم بين عيلتين.",
+        "en": "Olaf is in the middle of the sea with his boats lashed to yours. This is not a raid, it is an old debt between two families."
+      },
+      "fight": {
+        "band": "boss",
+        "pre": [
+          {
+            "id": "a",
+            "text": {"ar": "تواجهه بنفسك", "en": "Face him yourself"},
+            "effects": {"counters": {"warriors": 2}},
+            "set": {"fight_conditions": {"ch06_fight": "personal"}},
+            "next": null
+          },
+          {
+            "id": "b",
+            "text": {"ar": "تخلي ابنك ينزل مكانك", "en": "Send your son in your place"},
+            "effects": {"loyalty": {"son": 1}, "flags": {"son_fought_olaf": true}, "memory": ["son_glory"]},
+            "set": {"fight_conditions": {"ch06_fight": "son"}},
+            "next": null
+          },
+          {
+            "id": "c",
+            "text": {"ar": "تعرض عليه الصلح", "en": "Offer him peace"},
+            "effects": {"counters": {"people": 1, "warriors": -1}, "flags": {"olaf_alive": true}, "memory": ["olaf_alive"]},
+            "next": "ch06_s10"
+          }
+        ],
+        "moments": {"count": 3, "pool": "combat_pool", "shuffle": true, "conditions_from": "ch06_fight"},
+        "win": {
+          "effects": {"reputation": {"fear": 2}, "counters": {"warriors": 1}},
+          "text": {"ar": "مراكب أولاف بتغرق واحد ورا التاني، وهو بيفضل واقف على مركبه لغاية آخر لحظة.", "en": "Olaf's boats go down one after another, and he stands on his own until the last moment."},
+          "next": "ch06_s10"
+        },
+        "lose": {
+          "effects": {"counters": {"warriors": -3}, "flags": {"lost_to_olaf": true}},
+          "text": {"ar": "بتنسحب بمركب واحد، وأولاف بيسيبك تمشي عشان يفتكرك.", "en": "You pull back with one boat, and Olaf lets you go so he can remember you."},
+          "next": "ch06_s10"
+        },
+        "death": {
+          "mode": "heir_continues",
+          "text": {"ar": "البحر خد الملك، والحكم بيمشي لابنه.", "en": "The sea took the king, and the rule passes to his son."}
+        }
+      }
+    },
+    {
+      "id": "ch06_s10",
+      "type": "decision",
+      "image": {"id": "ch06_s10", "brief": "عرش خشب كبير في قاعة عالية، البطل واقف قبله، والتاج في إيده"},
+      "text": {
+        "ar": "الممالك الخمسة بتبصلك، ومحدش فيهم بقى يقدر يوقفك. العرش قدامك، والقرار مش قرار قوة، قرار شكل.",
+        "en": "The five kingdoms are watching, and none of them can stop you now. The throne is in front of you, and the choice is not one of strength but of shape."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "تقعد لوحدك", "en": "Take it alone"},
+          "effects": {"counters": {"warriors": 2, "people": -1}, "flags": {"king_alone": true}},
+          "next": null
+        },
+        {
+          "id": "b",
+          "text": {"ar": "ملك مشترك مع سيغريد", "en": "Rule jointly with Sigrid"},
+          "effects": {"counters": {"people": 1, "warriors": -1}, "flags": {"king_with_sigrid": true}},
+          "next": null
+        },
+        {
+          "id": "c",
+          "text": {"ar": "ترفض العرش وتفضل إيرل", "en": "Refuse the throne and stay an earl"},
+          "effects": {"counters": {"people": 2}, "flags": {"throne_refused": true, "legend_open": true}},
+          "next": null
+        }
+      ],
+      "end_of_chapter": {"next_chapter": "ch07", "next_scene": "ch07_s01"}
+    }
+  ]
+}

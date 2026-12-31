@@ -1,0 +1,279 @@
+{
+  "schema_version": 1,
+  "chapter_id": "ch05",
+  "chapter_number": 5,
+  "title": {"ar": "الخيانة", "en": "The Betrayal"},
+  "summary": {
+    "ar": "أسرار الغزوات بتوصل للعدو، والبطل بيلف على رجالتة واحد واحد لحد ما يعرف مين باعه، وبعدها بيحكم. والبنت بتتولد في نص الليلة.",
+    "en": "Raid plans reach the enemy, and the hero goes through his own men one by one until he knows who sold him, then passes judgement. The daughter is born in the middle of the night."
+  },
+  "entry": "ch05_s01",
+  "scenes": [
+    {
+      "id": "ch05_s01",
+      "type": "narration",
+      "image": {"id": "ch05_s01", "brief": "قاعة في الليل، خرائط على الطربيزة، والبطل واقف لوحده بيبص على الخريطة"},
+      "text": {
+        "ar": "أولاف وابن غرِيمر عارفين مواعيد غزواتك، والقرية اللي كنت رايحها كانت مستنية. مفيش حد برّه القاعة عارف المواعيد دي غير اللي بياكل على طربيزتك.",
+        "en": "Olaf and Grimr's son know your raid dates, and the village you were going to was waiting for you. Nobody outside the hall knows those dates except the men who eat at your table."
+      },
+      "next": "ch05_s02"
+    },
+    {
+      "id": "ch05_s02",
+      "type": "decision",
+      "image": {"id": "ch05_s02", "brief": "شبكة صيد على الشط، مراكب بعيدة في البحر، والبطل واقف مع رجالتة"},
+      "text": {
+        "ar": "قرار الغزو السنوي بيرجع تاني. الغزو العالي بيجيب فضة وخوف، والغزو القليل بيجيب ناس بتحبك، والقاعة دلوقتي محتاجة الاتنين.",
+        "en": "The raid decision comes round again. Raiding hard brings silver and fear, raiding rarely brings people who love you, and the hall needs both right now."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "غزو كتير", "en": "Raid hard"},
+          "effects": {"counters": {"silver": 3, "warriors": 1, "people": -2, "gods": -1}, "reputation": {"fear": 2}},
+          "set": {"raid_level": "high"},
+          "next": "ch05_s03"
+        },
+        {
+          "id": "b",
+          "text": {"ar": "غزو متوسط", "en": "Raid a little"},
+          "effects": {"counters": {"silver": 1}, "reputation": {"fear": 1}},
+          "set": {"raid_level": "medium"},
+          "next": "ch05_s03"
+        },
+        {
+          "id": "c",
+          "text": {"ar": "غزو قليل", "en": "Raid rarely"},
+          "effects": {"counters": {"silver": -1, "people": 2, "gods": 1}, "reputation": {"respect": 2}},
+          "set": {"raid_level": "low"},
+          "next": "ch05_s03"
+        }
+      ]
+    },
+    {
+      "id": "ch05_s03",
+      "type": "decision",
+      "image": {"id": "ch05_s03", "brief": "أربع رجالة واقفين في صف قدام البطل، كل واحد بوشه، والقاعة ضلمة وراهم"},
+      "text": {
+        "ar": "أربعة رجالة، وواحد فيهم باعك. مين تبدأ بيه؟ اللي تبدأ بيه هيعرف إنك بتشك فيه، وده مش هيتنسي.",
+        "en": "Four men, and one of them sold you. Who do you start with? Whoever you start with will know you doubted him, and that will not be forgotten."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "سيغفالد العجوز", "en": "Sigvald, the old one"},
+          "effects": {"loyalty": {"sigvald": -1}, "flags": {"started_with_sigvald": true}},
+          "next": "ch05_s04"
+        },
+        {
+          "id": "b",
+          "text": {"ar": "هارالد", "en": "Harald"},
+          "effects": {"loyalty": {"harald": -1}, "flags": {"started_with_harald": true}},
+          "next": "ch05_s04"
+        },
+        {
+          "id": "c",
+          "text": {"ar": "كيتل", "en": "Ketil"},
+          "effects": {"loyalty": {"ketil": -1}, "flags": {"started_with_ketil": true}, "counters": {"silver": 1}},
+          "next": "ch05_s04"
+        },
+        {
+          "id": "d",
+          "text": {"ar": "أوفه", "en": "Uffe"},
+          "effects": {"loyalty": {"uffe": -1}, "flags": {"started_with_uffe": true}},
+          "next": "ch05_s04"
+        }
+      ]
+    },
+    {
+      "id": "ch05_s04",
+      "type": "rumour",
+      "image": {"id": "ch05_s04", "brief": "سوق في الضلمة، نار صغيرة، وراجل بيبص حواليه وهو بيتكلم"},
+      "text": {
+        "ar": "راجل بيقولك إن هارالد كان في السوق ليلة ما اتسرّبت المواعيد، وإنه شاف حد لابس زي رجالة أولاف.",
+        "en": "A man tells you Harald was in the market the night the dates leaked, and that he saw someone dressed like Olaf's men."
+      },
+      "rumour": {
+        "is_true_if": {"traitor_would_be": "harald"},
+        "tell": {"ar": "هارالد ماسك فضة جديدة، ولسه مرجعش من السوق.", "en": "Harald is carrying new silver, and has still not come back from the market."}
+      },
+      "choices": [
+        {
+          "id": "a",
+          "kind": "act",
+          "text": {"ar": "تسجنه على طول", "en": "Lock him up now"},
+          "effects_if_true": {"counters": {"warriors": 1}, "flags": {"harald_jailed": true, "traitor_found": true}},
+          "after_true": {"ar": "هارالد بيتقفل، والفضة الجديدة بتطلع من تحت فراشه.", "en": "Harald is locked up, and the new silver comes out from under his bedding."},
+          "effects_if_false": {"counters": {"warriors": -1}, "loyalty": {"harald": -3}, "flags": {"harald_jailed_innocent": true}},
+          "after_false": {"ar": "هارالد مظلوم، والخاين الحقيقي بيكسب أسبوع كامل.", "en": "Harald is innocent, and the real traitor gains a full week."},
+          "next": "ch05_s05"
+        },
+        {
+          "id": "b",
+          "kind": "ignore",
+          "text": {"ar": "تسيبه", "en": "Leave him alone"},
+          "effects_if_true": {"flags": {"traitor_free": true}},
+          "after_true": {"ar": "هارالد بيكمل شغله، والمواعيد بتتسرّب تاني.", "en": "Harald carries on, and the dates leak again."},
+          "effects_if_false": {},
+          "after_false": {"ar": "مفيش حاجة، والتحقيق بيكمل زي ما هو.", "en": "Nothing comes of it, and the investigation goes on."},
+          "next": "ch05_s05"
+        },
+        {
+          "id": "c",
+          "kind": "verify",
+          "text": {"ar": "تتحقق الأول", "en": "Check first"},
+          "effects_if_true": {"counters": {"silver": -1}, "flags": {"traitor_found": true, "lost_week": true}},
+          "after_true": {"ar": "بتقعد أسبوع، وبتوصل لهارالد عن طريق واحد من رجالتة.", "en": "You spend a week, and reach Harald through one of his own men."},
+          "effects_if_false": {"loyalty": {"harald": 1}, "flags": {"lost_week": true}},
+          "after_false": {"ar": "هارالد كان بيشتري شبك، والفضة الجديدة من بيعه.", "en": "Harald was buying nets, and the new silver came from selling them."},
+          "next": "ch05_s05"
+        }
+      ]
+    },
+    {
+      "id": "ch05_s05",
+      "type": "decision",
+      "image": {"id": "ch05_s05", "brief": "بيوت المستوطنة في الليل، البطل واقف قدام واحد منهم، رجالتة وراه"},
+      "text": {
+        "ar": "محتاج دليل. البيوت قدامك، والناس عارفة حاجات، وفولفا تقدر تشوف، وكل طريق ليه تمنه.",
+        "en": "You need proof. The houses are in front of you, the people know things, Volva can see, and every road has its price."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "تفتش بيوتهم", "en": "Search their houses"},
+          "effects": {"counters": {"people": -1}, "flags": {"searched_houses": true}},
+          "next": "ch05_s06"
+        },
+        {
+          "id": "b",
+          "text": {"ar": "تسأل الناس", "en": "Ask the people"},
+          "effects": {"counters": {"people": 1}, "flags": {"asked_people": true}},
+          "next": "ch05_s06"
+        },
+        {
+          "id": "c",
+          "text": {"ar": "تخلّي فولفا تشوف", "en": "Let Volva look"},
+          "effects": {"counters": {"gods": -1}, "flags": {"used_seer": true}},
+          "next": "ch05_s06"
+        }
+      ]
+    },
+    {
+      "id": "ch05_s06",
+      "type": "narration",
+      "image": {"id": "ch05_s06", "brief": "راجل واقف في نص القاعة، رجالتة حواليه، والبطل بيبصله من على الكرسي"},
+      "text": {
+        "ar": "الدليل بيوصلك، والاسم بيطلع. الخاين هو أظلم واحد في رجالتك، أو أقل واحد ولاؤه، لأن اللي اتظلم بيدوّر على تمن، واللي قرب من غير عدل بيطمع.",
+        "en": "The proof reaches you and the name comes out. The traitor is the man you wronged most, or the one whose loyalty ran lowest, because a wronged man looks for a price and a man too close without justice grows greedy."
+      },
+      "reveal": {
+        "select": "lowest_loyalty",
+        "candidates": ["sigvald", "harald", "ketil", "uffe"],
+        "prefer_flags": ["traitor_seed", "uffe_slighted", "harald_jailed_innocent"],
+        "text_by_name": {
+          "sigvald": {"ar": "سيغفالد، اللي كان مع أبوك.", "en": "Sigvald, who served your father."},
+          "harald": {"ar": "هارالد، اللي كان بيضحك بصوت عالي.", "en": "Harald, who used to laugh loudest."},
+          "ketil": {"ar": "كيتل، اللي بيعدّ الفضة.", "en": "Ketil, who counts the silver."},
+          "uffe": {"ar": "أوفه، اللي جرحته ومحسبتهاش.", "en": "Uffe, whom you wounded and never counted."}
+        }
+      },
+      "next": "ch05_s07"
+    },
+    {
+      "id": "ch05_s07",
+      "type": "decision",
+      "image": {"id": "ch05_s07", "brief": "الخاين على ركبه في نص دايرة من الرجالة، والبطل واقف قصاده بالسيف"},
+      "text": {
+        "ar": "الخاين على ركبه قدام القاعة كلها، ومستني كلمة منك. القاعة كلها هتفتكر اللي هتعمله أكتر من اللي هو عمله.",
+        "en": "The traitor is on his knees in front of the whole hall, waiting on your word. The hall will remember what you do longer than what he did."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "تعفو عنه", "en": "Pardon him"},
+          "effects": {"counters": {"people": 2, "warriors": -1}, "flags": {"traitor_pardoned": true}, "memory": ["the_pardoned"]},
+          "next": "ch05_s08"
+        },
+        {
+          "id": "b",
+          "text": {"ar": "تنفيه", "en": "Exile him"},
+          "effects": {"counters": {"warriors": 1}, "flags": {"traitor_exiled": true}, "memory": ["the_exiled"]},
+          "next": "ch05_s08"
+        },
+        {
+          "id": "c",
+          "text": {"ar": "تقتله قدام الناس", "en": "Kill him in front of everyone"},
+          "effects": {"counters": {"warriors": 2, "people": -2, "gods": -1}, "reputation": {"fear": 2}, "flags": {"killed_traitor_publicly": true}, "memory": ["the_killing"]},
+          "next": "ch05_s08"
+        }
+      ]
+    }
+    ,
+    {
+      "id": "ch05_s08",
+      "type": "decision",
+      "image": {"id": "ch05_s08", "brief": "مولودة في بطانية في نص الليل، والناس واقفين في القاعة، وضوء الشعلة على وشها"},
+      "text": {
+        "ar": "في نص الليلة دي، البنت اتولدت. أخوها أكبر منها، وإنت اللي هتحدد هي هتبقى إيه، من أول قرار.",
+        "en": "In the middle of that night, the daughter is born. Her brother is older, and from the first decision it is you who decides what she becomes."
+      },
+      "input": {"var": "daughter_name", "label": {"ar": "اسم البنت", "en": "Name the daughter"}, "max_length": 16, "required": true},
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "تحميها", "en": "Keep her close and safe"},
+          "effects": {"loyalty": {"daughter": 2}, "flags": {"daughter_protected": true}},
+          "set": {"daughter_temperament": "protected"},
+          "next": "ch05_s09"
+        },
+        {
+          "id": "b",
+          "text": {"ar": "تربيها على القوة", "en": "Raise her for strength"},
+          "effects": {"counters": {"warriors": 1}, "loyalty": {"daughter": 1}, "reputation": {"fear": 1}, "flags": {"daughter_strong": true}},
+          "set": {"daughter_temperament": "strong"},
+          "next": "ch05_s09"
+        },
+        {
+          "id": "c",
+          "text": {"ar": "تربيها على الدهاء", "en": "Raise her for cunning"},
+          "effects": {"loyalty": {"daughter": 1}, "flags": {"daughter_cunning": true}},
+          "set": {"daughter_temperament": "cunning"},
+          "next": "ch05_s09"
+        }
+      ]
+    },
+    {
+      "id": "ch05_s09",
+      "type": "petitioner",
+      "face": "traitor_brother",
+      "image": {"id": "ch05_s09", "brief": "راجل واقف على باب القاعة في الفجر، شايل حاجة ملفوفة، والبطل واقف في الباب"},
+      "text": {
+        "ar": "أخو الخاين واقف على بابك في الفجر، وبيطلب إن أخوه يتدفن في أرض المستوطنة، مش يترمي للبحر.",
+        "en": "The traitor's brother stands at your door at dawn, asking that his brother be buried in the settlement's ground and not thrown to the sea."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "توافق", "en": "Agree"},
+          "effects": {"counters": {"people": 1, "gods": 1}, "faces": {"traitor_brother": "grateful"}, "flags": {"traitor_buried": true}},
+          "next": null
+        },
+        {
+          "id": "b",
+          "text": {"ar": "ترفض", "en": "Refuse"},
+          "effects": {"counters": {"warriors": 1, "gods": -1}, "faces": {"traitor_brother": "hates_you"}, "flags": {"traitor_brother_gone": true}},
+          "next": null
+        },
+        {
+          "id": "c",
+          "text": {"ar": "تسأله: كان عارف؟", "en": "Ask him: did you know?"},
+          "effects": {"faces": {"traitor_brother": "broken"}, "flags": {"brother_knew": true}, "memory": ["olaf_messenger"]},
+          "next": null
+        }
+      ],
+      "end_of_chapter": {"next_chapter": "ch06", "next_scene": "ch06_s01"}
+    }
+  ]
+}

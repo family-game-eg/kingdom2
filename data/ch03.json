@@ -1,0 +1,313 @@
+{
+  "schema_version": 1,
+  "chapter_id": "ch03",
+  "chapter_number": 3,
+  "title": {"ar": "الإيرل", "en": "The Earl"},
+  "summary": {
+    "ar": "البطل بيوصل لغرِيمر، بيقاتله مرتين، بيقتله، وبياخد مكانه. هنا اسمه بيطلع للناس، وهنا ممكن يموت.",
+    "en": "The hero reaches Grimr, fights him twice, kills him and takes his place. This is where his name becomes known, and where he can die."
+  },
+  "entry": "ch03_s01",
+  "scenes": [
+    {
+      "id": "ch03_s01",
+      "type": "narration",
+      "image": {"id": "ch03_s01", "brief": "السفينة في بحر مفتوح تحت جبل، قاعة خشب كبيرة على الشط، وتلات مراكب واقفين في المرسى"},
+      "text": {
+        "ar": "السفينة بتحمل عشرين راجل. غرِيمر عنده تلات مراكب وقاعة خشب على شط بعيد، وحواليه رجالة بايعينه بالفضة، ومحدش فيهم بيحبه.",
+        "en": "The ship carries twenty men. Grimr has three boats and a timber hall on a far shore, ringed by men he pays in silver, none of whom love him."
+      },
+      "next": "ch03_s02"
+    },
+    {
+      "id": "ch03_s02",
+      "type": "decision",
+      "image": {"id": "ch03_s02", "brief": "خريطة مرسومة على جلد على طربيزة خشب، إيد البطل على الساحل، والنار جانبها"},
+      "text": {
+        "ar": "قبل ما تحرك، لازم تقرر إنت مين في الشمال. راجل بيغزو كل شتا، ولا راجل بيغزو لما يحتاج؟ القرار ده بيرجعك أول كل فصل من هنا لآخر اللعبة.",
+        "en": "Before you move, you have to decide who you are in the North. A man who raids every winter, or a man who raids when he must? This decision comes back at the start of every chapter from here to the end."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "غزو كتير", "en": "Raid hard"},
+          "effects": {"counters": {"silver": 3, "warriors": 1, "people": -2, "gods": -1}, "reputation": {"fear": 2}},
+          "set": {"raid_level": "high"},
+          "next": "ch03_s03"
+        },
+        {
+          "id": "b",
+          "text": {"ar": "غزو متوسط", "en": "Raid a little"},
+          "effects": {"counters": {"silver": 1}, "reputation": {"fear": 1}},
+          "set": {"raid_level": "medium"},
+          "next": "ch03_s03"
+        },
+        {
+          "id": "c",
+          "text": {"ar": "غزو قليل", "en": "Raid rarely"},
+          "effects": {"counters": {"silver": -1, "people": 2, "gods": 1}, "reputation": {"respect": 2}},
+          "set": {"raid_level": "low"},
+          "next": "ch03_s03"
+        }
+      ]
+    },
+    {
+      "id": "ch03_s03",
+      "type": "decision",
+      "image": {"id": "ch03_s03", "brief": "رجالة على الشط في الضلمة قبل الفجر، السفينة في الماية، والبطل بيتكلم معاهم"},
+      "text": {
+        "ar": "المعركة هتبدأ على الشط. إمتى تضرب؟ اللي تختاره هنا بيحدد ظروف القتال اللي جاي.",
+        "en": "The fight begins on the shore. When do you strike? What you choose here sets the conditions of the fight that follows."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "مع الفجر", "en": "At dawn"},
+          "effects": {},
+          "set": {"fight_conditions": {"ch03_fight1": "dawn"}},
+          "next": "ch03_s04"
+        },
+        {
+          "id": "b",
+          "text": {"ar": "في الليل", "en": "At night"},
+          "effects": {"reputation": {"fear": 1}},
+          "set": {"fight_conditions": {"ch03_fight1": "night"}},
+          "next": "ch03_s04"
+        },
+        {
+          "id": "c",
+          "text": {"ar": "تستنى المطر", "en": "Wait for the rain"},
+          "effects": {"counters": {"gods": 1}},
+          "set": {"fight_conditions": {"ch03_fight1": "rain"}},
+          "next": "ch03_s04"
+        }
+      ]
+    },
+    {
+      "id": "ch03_s04",
+      "type": "fight",
+      "image": {"id": "ch03_s04", "brief": "معركة على الشط، الموج بيضرب، رجالة الإيرل طالعين من المراكب، والبطل في نص الصورة"},
+      "text": {
+        "ar": "رجالة غرِيمر بينزلوا من المراكب على الشط. العدد قريب، بس هما مرتاحين على الأرض وإنت نازل من الماية.",
+        "en": "Grimr's men come off the boats onto the shore. The numbers are close, but they know the ground and you are coming out of the water."
+      },
+      "fight": {
+        "band": "high",
+        "moments": {"count": 3, "pool": "combat_pool", "shuffle": true, "conditions_from": "ch03_fight1"},
+        "win": {
+          "effects": {"counters": {"warriors": 1}, "reputation": {"fear": 1}},
+          "text": {"ar": "الشط بقى بتاعك، والباقي من رجالة الإيرل جري ناحية القاعة.", "en": "The shore is yours, and the rest of the earl's men run for the hall."},
+          "next": "ch03_s05"
+        },
+        "lose": {
+          "effects": {"counters": {"warriors": -2}, "flags": {"lost_shore_fight": true}},
+          "text": {"ar": "اتكسرت ورجعت للمركب، ونص رجالتك سايبين على الرمل.", "en": "You are broken and back on the boat, half your men left on the sand."},
+          "next": "ch03_s05"
+        },
+        "death": {
+          "mode": "restart_keep",
+          "keep": ["earl_route", "knows_route"],
+          "text": {"ar": "الشتا خدك على شط مش شطك، قبل ما اسمك يطلع.", "en": "The winter took you on a shore that was not yours, before your name was known."}
+        }
+      }
+    },
+    {
+      "id": "ch03_s05",
+      "type": "decision",
+      "image": {"id": "ch03_s05", "brief": "موتى على الرمل، الموج بيغسل الدم، والبطل واقف فوقهم وسيفه في إيده"},
+      "text": {
+        "ar": "الشط مليان موتى، فيهم رجالتك وفيهم رجالة الإيرل. غرِيمر قافل القاعة، ومش هيفتح قبل الصبح.",
+        "en": "The shore is full of dead, yours and his. Grimr has shut the hall and will not open before morning."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "تدفن موتاك في أرضه", "en": "Bury your dead in his ground"},
+          "effects": {"counters": {"warriors": 1, "gods": 1}, "flags": {"buried_in_his_land": true}},
+          "next": "ch03_s06"
+        },
+        {
+          "id": "b",
+          "text": {"ar": "تحرقهم وتمشي", "en": "Burn them and move"},
+          "effects": {"counters": {"gods": -1}, "loyalty": {"sigvald": -1}},
+          "next": "ch03_s06"
+        },
+        {
+          "id": "c",
+          "text": {"ar": "تاخد جثثهم معاك", "en": "Carry them with you"},
+          "effects": {"counters": {"warriors": -1}, "loyalty": {"sigvald": 1}, "flags": {"slow_march": true}},
+          "next": "ch03_s06"
+        }
+      ]
+    },
+    {
+      "id": "ch03_s06",
+      "type": "decision",
+      "image": {"id": "ch03_s06", "brief": "قاعة خشب كبيرة من برّه في الليل، شعلة جوّه، والبطل ورجالتة مستخبيين في الضلمة"},
+      "text": {
+        "ar": "القاعة قدامك. الباب عليه راجلين، والضهر على البحر، والنور جوّه بيبان من الشقوق.",
+        "en": "The hall is in front of you. Two men on the door, its back to the sea, light showing through the gaps."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "تدخل من الباب", "en": "Go in through the door"},
+          "effects": {"counters": {"warriors": 1}, "reputation": {"fear": 1}},
+          "set": {"fight_conditions": {"ch03_fight2": "frontal"}},
+          "next": "ch03_s07"
+        },
+        {
+          "id": "b",
+          "text": {"ar": "تدخل من البحر في الضلمة", "en": "Come in from the sea in the dark"},
+          "effects": {"counters": {"gods": -1}, "reputation": {"fear": 1}},
+          "set": {"fight_conditions": {"ch03_fight2": "from_sea"}},
+          "next": "ch03_s07"
+        },
+        {
+          "id": "c",
+          "text": {"ar": "تبعت واحد يتفاوض", "en": "Send one man to talk"},
+          "effects": {"flags": {"envoy_sent": true}},
+          "set": {"fight_conditions": {"ch03_fight2": "envoy"}},
+          "next": "ch03_s07"
+        }
+      ]
+    }
+    ,
+    {
+      "id": "ch03_s07",
+      "type": "decision",
+      "image": {"id": "ch03_s07", "brief": "جوّه القاعة، غرِيمر قاعد على كرسي خشب كبير، فأس على ركبته، ورجالتة واقفين على الحيطة"},
+      "text": {
+        "ar": "غرِيمر قاعد على كرسي خشب كبير، فأس على ركبته، ورجالتة واقفين على الحيطة. بيسألك إنت مين، وبيقول اسمك غلط عن قصد.",
+        "en": "Grimr sits on a big timber chair with an axe across his knee and his men along the wall. He asks who you are, and says your name wrong on purpose."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "تعرض عليه يشتغل معاك", "en": "Offer him a place beside you"},
+          "effects": {"flags": {"offer_made": true}, "memory": ["who_would_sell_him"]},
+          "set": {"fight_conditions": {"ch03_fight2_prep": "offer"}},
+          "next": "ch03_s08"
+        },
+        {
+          "id": "b",
+          "text": {"ar": "تتحداه قدام رجالتة", "en": "Challenge him in front of his men"},
+          "effects": {"counters": {"warriors": 1, "gods": 1}, "flags": {"holmgang": true}},
+          "set": {"fight_conditions": {"ch03_fight2_prep": "holmgang"}},
+          "next": "ch03_s08"
+        },
+        {
+          "id": "c",
+          "text": {"ar": "تسيبه وتضرب في الليل", "en": "Leave him and strike at night"},
+          "effects": {"counters": {"people": -1, "gods": -1}, "reputation": {"fear": 2}},
+          "set": {"fight_conditions": {"ch03_fight2_prep": "night"}},
+          "next": "ch03_s08"
+        }
+      ]
+    },
+    {
+      "id": "ch03_s08",
+      "type": "fight",
+      "image": {"id": "ch03_s08", "brief": "غرِيمر واقف في نص القاعة بفأسه، النار وراه، والبطل قصاده والسيف في إيده"},
+      "text": {
+        "ar": "غرِيمر أكبر منك، وبيمسك الفأس بإيد واحدة. الدرع القديم على دراعه فيه خدش طويل، والتانية مش قادرة ترفعه.",
+        "en": "Grimr is bigger than you and holds the axe one-handed. The old shield on his arm has a long split, and his other hand cannot lift it."
+      },
+      "fight": {
+        "band": "boss",
+        "moments": {"count": 3, "pool": "combat_pool", "shuffle": true, "always_include": ["earl_axe"], "conditions_from": "ch03_fight2_prep"},
+        "win": {
+          "effects": {"reputation": {"fear": 2}, "counters": {"warriors": 1}},
+          "text": {"ar": "غرِيمر على ركبه، وبيحاول يمسك حاجة وهو مش قادر.", "en": "Grimr is on his knees, reaching for something he cannot hold."},
+          "next": "ch03_s09"
+        },
+        "lose": {
+          "effects": {},
+          "text": {"ar": "الفأس نزل على كتفك، والقاعة بقت ضلمة.", "en": "The axe comes down on your shoulder, and the hall goes dark."},
+          "next": "DEATH"
+        },
+        "death": {
+          "mode": "restart_keep",
+          "keep": ["earl_route", "knows_route"],
+          "text": {"ar": "مات قبل ما ياخد مكان الإيرل، والقرية نسيت اسمه.", "en": "He died before he took the earl's place, and the village forgot his name."}
+        }
+      }
+    },
+    {
+      "id": "ch03_s09",
+      "type": "decision",
+      "image": {"id": "ch03_s09", "brief": "جثة غرِيمر على أرض القاعة، رجالتة واقفين في نص دايرة، والبطل في النص"},
+      "text": {
+        "ar": "غرِيمر ميت على أرض القاعة، ورجالتة واقفين في نص دايرة مستنيين يعرفوا هما هيبقوا إيه دلوقتي.",
+        "en": "Grimr is dead on the hall floor, and his men stand in a half circle waiting to learn what they are now."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "تقتلهم كلهم", "en": "Kill them all"},
+          "effects": {"counters": {"warriors": 1, "people": -2, "gods": -1}, "reputation": {"fear": 2}},
+          "next": "ch03_s10"
+        },
+        {
+          "id": "b",
+          "text": {"ar": "تسيبهم", "en": "Let them go"},
+          "effects": {"counters": {"people": 1}, "flags": {"earls_men_spared": true}, "memory": ["traitor_seed"]},
+          "next": "ch03_s10"
+        },
+        {
+          "id": "c",
+          "text": {"ar": "تاخد ابنه أسير", "en": "Take his son captive"},
+          "effects": {"reputation": {"fear": 1}, "flags": {"earl_son_captive": true}, "memory": ["earl_son"]},
+          "next": "ch03_s10"
+        }
+      ]
+    },
+    {
+      "id": "ch03_s10",
+      "type": "decision",
+      "image": {"id": "ch03_s10", "brief": "ناس من القرى واقفين على الشط، والبطل واقف على مرقى القاعة بدم على إيده"},
+      "text": {
+        "ar": "في الصبح، ناس من القرى اللي حواليك واقفين على الشط بيبصولك. واحد فيهم بيسأل: إنت مين؟",
+        "en": "In the morning, people from the villages around stand on the shore looking at you. One of them asks: who are you?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "تعلن نفسك باسمك", "en": "Give them your name"},
+          "effects": {"counters": {"people": 1}, "reputation": {"fear": 1}, "flags": {"name_known": true}, "memory": ["name_known"]},
+          "next": "ch03_s11"
+        },
+        {
+          "id": "b",
+          "text": {"ar": "تخلي الناس تحكي من غير اسم", "en": "Let them talk without a name"},
+          "effects": {"reputation": {"fear": 2}, "flags": {"nameless_fear": true}},
+          "next": "ch03_s11"
+        }
+      ]
+    },
+    {
+      "id": "ch03_s11",
+      "type": "decision",
+      "image": {"id": "ch03_s11", "brief": "كرسي غرِيمر الخشب فاضي في نص القاعة، والبطل واقف قبله، النار ولعانة على الحيطة"},
+      "text": {
+        "ar": "كرسي غرِيمر فاضي، والقاعة بقت بتاعتك لو عايزها. بس القاعة دي اتبنت على ناس مش بتنسى.",
+        "en": "Grimr's chair is empty, and the hall is yours if you want it. But this hall was built on people who do not forget."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "تقعد مكانه زي ما هو", "en": "Sit in his chair as it is"},
+          "effects": {"counters": {"warriors": 1, "people": -1}, "flags": {"took_hall": true}},
+          "next": null
+        },
+        {
+          "id": "b",
+          "text": {"ar": "تحرق القاعة وتقول للناس إن الزمن ده خلص", "en": "Burn the hall and tell them that time is over"},
+          "effects": {"counters": {"people": 2, "silver": -2}, "flags": {"burned_hall": true}, "memory": ["burned_hall"]},
+          "next": null
+        }
+      ],
+      "end_of_chapter": {"next_chapter": "ch04", "next_scene": "ch04_s01"}
+    }
+  ]
+}

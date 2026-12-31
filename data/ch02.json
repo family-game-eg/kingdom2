@@ -1,0 +1,313 @@
+{
+  "schema_version": 1,
+  "chapter_id": "ch02",
+  "chapter_number": 2,
+  "title": {"ar": "السفينة", "en": "The Ship"},
+  "summary": {
+    "ar": "البطل بيبني سفينة بإيده، بيغزو أول مرة، وبيبدأ اسمه يطلع. وكيتل بيعدّ الفضة في الضلمة.",
+    "en": "The hero builds a ship with his own hands, raids for the first time, and his name starts to travel. Ketil counts silver in the dark."
+  },
+  "entry": "ch02_s01",
+  "scenes": [
+    {
+      "id": "ch02_s01",
+      "type": "decision",
+      "image": {"id": "ch02_s01", "brief": "أشجار بتتقطع في غابة متلجية، البطل ورجالتة بالفؤوس، والقارب واقف على الشط وراهم"},
+      "text": {
+        "ar": "السفينة محتاجة خشب، والخشب مش موجود في نوردفيك. قدامك تلات طرق، وكل واحدة ليها تمن، وكيتل واقف بيعدّ اللي هيطلع من كل طريق.",
+        "en": "The ship needs timber, and there is no timber in Nordvik. Three ways are open, each with a price, and Ketil stands counting what each one costs."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "تقطع خشب من غابة الإيرل", "en": "Cut timber from the earl's wood"},
+          "effects": {"counters": {"warriors": 1}, "reputation": {"fear": 1}, "flags": {"cut_earl_wood": true}},
+          "next": "ch02_s02"
+        },
+        {
+          "id": "b",
+          "text": {"ar": "تشتري خشب", "en": "Buy the timber"},
+          "effects": {"counters": {"silver": -2}, "loyalty": {"ketil": 1}, "flags": {"in_debt": true}},
+          "next": "ch02_s02"
+        },
+        {
+          "id": "c",
+          "text": {"ar": "تاخد خشب من بيوت القرية", "en": "Take timber from the village houses"},
+          "effects": {"counters": {"people": -2}, "loyalty": {"ketil": -1}, "flags": {"took_village_wood": true}},
+          "next": "ch02_s02"
+        }
+      ]
+    },
+    {
+      "id": "ch02_s02",
+      "type": "petitioner",
+      "face": "boy",
+      "image": {"id": "ch02_s02", "brief": "شاب واقف على الباب وأمه ماسكة في دراعه، والبطل واقف قصادهم في ضوء الفجر"},
+      "text": {
+        "ar": "شاب واقف على بابك، وأمه ماسكة في دراعه. عايز يبحر معاك، وهي بتقول إنه وحيدها وإن البحر خد أخوه.",
+        "en": "A boy stands at your door with his mother holding his arm. He wants to sail with you; she says he is all she has and the sea already took his brother."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "تاخده", "en": "Take him"},
+          "effects": {"counters": {"warriors": 1, "people": -1}, "faces": {"boy": "grateful"}, "flags": {"boy_aboard": true}, "memory": ["the_boy"]},
+          "next": "ch02_s03"
+        },
+        {
+          "id": "b",
+          "text": {"ar": "ترفضه", "en": "Refuse him"},
+          "effects": {"counters": {"people": 1}, "faces": {"boy": "angry"}},
+          "next": "ch02_s03"
+        },
+        {
+          "id": "c",
+          "text": {"ar": "تخليه يجرب ليلة واحدة", "en": "Let him try one night"},
+          "effects": {"faces": {"boy": "waiting"}, "flags": {"boy_trial": true}, "memory": ["the_boy"]},
+          "next": "ch02_s03"
+        }
+      ]
+    },
+    {
+      "id": "ch02_s03",
+      "type": "decision",
+      "image": {"id": "ch02_s03", "brief": "قرية صغيرة على الشط في الليل، بيت كبير على التل، والبطل ورجالتة نازلين من القارب"},
+      "text": {
+        "ar": "أول قرية بالقارب. حراسها قليلين، والفضة كلها في بيت كبير على التل. القرار هنا بيبقى عادة، لأنك هتاخده في كل غزوة من هنا ورايح.",
+        "en": "The first village by boat. Few guards, and all the silver sits in a big house on the hill. The choice you make here becomes a habit, because you will make it on every raid from now on."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "تاخد الموارد وتحرق القرية", "en": "Take the goods and burn the village"},
+          "effects": {"counters": {"silver": 2, "gods": -1}, "reputation": {"fear": 1}, "flags": {"burned_first_village": true}, "memory": ["burned_village"]},
+          "next": "ch02_s04"
+        },
+        {
+          "id": "b",
+          "text": {"ar": "تاخد الموارد وتمشي", "en": "Take the goods and leave"},
+          "effects": {"counters": {"silver": 2}, "flags": {"left_witnesses": true}},
+          "next": "ch02_s04"
+        },
+        {
+          "id": "c",
+          "text": {"ar": "تاخد أسير", "en": "Take a captive"},
+          "effects": {"counters": {"silver": 1}, "flags": {"took_captive": true}, "memory": ["the_captive"]},
+          "next": "ch02_s04"
+        }
+      ]
+    },
+    {
+      "id": "ch02_s04",
+      "type": "decision",
+      "requires": {"flags_required": ["took_captive"]},
+      "skip_to": "ch02_s05",
+      "image": {"id": "ch02_s04", "brief": "أسير مربوط في مؤخرة القارب، الموج بيضرب، والبطل واقف فوقه"},
+      "text": {
+        "ar": "الأسير مربوط في مؤخرة القارب، وبيحاول يتكلم، وبيعدّ على صوابعه ويبص ناحية الشط.",
+        "en": "The captive is tied at the back of the boat, trying to talk, counting on his fingers and looking back at the shore."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "تسأله بنفسك", "en": "Question him yourself"},
+          "effects": {"reputation": {"fear": 1}, "flags": {"captive_talked": true}, "memory": ["captive_store"]},
+          "next": "ch02_s05"
+        },
+        {
+          "id": "b",
+          "text": {"ar": "تسيبه لرجالتك", "en": "Leave him to your men"},
+          "effects": {"counters": {"warriors": 1, "people": -1}, "flags": {"captive_beaten": true}},
+          "next": "ch02_s05"
+        },
+        {
+          "id": "c",
+          "text": {"ar": "تطلقه وترجّعه لأهله", "en": "Free him and send him home"},
+          "effects": {"counters": {"people": 1, "gods": 1}, "flags": {"captive_freed": true}},
+          "next": "ch02_s05"
+        }
+      ]
+    },
+    {
+      "id": "ch02_s05",
+      "type": "decision",
+      "image": {"id": "ch02_s05", "brief": "السفينة تحت البناء على الشط، هيكل خشب كبير، ورجالة بتدق مسامير، والبطل بيتفرج"},
+      "text": {
+        "ar": "الخشب وصل، والسفينة بقت شكل. القرار دلوقتي: تكبّرها، ولا تخلّيها صغيرة سريعة؟",
+        "en": "The timber has arrived and the ship has a shape. The question now: build her big, or keep her small and fast?"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "تكبّرها", "en": "Build her big"},
+          "effects": {"counters": {"silver": -2, "warriors": 1}, "flags": {"big_ship": true}},
+          "next": "ch02_s06"
+        },
+        {
+          "id": "b",
+          "text": {"ar": "تخلّيها صغيرة", "en": "Keep her small"},
+          "effects": {"loyalty": {"ketil": 1}, "flags": {"small_ship": true}},
+          "next": "ch02_s06"
+        }
+      ]
+    }
+    ,
+    {
+      "id": "ch02_s06",
+      "type": "rumour",
+      "image": {"id": "ch02_s06", "brief": "المخزن في الضلمة، كيتل واقف لوحده بيعدّ فضة على طربيزة، والبطل واقف في الباب من بعيد"},
+      "text": {
+        "ar": "واحد من رجالتك بيقرب منك في الضلمة وبيقول: كيتل بيعدّ الفضة لنفسه، وفي فضة ناقصة من المخزن.",
+        "en": "One of your men comes close in the dark and says: Ketil is counting the silver for himself, and there is silver missing from the store."
+      },
+      "rumour": {
+        "is_true_if": {"loyalty_below": {"ketil": 5}},
+        "tell": {"ar": "كيتل بيراجع الحساب مرتين في الليلة، وده مش عادته.", "en": "Ketil checks the count twice a night, which is not his habit."}
+      },
+      "choices": [
+        {
+          "id": "a",
+          "kind": "act",
+          "text": {"ar": "تواجهه قدام الرجالة", "en": "Confront him in front of the men"},
+          "effects_if_true": {"counters": {"warriors": 1}, "loyalty": {"ketil": -3}, "flags": {"ketil_exposed": true}},
+          "after_true": {"ar": "كيتل بيبهت، والفضة الناقصة بتطلع من تحت فراشه.", "en": "Ketil goes pale, and the missing silver comes out from under his bedding."},
+          "effects_if_false": {"counters": {"warriors": -2}, "loyalty": {"ketil": -3}, "flags": {"ketil_gone": true}},
+          "after_false": {"ar": "الحساب سليم، وكيتل بيحط الفضة على الأرض ويمشي ومش بيرجع.", "en": "The count is clean. Ketil puts the silver down, walks out, and does not come back."},
+          "next": "ch02_s07"
+        },
+        {
+          "id": "b",
+          "kind": "ignore",
+          "text": {"ar": "تسيبه", "en": "Leave it alone"},
+          "effects_if_true": {"counters": {"silver": -2}, "flags": {"skimming_continues": true}},
+          "after_true": {"ar": "بعد شهر الفضة بتنقص تاني، ومحدش بيسأل.", "en": "A month later the silver is short again, and nobody asks."},
+          "effects_if_false": {},
+          "after_false": {"ar": "مفيش حاجة بتتغيّر، والفضة زي ما هي.", "en": "Nothing changes, and the silver stays where it is."},
+          "next": "ch02_s07"
+        },
+        {
+          "id": "c",
+          "kind": "verify",
+          "text": {"ar": "تتحقق بنفسك", "en": "Check it yourself"},
+          "effects_if_true": {"counters": {"silver": 1}, "loyalty": {"ketil": -2}, "flags": {"ketil_confessed": true, "lost_week": true}},
+          "after_true": {"ar": "بتقعد أسبوع على الحساب، وبتلاقي الفرق، وكيتل بيعترف وبيحلف إنه كان بيدّخر للشتا.", "en": "You spend a week on the count, find the gap, and Ketil admits it, swearing he was saving for the winter."},
+          "effects_if_false": {"loyalty": {"ketil": 1}, "counters": {"people": -1}, "flags": {"lost_week": true}},
+          "after_false": {"ar": "بتقعد أسبوع وتلاقي الحساب سليم، وكيتل بيعرف إنك شكيت فيه، وده بيسيب أثر.", "en": "You spend a week and find the count clean. Ketil learns you doubted him, and that leaves a mark."},
+          "next": "ch02_s07"
+        }
+      ]
+    },
+    {
+      "id": "ch02_s07",
+      "type": "decision",
+      "image": {"id": "ch02_s07", "brief": "قرية على أرض الإيرل، بيوت محروقة من غزوة قديمة، ورجالة الإيرل بعيدين على التل"},
+      "text": {
+        "ar": "غزوة تانية، المرة دي على أرض الإيرل نفسه. القرية صغيرة، والرجالة اللي بتحرسها لابسين علامته.",
+        "en": "A second raid, this time on the earl's own land. The village is small, and the men guarding it wear his mark."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "تاخد الموارد وتحرق", "en": "Take the goods and burn it"},
+          "effects": {"counters": {"silver": 2, "gods": -1}, "reputation": {"fear": 1}, "flags": {"burned_earl_land": true}, "memory": ["burned_village"]},
+          "next": "ch02_s08"
+        },
+        {
+          "id": "b",
+          "text": {"ar": "تاخد الموارد وتمشي", "en": "Take the goods and leave"},
+          "effects": {"counters": {"silver": 2}, "flags": {"village_reports_you": true}},
+          "next": "ch02_s08"
+        },
+        {
+          "id": "c",
+          "text": {"ar": "تاخد أسير من رجالة الإيرل", "en": "Take one of the earl's men captive"},
+          "effects": {"counters": {"silver": 1}, "flags": {"took_earl_man": true}, "memory": ["earl_man_captive"]},
+          "next": "ch02_s08"
+        }
+      ]
+    },
+    {
+      "id": "ch02_s08",
+      "type": "decision",
+      "image": {"id": "ch02_s08", "brief": "راجل من رجالة الإيرل واقف في المرسى، عينه على القارب، والبطل ورجالتة حواليه"},
+      "text": {
+        "ar": "راجل من رجالة غرِيمر واقف في المرسى وبيسأل مين اللي بيغزو في أرض الإيرل. عينه على القارب، وعلى الرمل حوالين المرسى.",
+        "en": "One of Grimr's men stands in the harbour asking who is raiding the earl's land. His eyes are on the boat, and on the sand around the harbour."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "تعلن نفسك", "en": "Declare yourself"},
+          "effects": {"counters": {"people": 1}, "reputation": {"fear": 1}, "flags": {"grimr_knows_you": true}, "memory": ["name_known_early"]},
+          "next": "ch02_s09"
+        },
+        {
+          "id": "b",
+          "text": {"ar": "تسيب علامة على القرى وتفضل ساكت", "en": "Leave a mark on the villages and stay silent"},
+          "effects": {"counters": {"gods": -1}, "reputation": {"fear": 2}, "flags": {"mark_left": true}, "memory": ["the_mark"]},
+          "next": "ch02_s09"
+        },
+        {
+          "id": "c",
+          "text": {"ar": "تقتله", "en": "Kill him"},
+          "effects": {"counters": {"warriors": 1}, "flags": {"grimr_hunts_you": true}},
+          "next": "ch02_s09"
+        }
+      ]
+    },
+    {
+      "id": "ch02_s09",
+      "type": "decision",
+      "image": {"id": "ch02_s09", "brief": "رجالة واقفين في صف على الشط، أسلحتهم على كتافهم، والبطل بيمشي قدامهم"},
+      "text": {
+        "ar": "رجالة بييجوا من القرى اللي حواليك، عايزين يبقوا معاك. فيهم محاربين عايزين نصيب، وفيهم عيال وأهل.",
+        "en": "Men come in from the villages around you, wanting to join. Some are fighters who want a share, some are families."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "تاخد محاربين بوعد بنصيب", "en": "Take fighters on a promise of a share"},
+          "effects": {"counters": {"warriors": 2}, "flags": {"promised_share": true}},
+          "next": "ch02_s10"
+        },
+        {
+          "id": "b",
+          "text": {"ar": "تاخد عيلة كاملة", "en": "Take a whole family in"},
+          "effects": {"counters": {"warriors": 1, "people": 1, "silver": -1}},
+          "next": "ch02_s10"
+        },
+        {
+          "id": "c",
+          "text": {"ar": "ترفض", "en": "Refuse them"},
+          "effects": {"counters": {"people": -1}},
+          "next": "ch02_s10"
+        }
+      ]
+    },
+    {
+      "id": "ch02_s10",
+      "type": "decision",
+      "image": {"id": "ch02_s10", "brief": "السفينة كاملة في الماية عند الفجر، الرجالة على الشط، والبطل على مقدمتها"},
+      "text": {
+        "ar": "السفينة بقت جاهزة. محتاجة اسم، ومحتاج تقرر: تعلن إنك رايح للإيرل، ولا تحرك في الليل من غير كلام.",
+        "en": "The ship is ready. She needs a name, and you need to decide: declare that you are going for the earl, or move at night without a word."
+      },
+      "input": {"var": "ship_name", "label": {"ar": "اسم السفينة", "en": "Name the ship"}, "max_length": 18},
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "تعلن إنك رايح للإيرل", "en": "Declare that you are going for the earl"},
+          "effects": {"counters": {"warriors": 1, "people": 1}, "flags": {"declared_against_earl": true}, "memory": ["declared_war"]},
+          "next": null
+        },
+        {
+          "id": "b",
+          "text": {"ar": "تسكت وتحرك في الليل", "en": "Say nothing and move at night"},
+          "effects": {"reputation": {"fear": 1}, "loyalty": {"sigvald": -1}, "flags": {"night_march": true}},
+          "next": null
+        }
+      ],
+      "end_of_chapter": {"next_chapter": "ch03", "next_scene": "ch03_s01"}
+    }
+  ]
+}

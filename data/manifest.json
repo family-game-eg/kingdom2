@@ -1,5 +1,5 @@
 {
- "schema_version": 1,
+ "schema_version": 2,
  "game_id": "mamlakat-al-khiyana",
  "title": {
   "ar": "مملكة الخيانة",
@@ -15,7 +15,6 @@
   "direction": "rtl"
  },
  "files": {
-  "events": "events.json",
   "chapters": [
    "ch01.json",
    "ch02.json",
@@ -27,7 +26,18 @@
    "ch08.json",
    "ch09.json",
    "ch10.json"
-  ]
+  ],
+  "combat": "combat.json",
+  "events": "events.json"
+ },
+ "totals": {
+  "chapters": 10,
+  "scenes": 88,
+  "choices": 207,
+  "fights": 4,
+  "endings": 5,
+  "random_events": 24,
+  "combat_moments": 13
  },
  "start": {
   "chapter": "ch01",
@@ -67,9 +77,15 @@
    "boy": "waiting",
    "traitor_brother": "waiting",
    "market_girl": "waiting",
-   "father": "waiting"
+   "father": "waiting",
+   "heir_petitioner": "waiting"
+  },
+  "temperaments": {
+   "son": null,
+   "daughter": null
   },
   "raid_level": null,
+  "heir_path": null,
   "flags": {},
   "memory": []
  },
@@ -100,7 +116,7 @@
     "en": "The Ship"
    },
    "scenes": 10,
-   "built": false
+   "built": true
   },
   {
    "id": "ch03",
@@ -110,7 +126,7 @@
     "en": "The Earl"
    },
    "scenes": 11,
-   "built": false
+   "built": true
   },
   {
    "id": "ch04",
@@ -120,7 +136,7 @@
     "en": "The House"
    },
    "scenes": 8,
-   "built": false
+   "built": true
   },
   {
    "id": "ch05",
@@ -130,7 +146,7 @@
     "en": "The Betrayal"
    },
    "scenes": 9,
-   "built": false
+   "built": true
   },
   {
    "id": "ch06",
@@ -139,8 +155,8 @@
     "ar": "الطريق للعرش",
     "en": "The Road to the Throne"
    },
-   "scenes": 9,
-   "built": false
+   "scenes": 10,
+   "built": true
   },
   {
    "id": "ch07",
@@ -149,8 +165,8 @@
     "ar": "الملك",
     "en": "The King"
    },
-   "scenes": 9,
-   "built": false
+   "scenes": 10,
+   "built": true
   },
   {
    "id": "ch08",
@@ -160,7 +176,7 @@
     "en": "The Heir"
    },
    "scenes": 9,
-   "built": false
+   "built": true
   },
   {
    "id": "ch09",
@@ -169,8 +185,8 @@
     "ar": "الشتا الأخير",
     "en": "The Last Winter"
    },
-   "scenes": 6,
-   "built": false
+   "scenes": 8,
+   "built": true
   },
   {
    "id": "ch10",
@@ -179,132 +195,86 @@
     "ar": "اللي بعده",
     "en": "What Comes After"
    },
-   "scenes": 4,
-   "built": false
+   "scenes": 5,
+   "built": true
   }
  ],
- "scene_types": {
-  "narration": {
-   "fields": [
-    "id",
-    "type",
-    "image",
-    "text",
-    "next"
-   ],
-   "notes": "linear beat, single next"
-  },
-  "decision": {
-   "fields": [
-    "id",
-    "type",
-    "image",
-    "text",
-    "input?",
-    "choices[]"
-   ],
-   "notes": "choice.next is a scene id, or null when the choice ends the chapter and end_of_chapter is present"
-  },
-  "petitioner": {
-   "fields": [
-    "id",
-    "type",
-    "face",
-    "image",
-    "text",
-    "choices[]"
-   ],
-   "notes": "same engine as decision; face sets state on the faces ledger"
-  },
-  "rumour": {
-   "fields": [
-    "id",
-    "type",
-    "image",
-    "text",
-    "rumour",
-    "choices[]"
-   ],
-   "notes": "rumour.is_true_if is evaluated on scene entry; each choice carries kind act|ignore|verify and separate true/false resolutions in effects_if_true and effects_if_false; the resolution text replaces text.after"
-  },
-  "fight": {
-   "fields": [
-    "id",
-    "type",
-    "image",
-    "text",
-    "fight"
-   ],
-   "notes": "fight.pre sets conditions, fight.moments is a count drawn from the shared combat pool, fight.win/lose/death are outcomes; death.mode restart_keep keeps the listed memory keys"
-  },
-  "ending": {
-   "fields": [
-    "id",
-    "type",
-    "image",
-    "text",
-    "ending"
-   ],
-   "notes": "no choices, ending.id matches an entry in endings"
+ "scene_fields": {
+  "common": [
+   "id",
+   "type",
+   "image{id,brief}",
+   "text{ar,en}"
+  ],
+  "narration": [
+   "next",
+   "input?",
+   "variants?"
+  ],
+  "decision": [
+   "choices[]",
+   "input?",
+   "gate?",
+   "end_of_chapter?"
+  ],
+  "petitioner": [
+   "face",
+   "choices[]"
+  ],
+  "rumour": [
+   "rumour{is_true_if,tell}",
+   "choices[kind,effects_if_true,after_true,effects_if_false,after_false]"
+  ],
+  "fight": [
+   "fight{band,pre[],moments,win,lose,death}"
+  ],
+  "ending": [
+   "ending{id}",
+   "after",
+   "then{game_over,heir_chapter_available}",
+   "variants?"
+  ],
+  "modifiers": {
+   "requires": "scene only exists when the condition passes",
+   "skip_to": "scene to jump to when requires fails",
+   "reveal": "select a subject from state at scene entry (used for the traitor)",
+   "resolve": "lives_if plus on_lives and on_dies (used for the wife)",
+   "variants": "text chosen by a state key, with the base text as fallback",
+   "set": "writes state that is not a counter or flag: raid_level, son_temperament, daughter_temperament, heir_path, fight_conditions"
   }
  },
+ "condition_keys": [
+  "flags_required",
+  "flags_forbidden",
+  "flags_any",
+  "counters_min",
+  "counters_max",
+  "loyalty_below",
+  "traitor_would_be"
+ ],
+ "death_modes": {
+  "restart_keep": "chapters 1 to 3: run ends, listed memory keys survive into the retry",
+  "heir_continues": "from chapter 4 on: jump to ch10, the heir carries the story"
+ },
  "combat_pool": [
-  {
-   "key": "shore_wave",
-   "band": "all"
-  },
-  {
-   "key": "separated_dark",
-   "band": "all"
-  },
-  {
-   "key": "old_shield",
-   "band": "all"
-  },
-  {
-   "key": "archer_behind",
-   "band": "all"
-  },
-  {
-   "key": "mud",
-   "band": "all"
-  },
-  {
-   "key": "fallen_man",
-   "band": "all"
-  },
-  {
-   "key": "fire_smoke",
-   "band": "all"
-  },
-  {
-   "key": "big_axe",
-   "band": "all"
-  },
-  {
-   "key": "left_arm_wounded",
-   "band": "mid_late"
-  },
-  {
-   "key": "fleeing_enemy",
-   "band": "all"
-  },
-  {
-   "key": "few_men_left",
-   "band": "mid_late"
-  },
-  {
-   "key": "enemy_surrenders",
-   "band": "all"
-  }
+  "shore_wave",
+  "separated_dark",
+  "old_shield",
+  "archer_behind",
+  "mud",
+  "fallen_man",
+  "fire_smoke",
+  "big_axe",
+  "left_arm_wounded",
+  "fleeing_enemy",
+  "few_men_left",
+  "enemy_surrenders",
+  "earl_axe"
  ],
  "endings": [
   {
    "id": "loved_king",
-   "title": {
-    "ar": "نهاية الملك المحبوب",
-    "en": "The Loved King"
-   },
+   "scene": "ch09_s04",
    "requires": {
     "counters": {
      "people": {
@@ -321,17 +291,16 @@
     "flags_forbidden": [
      "killed_traitor_publicly"
     ],
-    "son_temperament_not": [
-     "spoiled"
-    ]
+    "temperament_not": {
+     "son": [
+      "spoiled"
+     ]
+    }
    }
   },
   {
    "id": "betrayal",
-   "title": {
-    "ar": "نهاية الخيانة",
-    "en": "The Betrayal"
-   },
+   "scene": "ch09_s05",
    "requires": {
     "flags_required": [
      "betrayal_open"
@@ -341,23 +310,19 @@
   },
   {
    "id": "the_son",
-   "title": {
-    "ar": "نهاية الابن",
-    "en": "The Son"
-   },
+   "scene": "ch09_s06",
    "requires": {
-    "son_temperament_in": [
-     "hard",
-     "spoiled"
-    ]
+    "temperament_in": {
+     "son": [
+      "hard",
+      "spoiled"
+     ]
+    }
    }
   },
   {
    "id": "sacrifice",
-   "title": {
-    "ar": "نهاية التضحية",
-    "en": "The Sacrifice"
-   },
+   "scene": "ch09_s07",
    "requires": {
     "flags_required": [
      "sacrifice_open"
@@ -375,10 +340,7 @@
   },
   {
    "id": "legend",
-   "title": {
-    "ar": "نهاية الأسطورة",
-    "en": "The Legend"
-   },
+   "scene": "ch09_s08",
    "requires": {
     "flags_required": [
      "legend_open"
@@ -393,7 +355,7 @@
    }
   }
  ],
- "ending_selection": "all endings whose requires pass are offered in the final scene; the player picks. if none pass, betrayal is the fallback.",
+ "ending_selection": "ch09_s03 is a gate: only unlocked endings are offered. If none unlock, betrayal is the fallback. heir_epilogue in ch10 is an epilogue card, not one of the five.",
  "events_rules": {
   "max": 1,
   "gap": 4,

@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "chapter_id": "ch04",
+  "chapter_number": 4,
+  "title": {"ar": "البيت", "en": "The House"},
+  "summary": {
+    "ar": "بعد ما بقى إيرل، البطل بيقابلها، وبيختار يتجوز مين، والابن بييجي. وأول شتا في القاعة بيريه إن الحكم مش سيف بس.",
+    "en": "Now an earl, the hero meets her, chooses whom to marry, and the son arrives. His first winter in the hall shows him that ruling is not only a sword."
+  },
+  "entry": "ch04_s01",
+  "scenes": [
+    {
+      "id": "ch04_s01",
+      "type": "decision",
+      "image": {"id": "ch04_s01", "brief": "قاعة وليمة طويلة، نار وشحم، ناس بياكلوا، والبطل واقف في آخر الطربيزة"},
+      "text": {
+        "ar": "وليمة عند إيرل تاني، وكل الناس اللي ليها اسم في الشمال موجودة. تلات نسوان بيبصولك، وكل واحدة منهم بتفتح باب مختلف.",
+        "en": "A feast at another earl's hall, and everyone with a name in the North is there. Three women look your way, and each one opens a different door."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "بنت الإيرل", "en": "The earl's daughter"},
+          "effects": {"counters": {"warriors": 1}, "flags": {"met_earl_daughter": true}},
+          "next": "ch04_s02"
+        },
+        {
+          "id": "b",
+          "text": {"ar": "بنت التاجر", "en": "The trader's daughter"},
+          "effects": {"counters": {"silver": 1}, "flags": {"met_trader_daughter": true}},
+          "next": "ch04_s02"
+        },
+        {
+          "id": "c",
+          "text": {"ar": "المحاربة اللي بتحارب في الليلة", "en": "The fighter who fights that night"},
+          "effects": {"counters": {"warriors": 1}, "reputation": {"fear": 1}, "flags": {"met_fighter": true}},
+          "next": "ch04_s02"
+        }
+      ]
+    },
+    {
+      "id": "ch04_s02",
+      "type": "decision",
+      "image": {"id": "ch04_s02", "brief": "البطل واقف في نص القاعة، تلات نسوان في الضوء، والقرار على وشه"},
+      "text": {
+        "ar": "اللي تختاره هنا مش جواز، ده تحالف. القاعة اللي هتبنيها بعد كده هتبقى على شكل الاختيار ده، والبيت اللي جوّاها كمان.",
+        "en": "What you choose here is not a marriage, it is an alliance. The hall you build afterwards takes its shape from this, and so does the house inside it."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "تتجوز اللي بتحبها", "en": "Marry the one you love"},
+          "effects": {"counters": {"people": 1}, "loyalty": {"wife": 2}, "flags": {"married_for_love": true, "sacrifice_open": true}},
+          "next": "ch04_s03"
+        },
+        {
+          "id": "b",
+          "text": {"ar": "تتجوز للتحالف", "en": "Marry for the alliance"},
+          "effects": {"counters": {"warriors": 2, "silver": 1}, "loyalty": {"wife": -1}, "flags": {"married_for_alliance": true, "cold_house": true, "betrayal_open": true}},
+          "next": "ch04_s03"
+        },
+        {
+          "id": "c",
+          "text": {"ar": "تتجوز للتحالف وتخلي الحبيبة جانب", "en": "Marry for the alliance and set the other one aside"},
+          "effects": {"counters": {"silver": 1, "people": -2}, "loyalty": {"wife": -2}, "flags": {"cold_house": true, "betrayal_open": true, "lover_set_aside": true}, "memory": ["the_other_woman"]},
+          "next": "ch04_s03"
+        }
+      ]
+    },
+    {
+      "id": "ch04_s03",
+      "type": "narration",
+      "image": {"id": "ch04_s03", "brief": "هي واقفة في نص الضوء، النار وراها، والبطل بيبصلها"},
+      "text": {
+        "ar": "هي بقت مراتك، وليها اسم. الاسم ده هيتكتب في القاعة، وهيتقال في كل مشهد جاي.",
+        "en": "She is your wife now, and she has a name. That name goes on the hall, and it is spoken in every scene that follows."
+      },
+      "input": {"var": "wife_name", "label": {"ar": "اسمها", "en": "Her name"}, "max_length": 16, "required": true},
+      "next": "ch04_s04"
+    },
+    {
+      "id": "ch04_s04",
+      "type": "decision",
+      "image": {"id": "ch04_s04", "brief": "قاعة الإيرل في الشتا، ثلج على السطوح، طربيزة فيها أكل قليل، وناس واقفين"},
+      "text": {
+        "ar": "أول شتا في القاعة. الأكل قليل، والرجالة عايزين ياكلوا، والناس برّه عايزين يعيشوا، والقاعة محتاجة تفضل واقفة.",
+        "en": "The first winter in the hall. Food is short, the men want to eat, the people outside want to live, and the hall has to keep standing."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "توزّع على المحاربين", "en": "Feed the fighters first"},
+          "effects": {"counters": {"warriors": 1, "people": -2}},
+          "next": "ch04_s05"
+        },
+        {
+          "id": "b",
+          "text": {"ar": "توزّع على الناس", "en": "Feed the people first"},
+          "effects": {"counters": {"people": 2, "warriors": -1}},
+          "next": "ch04_s05"
+        },
+        {
+          "id": "c",
+          "text": {"ar": "تفتح المخزن كله", "en": "Open the whole store"},
+          "effects": {"counters": {"silver": -2, "people": 1}, "flags": {"empty_store": true}},
+          "next": "ch04_s05"
+        }
+      ]
+    }
+    ,
+    {
+      "id": "ch04_s05",
+      "type": "decision",
+      "image": {"id": "ch04_s05", "brief": "هي واقفة في باب القاعة بالليل، شمعة في إيدها، والبطل قاعد على الكرسي"},
+      "text": {
+        "ar": "بتدخل عليك في الضلمة وبتقول إنها خايفة من أخوها، اللي بيتكلم كتير مع رجالة غرِيمر اللي فضلوا.",
+        "en": "She comes in from the dark and says she is afraid of her brother, who talks too much with the men Grimr left behind."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "تسمعها", "en": "Listen to her"},
+          "effects": {"loyalty": {"wife": 1}, "flags": {"wife_heard": true}, "memory": ["her_warning"]},
+          "next": "ch04_s06"
+        },
+        {
+          "id": "b",
+          "text": {"ar": "تسكتها", "en": "Silence her"},
+          "effects": {"loyalty": {"wife": -2}, "flags": {"wife_shut_out": true}, "counters": {"silver": 1}},
+          "next": "ch04_s06"
+        }
+      ]
+    },
+    {
+      "id": "ch04_s06",
+      "type": "rumour",
+      "image": {"id": "ch04_s06", "brief": "راجلين بيتكلموا في ضلمة برّه القاعة، واحد لابس علامة الإيرل القديم"},
+      "text": {
+        "ar": "واحد من رجالتك بيقولك إن أخو مراتك بيتقابل مع ابن غرِيمر في الضلمة، ومحدش عارف على إيه.",
+        "en": "One of your men says your wife's brother has been meeting Grimr's son in the dark, and nobody knows what for."
+      },
+      "rumour": {
+        "is_true_if": {"flags_required": ["cold_house"]},
+        "tell": {"ar": "مراتك بقت بتسأل عن أخوها كتير، وبتسكت لما تدخل.", "en": "Your wife has started asking about her brother often, and goes quiet when you come in."}
+      },
+      "choices": [
+        {
+          "id": "a",
+          "kind": "act",
+          "text": {"ar": "تسجنه", "en": "Lock him up"},
+          "effects_if_true": {"counters": {"people": 1}, "loyalty": {"wife": -2}, "flags": {"brother_jailed": true}},
+          "after_true": {"ar": "الأخ بيتقفل، والقاعة بتعرف، ومراتك بتقف قصادك في نص القاعة.", "en": "The brother is locked away, the hall knows, and your wife stands against you in the middle of it."},
+          "effects_if_false": {"counters": {"people": -1}, "loyalty": {"wife": -3}, "flags": {"brother_jailed_innocent": true}},
+          "after_false": {"ar": "الأخ مظلوم، وأهل مراتك بيسيبوا القاعة، وهي مش بتكلمك تاني.", "en": "The brother is innocent. Her family leaves the hall, and she stops speaking to you."},
+          "next": "ch04_s07"
+        },
+        {
+          "id": "b",
+          "kind": "ignore",
+          "text": {"ar": "تسيبه", "en": "Leave it"},
+          "effects_if_true": {"counters": {"silver": -2}, "flags": {"store_sold": true}},
+          "after_true": {"ar": "بعد شهر، مخزن الشتا بيفتح فاضي، ومكانه معروف.", "en": "A month later the winter store opens empty, and its location is known."},
+          "effects_if_false": {},
+          "after_false": {"ar": "مفيش حاجة بتحصل، والأخ بيرجع لصيده.", "en": "Nothing happens, and the brother goes back to his fishing."},
+          "next": "ch04_s07"
+        },
+        {
+          "id": "c",
+          "kind": "verify",
+          "text": {"ar": "تسألها هي", "en": "Ask her"},
+          "effects_if_true": {"loyalty": {"wife": 1}, "flags": {"wife_confessed": true}, "counters": {"people": -1}},
+          "after_true": {"ar": "بتعترف إن أخوها بيبيع فضة مش بتاعته، وإنها كانت خايفة تقول.", "en": "She admits her brother has been selling silver that is not his, and that she was afraid to tell you."},
+          "effects_if_false": {"loyalty": {"wife": 2}, "flags": {"wife_cleared": true}},
+          "after_false": {"ar": "بتقولك إن أخوها بيقابل بنت، مش ابن غرِيمر، وبتضحك أول مرة من شهور.", "en": "She says he has been meeting a girl, not Grimr's son, and laughs for the first time in months."},
+          "next": "ch04_s07"
+        }
+      ]
+    },
+    {
+      "id": "ch04_s07",
+      "type": "decision",
+      "image": {"id": "ch04_s07", "brief": "نار كبيرة في نص القاعة، فولفا أو شاعر بيلقي حكاية، والناس قاعدين حوالين النار"},
+      "text": {
+        "ar": "في الليل، فولفا بتحكي عن الملكة هيلغا اللي ضحّت بنفسها للآلهة عشان شعبها يعيش، وماتت وهي عارفة إن التاريخ هيفتكرها.",
+        "en": "At night Volva tells of Queen Helga, who gave herself to the gods so her people would live, and died knowing history would remember her."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "تسأل مراتك إيه رأيها", "en": "Ask your wife what she thinks"},
+          "effects": {"loyalty": {"wife": 1}, "flags": {"sacrifice_open": true}, "memory": ["she_would_die"]},
+          "next": "ch04_s08"
+        },
+        {
+          "id": "b",
+          "text": {"ar": "تسكت وتسمع", "en": "Stay quiet and listen"},
+          "effects": {"counters": {"gods": 1}},
+          "next": "ch04_s08"
+        }
+      ]
+    },
+    {
+      "id": "ch04_s08",
+      "type": "decision",
+      "image": {"id": "ch04_s08", "brief": "طفل مولود في بطانية صوف، والبطل واقف فوقه بوش متعب، والنار جانبهم"},
+      "text": {
+        "ar": "الابن اتولد، وهو أكبر من أخته اللي لسه ما جاتش. بيتسمّى، وبعدها التربية تبدأ من أول قرار.",
+        "en": "The son is born, older than the sister who has not come yet. He is named, and then the raising starts with the first decision."
+      },
+      "input": {"var": "son_name", "label": {"ar": "اسم الابن", "en": "Name the son"}, "max_length": 16, "required": true},
+      "choices": [
+        {
+          "id": "a",
+          "text": {"ar": "تربيه على القسوة", "en": "Raise him hard"},
+          "effects": {"counters": {"warriors": 1}, "loyalty": {"son": -1}, "flags": {"son_raised_hard": true}},
+          "set": {"son_temperament": "hard"},
+          "next": null
+        },
+        {
+          "id": "b",
+          "text": {"ar": "تربيه على الدلع", "en": "Raise him soft"},
+          "effects": {"counters": {"people": 1, "silver": -1}, "loyalty": {"son": 1}, "flags": {"son_raised_soft": true}},
+          "set": {"son_temperament": "spoiled"},
+          "next": null
+        },
+        {
+          "id": "c",
+          "text": {"ar": "تربيه في النص", "en": "Raise him in between"},
+          "effects": {"counters": {"people": 1}, "loyalty": {"son": 1}, "flags": {"son_raised_balanced": true}},
+          "set": {"son_temperament": "balanced"},
+          "next": null
+        }
+      ],
+      "end_of_chapter": {"next_chapter": "ch05", "next_scene": "ch05_s01"}
+    }
+  ]
+}

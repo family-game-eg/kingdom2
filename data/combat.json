@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "file": "combat",
+  "notes": "A fight draws a number of moments from this pool, shuffled, filtered by band, plus any always_include keys on the fight. Each moment is one still, two lines, and three choices. risk is 0 to 3; the engine adds condition_effects before resolving.",
+  "kinds": {
+    "attack": "push forward and hit first",
+    "hold": "take the blow, keep your ground, protect the men",
+    "trick": "turn the moment without trading blows"
+  },
+  "condition_effects": {
+    "dawn": {},
+    "night": {"archer_behind": 1, "separated_dark": 1},
+    "rain": {"mud": 1, "fire_smoke": -1},
+    "frontal": {"few_men_left": 1},
+    "from_sea": {"separated_dark": -1},
+    "envoy": {"enemy_surrenders": -1},
+    "holmgang": {"few_men_left": -2, "fallen_man": -1},
+    "offer": {"enemy_surrenders": -1},
+    "night_attack": {"separated_dark": 1}
+  },
+  "moments": [
+    {
+      "key": "shore_wave",
+      "band": "all",
+      "text": {"ar": "الموج بيضرب في ركبك، والأرض تحت رجلك بتتحرك.", "en": "The wave hits your knees and the ground moves under you."},
+      "tell": {"ar": "الخصم واقف فوق الصخر، مش في الماية.", "en": "He is standing on rock, not in the water."},
+      "options": [
+        {"kind": "attack", "risk": 2, "text": {"ar": "تندفع عليه", "en": "Drive at him"}, "outcome": {"ar": "بتضرب وإنت مش ثابت، وبتاخد ضربة على دراعك.", "en": "You swing off balance and take a hit on the arm."}, "effects": {"flags": {"wounded_arm": true}}},
+        {"kind": "hold", "risk": 0, "text": {"ar": "تثبت مكانك", "en": "Plant yourself"}, "outcome": {"ar": "بتستنى الموجة تفوت، وبتضرب وهو نازل.", "en": "You wait out the wave and hit him as he comes down."}, "effects": {}},
+        {"kind": "trick", "risk": 1, "text": {"ar": "تتحرك جانب", "en": "Step to the side"}, "outcome": {"ar": "بيتزحلق على الصخر، وإنت وراه.", "en": "He slips on the rock, and you are behind him."}, "effects": {}}
+      ]
+    },
+    {
+      "key": "separated_dark",
+      "band": "all",
+      "text": {"ar": "رجالتك اتفرقوا عنك في الضلمة، وبتسمع صوابع في كل حتة.", "en": "Your men are cut off in the dark, and you hear steps everywhere."},
+      "tell": {"ar": "في صوت واحد ثابت مكانه، والباقي بيتحرك.", "en": "One sound stays in place while the rest move."},
+      "options": [
+        {"kind": "attack", "risk": 3, "text": {"ar": "تندفع ناحية الصوت", "en": "Charge the sound"}, "outcome": {"ar": "بتضرب في الضلمة وتلاقي حديدة جايه عليك.", "en": "You swing into the dark and find steel coming at you."}, "effects": {"counters": {"warriors": -1}}},
+        {"kind": "hold", "risk": 0, "text": {"ar": "تسند ضهرك على الحيطة", "en": "Put your back to the wall"}, "outcome": {"ar": "بتستنى، وبيجي واحد واحد.", "en": "You wait, and they come one at a time."}, "effects": {}},
+        {"kind": "trick", "risk": 1, "text": {"ar": "تنادي اسم من رجالتك", "en": "Call one of your men's names"}, "outcome": {"ar": "اللي قدامك بيلف ناحية الصوت، وإنت بتضربه.", "en": "The man in front of you turns toward the voice, and you take him."}, "effects": {}}
+      ]
+    },
+    {
+      "key": "old_shield",
+      "band": "all",
+      "text": {"ar": "الخصم رافع درع قديم، وفي الدرع خدش طويل من فوق لتحت.", "en": "He raises an old shield, and there is a long split down it."},
+      "tell": {"ar": "بيمسك الدرع بإيد واحدة، والتانية على الفأس.", "en": "He holds the shield one-handed, the other hand on his axe."},
+      "options": [
+        {"kind": "attack", "risk": 0, "text": {"ar": "تضرب في الخدش", "en": "Strike the split"}, "outcome": {"ar": "السيف بيدخل من الخدش، والدرع بيقع.", "en": "The sword goes through the split and the shield drops."}, "effects": {}},
+        {"kind": "hold", "risk": 1, "text": {"ar": "تستنى يتحرك الأول", "en": "Wait for him to move first"}, "outcome": {"ar": "بيضرب الأول، وبتاخدها على الكتف.", "en": "He swings first, and you take it on the shoulder."}, "effects": {}},
+        {"kind": "trick", "risk": 1, "text": {"ar": "تضرب على إيد الدرع", "en": "Go for the shield arm"}, "outcome": {"ar": "بتوجعه، بس الدرع لسه في إيده.", "en": "You hurt the arm, but the shield stays up."}, "effects": {}}
+      ]
+    },
+    {
+      "key": "archer_behind",
+      "band": "all",
+      "text": {"ar": "حد بيشد قوس وراك، وإنت مش شايفه.", "en": "Someone draws a bow behind you, and you cannot see him."},
+      "tell": {"ar": "اللي قدامك بيبص فوق كتفك.", "en": "The man in front of you looks over your shoulder."},
+      "options": [
+        {"kind": "attack", "risk": 3, "text": {"ar": "تكمّل على اللي قدامك", "en": "Keep on the man in front"}, "outcome": {"ar": "السهم بيدخل في كتفك وإنت بتضرب.", "en": "The arrow takes your shoulder as you swing."}, "effects": {"flags": {"arrow_wound": true}}},
+        {"kind": "hold", "risk": 2, "text": {"ar": "تتحامى باللي قدامك", "en": "Get behind the man in front"}, "outcome": {"ar": "السهم بيجي في حد تاني.", "en": "The arrow finds someone else."}, "effects": {"counters": {"warriors": -1}}},
+        {"kind": "trick", "risk": 0, "text": {"ar": "تنزل وتلف", "en": "Drop and turn"}, "outcome": {"ar": "السهم بيعدي فوقك، وبتشوف الرامي.", "en": "The arrow passes over you, and you see the archer."}, "effects": {}}
+      ]
+    },
+    {
+      "key": "mud",
+      "band": "all",
+      "text": {"ar": "الطين بيشد رجلك، وكل خطوة بتاخد مجهود.", "en": "The mud pulls at your feet and every step costs you."},
+      "tell": {"ar": "الخصم خفيف وبيتحرك أسرع منك في الطين.", "en": "He is lighter and moves faster in it than you."},
+      "options": [
+        {"kind": "attack", "risk": 2, "text": {"ar": "تندفع", "en": "Push forward"}, "outcome": {"ar": "رجلك بتغرس، وبيضربك وإنت مش قادر تتحرك.", "en": "Your foot sinks and he hits you while you cannot move."}, "effects": {"flags": {"wounded_leg": true}}},
+        {"kind": "hold", "risk": 1, "text": {"ar": "تثبت وتستنى", "en": "Stand and wait"}, "outcome": {"ar": "بيجي هو، وبتستقبله.", "en": "He comes to you, and you are ready."}, "effects": {}},
+        {"kind": "trick", "risk": 0, "text": {"ar": "تاخد حتة يابسة", "en": "Get to dry ground"}, "outcome": {"ar": "بتتحرك على الأرض اليابسة وهو لسه في الطين.", "en": "You reach the dry ground while he is still in the mud."}, "effects": {}}
+      ]
+    },
+    {
+      "key": "fallen_man",
+      "band": "all",
+      "text": {"ar": "واحد من رجالتك واقع على الأرض وبيندهلك باسمك.", "en": "One of your men is down and calling your name."},
+      "tell": {"ar": "اللي ضربه مش واقف فوقه، هو جاي عليك إنت.", "en": "The man who dropped him is not standing over him. He is coming for you."},
+      "options": [
+        {"kind": "attack", "risk": 1, "text": {"ar": "تكمّل قدام", "en": "Keep pushing forward"}, "outcome": {"ar": "بتكسب الأرض، وراجلك بيفضل على الأرض.", "en": "You take the ground, and your man stays on it."}, "effects": {"counters": {"warriors": -1}, "loyalty": {"sigvald": -1}}},
+        {"kind": "hold", "risk": 1, "text": {"ar": "تغطيه وتشيله", "en": "Cover him and pull him back"}, "outcome": {"ar": "بتشيله ورا، وبتخسر خطوة.", "en": "You drag him back and lose a step."}, "effects": {"loyalty": {"sigvald": 1}}},
+        {"kind": "trick", "risk": 2, "text": {"ar": "تزعق للرجالة تشيلوه", "en": "Shout for the men to take him"}, "outcome": {"ar": "اتنين بيروحوا يشيلوه، وبيبقى في فراغ في الصف.", "en": "Two go to carry him, and a gap opens in the line."}, "effects": {"counters": {"warriors": -1}}}
+      ]
+    },
+    {
+      "key": "fire_smoke",
+      "band": "all",
+      "text": {"ar": "النار ولعت في حتة من القاعة، والدخان بيملا المكان.", "en": "Fire has taken part of the hall and the smoke is filling it."},
+      "tell": {"ar": "الدخان طالع لفوق، وأول متر من الأرض لسه نضيف.", "en": "The smoke rises, and the first foot of air is still clean."},
+      "options": [
+        {"kind": "attack", "risk": 2, "text": {"ar": "تندفع من نص الدخان", "en": "Push through the thick of it"}, "outcome": {"ar": "بتتنفس دخان وبتضرب على العمي.", "en": "You breathe smoke and swing blind."}, "effects": {"flags": {"burned_lungs": true}}},
+        {"kind": "hold", "risk": 2, "text": {"ar": "تستنى برّه", "en": "Wait outside"}, "outcome": {"ar": "اللي جوّه بيطلع عليك، بس النار بتكبر.", "en": "They come out at you, but the fire grows."}, "effects": {"counters": {"people": -1}}},
+        {"kind": "trick", "risk": 0, "text": {"ar": "تتحرك على الأرض", "en": "Move low under it"}, "outcome": {"ar": "بتعدي تحت الدخان وبتوصل لضهره.", "en": "You pass under the smoke and reach his back."}, "effects": {}}
+      ]
+    }
+    ,
+    {
+      "key": "big_axe",
+      "band": "all",
+      "text": {"ar": "الخصم أعرض منك بسيفين، وبيمسك فأس بكل إيد.", "en": "He is broader than you, holding an axe in both hands."},
+      "tell": {"ar": "الفأس تقيلة، وبعد كل ضربة بياخد وقت يرفعها تاني.", "en": "The axe is heavy, and after every swing it takes him time to raise it again."},
+      "options": [
+        {"kind": "attack", "risk": 2, "text": {"ar": "تندفع في وشه", "en": "Go straight at him"}, "outcome": {"ar": "بتوصل، بس الفأس بينزل على جنبك.", "en": "You get in, but the axe comes down on your side."}, "effects": {"flags": {"wounded_side": true}}},
+        {"kind": "hold", "risk": 0, "text": {"ar": "تستقبل الضربة وتستنى", "en": "Take the swing and wait"}, "outcome": {"ar": "الفأس بتضرب الأرض، وإنت بتضربه وهو رافع.", "en": "The axe bites the ground, and you hit him while it is down."}, "effects": {}},
+        {"kind": "trick", "risk": 1, "text": {"ar": "تلف حواليه", "en": "Circle him"}, "outcome": {"ar": "بيلف وراك، وبيبطّأ.", "en": "He turns after you, and he slows down."}, "effects": {}}
+      ]
+    },
+    {
+      "key": "left_arm_wounded",
+      "band": "mid_late",
+      "text": {"ar": "إيدك الشمال بقت تقيلة، والدم بينزل منها على الأرض.", "en": "Your left arm has gone heavy, and blood is running off it."},
+      "tell": {"ar": "الخصم شايفها، وبيضرب ناحيتها كل مرة.", "en": "He has seen it, and he aims there every time."},
+      "options": [
+        {"kind": "attack", "risk": 3, "text": {"ar": "تضرب بالإيد الشمال", "en": "Swing with the left"}, "outcome": {"ar": "السيف بيقع من إيدك.", "en": "The sword leaves your hand."}, "effects": {"flags": {"disarmed": true}}},
+        {"kind": "hold", "risk": 1, "text": {"ar": "تحميها وراك", "en": "Keep it behind you"}, "outcome": {"ar": "بتستقبل بدراع واحدة، بس بتفضل واقف.", "en": "You take it on one arm, but you stay standing."}, "effects": {}},
+        {"kind": "trick", "risk": 0, "text": {"ar": "تغيّر إيدك وتباغته", "en": "Switch hands and catch him"}, "outcome": {"ar": "بيحسبها ضعف، وبتلاقيه مفتوح.", "en": "He reads it as weakness, and you find him open."}, "effects": {}}
+      ]
+    },
+    {
+      "key": "fleeing_enemy",
+      "band": "all",
+      "text": {"ar": "واحد منهم بيرمي سلاحه ويجري ناحية الباب.", "en": "One of them throws his weapon down and runs for the door."},
+      "tell": {"ar": "بيجري ببطء، وبيتعثر في اللي واقع.", "en": "He runs badly, tripping over the fallen."},
+      "options": [
+        {"kind": "attack", "risk": 1, "text": {"ar": "تتبعه", "en": "Go after him"}, "outcome": {"ar": "بتوصله عند الباب، والباقي بيستغل إنك مشيت.", "en": "You reach him at the door, and the rest use the gap you left."}, "effects": {"counters": {"warriors": -1}, "reputation": {"fear": 1}}},
+        {"kind": "hold", "risk": 0, "text": {"ar": "تسيبه", "en": "Let him go"}, "outcome": {"ar": "بينشر الخبر برّه.", "en": "He carries the news outside."}, "effects": {"flags": {"survivor_tells": true}}},
+        {"kind": "trick", "risk": 0, "text": {"ar": "تنادي عليه توقف", "en": "Call him back"}, "outcome": {"ar": "بيوقف، وبيبقى في إيدك.", "en": "He stops, and he is yours."}, "effects": {"flags": {"prisoner_taken": true}}}
+      ]
+    },
+    {
+      "key": "few_men_left",
+      "band": "mid_late",
+      "text": {"ar": "رجالتك بقوا قليلين، والباقي واقفين بيبصولك إنت.", "en": "Your men are few now, and the rest are standing watching you."},
+      "tell": {"ar": "الخصم بيوزّع رجالتة على الجنبين، مش في النص.", "en": "He is spreading his men to the sides, not the middle."},
+      "options": [
+        {"kind": "attack", "risk": 3, "text": {"ar": "تندفع في النص", "en": "Drive up the middle"}, "outcome": {"ar": "بتلاقي نفسك محصور من الجنبين.", "en": "You find yourself closed in from both sides."}, "effects": {"counters": {"warriors": -2}}},
+        {"kind": "hold", "risk": 0, "text": {"ar": "تلمّ رجالتك حواليك", "en": "Pull your men in close"}, "outcome": {"ar": "بتبقى دايرة صغيرة، وصعب يكسروها.", "en": "You make a small ring, and it holds."}, "effects": {"counters": {"warriors": 1}}},
+        {"kind": "trick", "risk": 1, "text": {"ar": "تنسحب ناحية الماية", "en": "Fall back toward the water"}, "outcome": {"ar": "بتكسب أرض ضيقة، وبتخسر اللي مش قادر يتحرك.", "en": "You gain narrow ground and lose whoever cannot move."}, "effects": {"counters": {"warriors": -1}}}
+      ]
+    },
+    {
+      "key": "enemy_surrenders",
+      "band": "all",
+      "text": {"ar": "اللي قدامك بيرمي سلاحه وبينزل على ركبه.", "en": "The man in front of you drops his weapon and goes to his knees."},
+      "tell": {"ar": "إيده فاضية، وبيسأل باسم إله.", "en": "His hands are empty, and he is asking in the name of a god."},
+      "options": [
+        {"kind": "attack", "risk": 0, "text": {"ar": "تقتله", "en": "Kill him"}, "outcome": {"ar": "الدم على إيدك، والناس شافته.", "en": "The blood is on your hand, and people saw it."}, "effects": {"counters": {"gods": -2, "people": -1}, "reputation": {"fear": 1}}},
+        {"kind": "hold", "risk": 0, "text": {"ar": "تسيبه", "en": "Spare him"}, "outcome": {"ar": "بيتحرك بعيد وهو بيبصلك.", "en": "He moves away, watching you."}, "effects": {"counters": {"gods": 1, "people": 1}, "flags": {"spared_in_fight": true}}},
+        {"kind": "trick", "risk": 0, "text": {"ar": "تاخده أسير", "en": "Take him prisoner"}, "outcome": {"ar": "بيربط، وبيبقى معاك راجل زيادة.", "en": "He is bound, and you have one more man."}, "effects": {"counters": {"silver": 1}, "flags": {"prisoner_taken": true}}}
+      ]
+    },
+    {
+      "key": "earl_axe",
+      "band": "boss",
+      "text": {"ar": "غرِيمر بيرفع الفأس بكل قوته، والدرع على دراعه التانية مرفوع نص رفعة.", "en": "Grimr lifts the axe with everything he has, and the shield on his other arm is only half raised."},
+      "tell": {"ar": "لما بيرفع الفأس، بيسيب جنبه مفتوح لحظة.", "en": "When the axe goes up, his side stays open for a moment."},
+      "options": [
+        {"kind": "attack", "risk": 2, "text": {"ar": "تدخل من الجنب", "en": "Come in at his side"}, "outcome": {"ar": "بتوصله، والفأس بيفضل في الهوا.", "en": "You reach him, and the axe stays in the air."}, "effects": {}},
+        {"kind": "hold", "risk": 1, "text": {"ar": "تستقبل بالدرع", "en": "Take it on the shield"}, "outcome": {"ar": "الدرع بيتكسر، وإنت لسه واقف.", "en": "The shield breaks, and you are still standing."}, "effects": {"flags": {"shield_broken": true}}},
+        {"kind": "trick", "risk": 1, "text": {"ar": "تضرب الدرع وتشغله", "en": "Strike the shield, keep him busy"}, "outcome": {"ar": "بيشيل الدرع وبيضرب على العمي.", "en": "He raises the shield and swings blind."}, "effects": {}}
+      ]
+    }
+  ]
+}
