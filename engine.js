@@ -293,7 +293,10 @@ function drawChoices(sc) {
     const e = (MAN.endings || []).find((x) => x.id === (sc.ending && sc.ending.id));
     STATE.finished = sc.ending && sc.ending.id;
     save();
-    const tagText = tx(sc.title || {}) || (e && e.title ? tx(e.title) : '') || (LANG === 'ar' ? 'النهاية' : 'The End');
+    const isEpilogue = sc.ending && sc.ending.id === 'heir_epilogue';
+    const tagText = (isEpilogue && MAN.epilogue_title ? tx(MAN.epilogue_title) : '')
+      || tx(sc.title || {}) || (e && e.title ? tx(e.title) : '')
+      || (LANG === 'ar' ? 'النهاية' : 'The End');
     box.appendChild(el('div', 'endingTag', esc(tagText)));
     const heirBuilt = sc.then && sc.then.heir_chapter_available && MAN.chapters.some((c) => c.id === 'ch10' && c.built);
     if (heirBuilt) {
